@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// Backend API URL - if not set, use demo mode
-const BACKEND_URL = process.env.BACKEND_URL;
-const DEMO_MODE = !BACKEND_URL || BACKEND_URL === "demo";
+// Backend API URL - prioritize LOCAL_BACKEND_URL for local development, fall back to BACKEND_URL
+const effectiveBackendUrl = process.env.LOCAL_BACKEND_URL || process.env.BACKEND_URL;
+const DEMO_MODE = !effectiveBackendUrl || effectiveBackendUrl === "demo";
 
 export async function POST(request: NextRequest) {
     const body = await request.json();
@@ -22,21 +22,22 @@ export async function POST(request: NextRequest) {
         );
     }
 
-    // If in demo mode or no backend URL, return demo data immediately
-    if (DEMO_MODE) {
-        console.log('🎭 Demo mode - returning mock verdict');
+    // Check for explicit demo mode request via header or configuration
+    const requestedDemo = request.headers.get("x-axiom-demo-mode") === "true";
+    if (DEMO_MODE || requestedDemo) {
+        console.log('🎭 Explicit demo mode active - returning labeled mock verdict');
         const verdict = getDemoVerdict(topic, user_profile, risk_tolerance);
         return NextResponse.json({ ...verdict, isDemo: true });
     }
 
     try {
         // Call Python backend /api/verdict endpoint
-        console.log(`🔗 Calling backend: ${BACKEND_URL}/api/verdict`);
+        console.log(`🔗 Calling real backend: ${effectiveBackendUrl}/api/verdict`);
 
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout for Render wake-up
+        const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout
 
-        const response = await fetch(`${BACKEND_URL}/api/verdict`, {
+        const response = await fetch(`${effectiveBackendUrl}/api/verdict`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -55,35 +56,33 @@ export async function POST(request: NextRequest) {
         clearTimeout(timeoutId);
 
         if (!response.ok) {
-            throw new Error(`Backend returned ${response.status}`);
+            const errBody = await response.text().catch(() => "");
+            throw new Error(`Backend returned ${response.status}: ${errBody.slice(0, 200)}`);
         }
 
         const data = await response.json();
-        console.log('✅ Backend response received');
+        console.log('✅ Real backend response received successfully');
 
-        // HYBRID MODE: If backend is missing visualization data, inject mock data
-        // This ensures the frontend doesn't crash while backend is still being updated
-        if (!data.reasoningGraph) {
-            console.log('⚠️ Injecting mock graph for visualization');
-            const { nodes, edges } = generateDemoGraph(data.verdict || 'explore', topic);
-            data.reasoningGraph = { nodes, edges };
-        }
-
-        if (!data.confidenceHistory) {
-            console.log('⚠️ Injecting mock confidence history');
-            data.confidenceHistory = generateDemoConfidenceHistory(data.confidence || 75);
-        }
-
-        if (!data.memory_matches) {
-            console.log('⚠️ Injecting mock memory matches');
-            data.memory_matches = generateDemoMemoryMatches(topic);
-        }
-
-        return NextResponse.json({ ...data, isDemo: false });
-    } catch (error) {
-        console.error("❌ Backend unavailable, using demo mode:", error);
-        const verdict = getDemoVerdict(topic, user_profile, risk_tolerance);
-        return NextResponse.json({ ...verdict, isDemo: true });
+        // P0.1 REQUIREMENT: Do NOT silently inject mock reasoningGraph, confidenceHistory, or memory_matches
+        // Real-mode responses must contain only authentic backend outputs.
+        return NextResponse.json({
+            ...data,
+            reasoningGraph: data.reasoningGraph ?? null,
+            confidenceHistory: data.confidenceHistory ?? null,
+            memory_matches: data.memory_matches ?? null,
+            isDemo: false
+        });
+    } catch (error: any) {
+        console.error("❌ Real backend call failed:", error);
+        // Explicitly return a failure status rather than silently disguising errors as mock successes
+        return NextResponse.json(
+            {
+                error: `Backend unavailable: ${error?.message || "Connection failed"}`,
+                backendUnavailable: true,
+                isDemo: false
+            },
+            { status: 503 }
+        );
     }
 }
 

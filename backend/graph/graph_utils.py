@@ -1,3 +1,11 @@
+import sys
+try:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    if hasattr(sys.stderr, 'reconfigure'):
+        sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 """
 Axiom v0 - LangGraph Pipeline with Memory Integration
 5-node decision pipeline: Memory Context → Signal Framing → Reality Check → Verdict Synthesis → Memory Store
@@ -194,8 +202,9 @@ class AxiomState(BaseModel):
 # ============================================================================
 # LLM SETUP
 # ============================================================================
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
+    model=GROQ_MODEL,
     api_key=SecretStr(os.environ["GROQ_API_KEY"]) if "GROQ_API_KEY" in os.environ else None,
     temperature=0.7,
 )

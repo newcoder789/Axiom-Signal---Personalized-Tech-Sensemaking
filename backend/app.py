@@ -1,3 +1,11 @@
+import sys
+try:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    if hasattr(sys.stderr, 'reconfigure'):
+        sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 """
 FastAPI wrapper for Axiom with Power (Tools + Memory)
 Uses the existing backend infrastructure properly.
@@ -29,6 +37,8 @@ except (ImportError, ModuleNotFoundError) as e:
 from logic.conversation_manager import conversation_manager
 from logic.agent_evolution import agent_evolution
 
+current_dir = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(current_dir, ".env"))
 load_dotenv()
 
 from logic.data_bridge import data_bridge
@@ -175,6 +185,7 @@ async def test_broadcast():
     })
     return {"status": "broadcast_sent"}
 
+@app.get("/health")
 @app.get("/api/health")
 async def health_check():
     """Lightweight health check for Render to prevent OOM during startup."""
@@ -293,10 +304,16 @@ async def get_verdict(request: VerdictRequest):
             
         return response
         
+    except HTTPException:
+        raise
     except Exception as e:
         print(f"❌ Error in /api/verdict: {e}")
         import traceback
         traceback.print_exc()
+        raise HTTPException(
+            status_code=500,
+            detail=f"Verdict generation failed: {str(e)}"
+        )
         
 # ============================================================================
 # Memory System Endpoints

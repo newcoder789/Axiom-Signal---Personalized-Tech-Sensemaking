@@ -25,7 +25,7 @@ class AxiomSignalHandlers:
         self.event_manager = AgentEventManager.get_instance()
         self.llm = ChatGroq(
             temperature=0.1,
-            model_name="llama-3.3-70b-versatile"
+            model_name=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         )
         self.engine = engine
         logger.info(f"AxiomSignalHandlers initialized. Engine available: {hasattr(self, 'engine')}")
