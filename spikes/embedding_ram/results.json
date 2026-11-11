@@ -1,0 +1,210 @@
+{
+  "sentence_transformers": {
+    "config": "sentence-transformers (all-MiniLM-L6-v2)",
+    "dim": 384,
+    "load_time_sec": 178.73,
+    "rss_before_mb": 35.77,
+    "rss_loaded_mb": 378.01,
+    "peak_rss_mb": 439.1,
+    "rss_increase_mb": 403.33,
+    "median_single_ms": 52.25,
+    "batch_32_ms": 508.85,
+    "similarities": [
+      {
+        "pair": [
+          "The feline rested comfortably on the rug.",
+          "A pet cat was lounging across the carpet."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.6401
+      },
+      {
+        "pair": [
+          "Automobile speed limits enhance roadway safety.",
+          "Restricting how fast motorists travel reduces traffic accidents."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.7402
+      },
+      {
+        "pair": [
+          "The corporate leader resigned after severe fiscal losses.",
+          "Due to catastrophic financial debt, the chief executive stepped down."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.6473
+      },
+      {
+        "pair": [
+          "High temperatures triggered widespread drought conditions across the continent.",
+          "Scorching heat caused acute water shortages in multiple regions."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.5091
+      },
+      {
+        "pair": [
+          "Physicians advise regular exercise to preserve cardiovascular wellness.",
+          "Doctors recommend daily physical activity to keep one's heart healthy."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.7879
+      },
+      {
+        "pair": [
+          "Quantum computing leverages superposition and entanglement.",
+          "The chef prepared a delicate strawberry souffl\u00e9 for dessert."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.0929
+      },
+      {
+        "pair": [
+          "Modern compilers optimize abstract syntax trees for performance.",
+          "The soccer tournament concluded with a sudden penalty shootout."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.0583
+      },
+      {
+        "pair": [
+          "PostgreSQL supports robust multi-version concurrency control.",
+          "Tropical cyclones frequently develop over warm ocean currents."
+        ],
+        "label": "unrelated",
+        "cosine_sim": -0.0314
+      },
+      {
+        "pair": [
+          "Ancient architects erected monolithic limestone pyramids.",
+          "Deep convolutional neural networks process image feature hierarchies."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.1299
+      },
+      {
+        "pair": [
+          "Macroeconomic inflation eroded household consumer purchasing power.",
+          "Cellular mitosis involves precise chromatic separation phases."
+        ],
+        "label": "unrelated",
+        "cosine_sim": -0.0919
+      }
+    ]
+  },
+  "fastembed": {
+    "config": "fastembed (BAAI/bge-small-en-v1.5)",
+    "dim": 384,
+    "load_time_sec": 39.29,
+    "rss_before_mb": 35.88,
+    "rss_loaded_mb": 226.44,
+    "peak_rss_mb": 242.25,
+    "rss_increase_mb": 206.38,
+    "median_single_ms": 22.18,
+    "batch_32_ms": 812.27,
+    "similarities": [
+      {
+        "pair": [
+          "The feline rested comfortably on the rug.",
+          "A pet cat was lounging across the carpet."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.8082
+      },
+      {
+        "pair": [
+          "Automobile speed limits enhance roadway safety.",
+          "Restricting how fast motorists travel reduces traffic accidents."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.8641
+      },
+      {
+        "pair": [
+          "The corporate leader resigned after severe fiscal losses.",
+          "Due to catastrophic financial debt, the chief executive stepped down."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.8096
+      },
+      {
+        "pair": [
+          "High temperatures triggered widespread drought conditions across the continent.",
+          "Scorching heat caused acute water shortages in multiple regions."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.7986
+      },
+      {
+        "pair": [
+          "Physicians advise regular exercise to preserve cardiovascular wellness.",
+          "Doctors recommend daily physical activity to keep one's heart healthy."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.8862
+      },
+      {
+        "pair": [
+          "Quantum computing leverages superposition and entanglement.",
+          "The chef prepared a delicate strawberry souffl\u00e9 for dessert."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.3383
+      },
+      {
+        "pair": [
+          "Modern compilers optimize abstract syntax trees for performance.",
+          "The soccer tournament concluded with a sudden penalty shootout."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.422
+      },
+      {
+        "pair": [
+          "PostgreSQL supports robust multi-version concurrency control.",
+          "Tropical cyclones frequently develop over warm ocean currents."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.5137
+      },
+      {
+        "pair": [
+          "Ancient architects erected monolithic limestone pyramids.",
+          "Deep convolutional neural networks process image feature hierarchies."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.4739
+      },
+      {
+        "pair": [
+          "Macroeconomic inflation eroded household consumer purchasing power.",
+          "Cellular mitosis involves precise chromatic separation phases."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.4036
+      }
+    ]
+  },
+  "fastapi_app_idle": {
+    "config": "FastAPI backend app (idle)",
+    "load_time_sec": 116.98,
+    "rss_before_mb": 35.81,
+    "peak_rss_mb": 587.75,
+    "rss_increase_mb": 551.94
+  },
+  "hosting_estimate_512mb": {
+    "app_idle_rss_mb": 587.75,
+    "st_peak_rss_mb": 439.1,
+    "fe_peak_rss_mb": 242.25,
+    "headroom_mb": 100.0,
+    "st_total_mb": 687.75,
+    "st_fits_512mb": false,
+    "fe_total_mb": 687.75,
+    "fe_fits_512mb": false,
+    "conclusion": "FastAPI app alone (587.75 MB) exceeds 512 MB without any embedding or request processing. Adding 100 MB headroom requires at least 688 MB. Will crash with OOM on 512 MB RAM without decoupling or lazy-loading."
+  },
+  "docker_container_test": {
+    "status": "SKIPPED",
+    "reason": "Docker Desktop daemon is not running on the Windows host (npipe:////./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified). Empirical process RSS was measured directly using psutil with high-precision memory tracking."
+  }
+}
