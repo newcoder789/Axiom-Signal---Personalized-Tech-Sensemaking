@@ -249,7 +249,6 @@ async def get_verdict(request: VerdictRequest):
         # Convert confidence to float (it might be a string like "medium")
         confidence_value = verdict.confidence
         if isinstance(confidence_value, str):
-            # Map confidence levels to numeric values
             confidence_map = {
                 "low": 0.4,
                 "medium": 0.7,
@@ -308,11 +307,40 @@ async def get_verdict(request: VerdictRequest):
         raise
     except Exception as e:
         print(f"❌ Error in /api/verdict: {e}")
-        import traceback
-        traceback.print_exc()
+        import re
+        err_str = str(e)
+        err_lower = err_str.lower()
+        
+        # Parse Rate Limit Error -> HTTP 503
+        if "rate limit" in err_lower or "429" in err_lower or "ratelimit" in err_lower:
+            # Matches formats like 17m48.336s, 10s, 5m, 120s
+            min_match = re.search(r"(\d+(?:\.\d+)?)m", err_str)
+            sec_match = re.search(r"(\d+(?:\.\d+)?)s", err_str)
+            
+            retry_seconds = 0.0
+            found = False
+            if min_match:
+                retry_seconds += float(min_match.group(1)) * 60.0
+                found = True
+            if sec_match:
+                retry_seconds += float(sec_match.group(1))
+                found = True
+                
+            retry_val = round(retry_seconds, 1) if found else None
+            
+            from fastapi.responses import JSONResponse
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "error": "llm_rate_limited",
+                    "detail": err_str,
+                    "retry_after_seconds": retry_val
+                }
+            )
+            
         raise HTTPException(
             status_code=500,
-            detail=f"Verdict generation failed: {str(e)}"
+            detail="Pipeline error: verdict synthesis failed"
         )
         
 # ============================================================================

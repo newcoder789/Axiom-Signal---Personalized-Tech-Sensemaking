@@ -443,7 +443,7 @@ def signal_framing_node(state: AxiomState) -> AxiomState:
     # Escape braces in format_instructions to avoid accidental template parsing
     fi = parser.get_format_instructions().replace("{", "{{").replace("}", "}}")
 
-    # FIXED: Add comprehensive error handling for LLM invocation
+    # Error handling for LLM invocation - Fail Fast on Rate Limits / LLM Errors
     try:
         result = chain.invoke(
             {
@@ -454,18 +454,12 @@ def signal_framing_node(state: AxiomState) -> AxiomState:
             }
         )
     except Exception as e:
+        err_msg = str(e).lower()
+        if "rate limit" in err_msg or "429" in err_msg or "ratelimit" in err_msg:
+            print(f"🚨 Rate limit detected in signal_framing: {e}")
+            raise
         print(f"⚠️  Error in signal_framing LLM invocation: {e}")
-        import traceback
-        traceback.print_exc()
-        # FIXED: Provide safe fallback result on error
-        result = {
-            "status": "insufficient_signal",
-            "signal_summary": None,
-            "domain": None,
-            "time_horizon": None,
-            "confidence_level": "low",
-            "user_context_summary": f"Error during signal analysis: {str(e)[:100]}",
-        }
+        raise
 
     # FIXED: Validate and set defaults before creating SignalFramingOutput
     result.setdefault("status", "insufficient_signal")
@@ -710,18 +704,12 @@ def reality_check_node(state: AxiomState) -> AxiomState:
             missing = set(ledger_fields) - set(found_fields)
             print(f"DEBUG: Ledger fields MISSING from LLM result: {missing}")
     except Exception as e:
+        err_msg = str(e).lower()
+        if "rate limit" in err_msg or "429" in err_msg or "ratelimit" in err_msg:
+            print(f"🚨 Rate limit detected in reality_check: {e}")
+            raise
         print(f"⚠️  Error in reality_check LLM invocation: {e}")
-        import traceback
-        traceback.print_exc()
-        # Fallback handling for missing fields
-        result = {
-            "feasibility": "medium",
-            "market_signal": "mixed",
-            "hype_score": 5,
-            "risk_factors": [],
-            "known_unknowns": [],
-            "evidence_summary": "Assessment based on general ecosystem patterns and industry knowledge, not direct evidence",
-        }
+        raise
 
     # Fallback handling for missing fields
     result.setdefault("feasibility", "medium")
@@ -1009,7 +997,7 @@ def verdict_node(state: AxiomState) -> AxiomState:
     # Create normal verdict with memory-enhanced prompt
     chain = VERDICT_PROMPT_WITH_MEMORY | llm | parser
 
-    # FIXED: Add comprehensive error handling for LLM invocation
+    # Error handling for LLM invocation - Fail Fast on Rate Limits / LLM Errors
     try:
         result = chain.invoke(
             {
@@ -1022,20 +1010,12 @@ def verdict_node(state: AxiomState) -> AxiomState:
             }
         )
     except Exception as e:
+        err_msg = str(e).lower()
+        if "rate limit" in err_msg or "429" in err_msg or "ratelimit" in err_msg:
+            print(f"🚨 Rate limit detected in verdict: {e}")
+            raise
         print(f"⚠️  Error in verdict LLM invocation: {e}")
-        import traceback
-        traceback.print_exc()
-        # FIXED: Provide safe fallback result on error
-        result = {
-            "verdict": "ignore",
-            "reasoning": f"Error during verdict analysis: {str(e)[:200]}",
-            "action_items": [
-                "Re-evaluate when system is available",
-                "Check system logs for details"
-            ],
-            "timeline": "wait 6+ months",
-            "confidence": "low",
-        }
+        raise
     
     # Validate and fix result to ensure action_items meets schema requirements
     result = validate_and_fix_verdict_result(result, result.get("verdict"))

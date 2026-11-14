@@ -57,7 +57,21 @@ export async function POST(request: NextRequest) {
 
         if (!response.ok) {
             const errBody = await response.text().catch(() => "");
-            throw new Error(`Backend returned ${response.status}: ${errBody.slice(0, 200)}`);
+            let parsedErr: any = null;
+            try {
+                parsedErr = JSON.parse(errBody);
+            } catch (_) {}
+
+            return NextResponse.json(
+                {
+                    error: parsedErr?.error || `Backend returned ${response.status}`,
+                    detail: parsedErr?.detail || errBody.slice(0, 200),
+                    retry_after_seconds: parsedErr?.retry_after_seconds ?? null,
+                    backendUnavailable: response.status >= 500,
+                    isDemo: false
+                },
+                { status: response.status }
+            );
         }
 
         const data = await response.json();
