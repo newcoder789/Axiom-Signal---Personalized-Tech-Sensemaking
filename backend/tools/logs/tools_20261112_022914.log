@@ -1,0 +1,96 @@
+02:29:14 | 
+02:29:14 | ================================================================================
+02:29:14 | AXIOM TOOL EXECUTION LOG
+02:29:14 | Session: 20261112_022914
+02:29:14 | Started: 2026-11-11T20:59:14.360221+00:00
+02:29:14 | ================================================================================
+02:29:14 | 
+02:29:14 | ------------------------------------------------------------
+02:29:14 | TOOL: FRESHNESS
+02:29:14 | Topic: Zero-latency distributed consensus protocol
+02:29:14 | Context: {'user_profile': 'Distributed systems engineer'}
+02:29:14 | ------------------------------------------------------------
+02:29:14 | Result from freshness:
+02:29:14 |   is_model_likely_outdated: False
+02:29:14 |   reason: No known major releases post-cutoff
+02:29:14 |   risk: low
+02:29:14 |   model_cutoff: 2024-04-01T00:00:00+00:00
+02:29:14 |   topic_normalized: zero-latency distributed consensus protocol
+02:29:14 |   version_detected: None
+02:29:14 |   version_in_query: None
+02:29:14 | Confidence: 0.70
+02:29:14 | 
+02:29:14 | ------------------------------------------------------------
+02:29:14 | TOOL: MARKET
+02:29:14 | Topic: Zero-latency distributed consensus protocol
+02:29:14 | Context: {'user_profile': 'Distributed systems engineer'}
+02:29:14 | ------------------------------------------------------------
+02:29:14 | Result from market:
+02:29:14 |   adoption: low
+02:29:14 |   hiring_signal: weak
+02:29:14 |   ecosystem: immature
+02:29:14 |   confidence: 0.4
+02:29:14 |   match_quality: none
+02:29:14 |   topic_normalized: zero-latency distributed consensus protocol
+02:29:14 | Confidence: 0.40
+02:29:14 | 
+02:29:14 | ------------------------------------------------------------
+02:29:14 | TOOL: FRICTION
+02:29:14 | Topic: Zero-latency distributed consensus protocol
+02:29:14 | Context: {'user_profile': 'Distributed systems engineer'}
+02:29:14 | ------------------------------------------------------------
+02:29:14 | Result from friction:
+02:29:14 |   learning_curve: steep
+02:29:14 |   infra_cost: medium
+02:29:14 |   operational_risk: high
+02:29:14 |   baseline: 0.5
+02:29:14 |   overall_friction: 0.75
+02:29:14 |   user_modifier: 0.0
+02:29:14 |   match_quality: estimated
+02:29:14 |   topic_normalized: zero-latency distributed consensus protocol
+02:29:14 |   confidence: 0.5
+02:29:14 | Confidence: 0.50
+02:29:14 | 
+02:29:14 | ------------------------------------------------------------
+02:29:14 | TOOL: SEARCH
+02:29:14 | Topic: Zero-latency distributed consensus protocol
+02:29:14 | Context: {'user_profile': 'Distributed systems engineer'}
+02:29:14 | ------------------------------------------------------------
+02:29:20 | Result from search:
+02:29:20 |   sources: [{'title': 'CD-Raft: Reducing the Latency of Distributed Consensus in Cross-Domain Sites', 'url': 'https://arxiv.org/html/2603.10555', 'snippet': 'Unlike Raft, CD-Raft employs two types of leaders: the Domain Leader and the Global Leader.\nAs illustrated in Fig. 5, CD-Raft elects a Domain Leader for each domain and a Global Leader from among the Domain Leaders.\nThe Global Leader oversees communication with Domain Leaders, while each Domain Leader manages consensus operations within its respective domain.\nThe Global Leader also participates in the consensus process within its domain.\nIn-domain consensus operates similarly to the Raft protocol.\nOnce a majority of nodes in the domain hold the new data, it is recognized as secure, and the Domain Leader communicates this status to the Global Leader.\n\nRefer to caption [...] As Fig.11 plots, CD-Raft achieves the lowest latency in all cases.\nAs the number of domains increases, CD-Raft’s advantages become more obvious, because CD-Raft only requires two domains to commit, while Raft requires more than half of the nodes to commit.\nThe system becomes unavailable only when both the Global Leader domain and another domain fail simultaneously, requiring one domain to recover.\n\n### IV-G Comparison with the Leaderless Consensus Protocol [...] To address the aforementioned challenge, we propose CD-Raft, an optimized Raft protocol suitable for cross-domain sites.\nCD-Raft introduces two leader roles, the Domain Leader and the Global Leader.\nIn CD-Raft, each domain’s consensus operations are managed by the Domain Leader, while the Global Leader coordinates consensus operations across all Domain Leaders.\nAdditionally, the Domain Leader can act as a proxy for the Global Leader in responding to the client.\nCD-Raft is specifically optimized for cross-domain sites and incorporates two key strategies—Fast Return and Optimal Global Leader Position—designed to accelerate cross-domain operations.', 'domain': 'arxiv.org', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Moonshot Consensus: Powering High-Throughput, Low-Latency Distributed Consensus', 'url': 'https://supra.com/academy/towards-high-throughput-low-latency-and-highly-scalable-distributed-consensus', 'snippet': 'Finally, we utilize optimistic signature verification within the Moonshot consensus protocol, focusing exclusively on aggregated signatures. This method speeds up verification in the good case and contributes to reduced latency.\n\n## Latency Analysis\n\nMoonshot achieves an optimistic consecutive-proposal latency (the minimum latency between two block proposals) of 1 message delay (md) and a commit latency of 3 md. Batch dissemination and data availability certificate generation cumulatively add 2 md. Since blocks are proposed every network hop, data availability certificates must be queued until the next block proposal, introducing an average queuing latency of 0.5 md. Consequently, the overall end-to-end latency of our system is 5.5 md.\n\n### Experimental Evaluation [...] Upon collecting fc +1 signed votes for batch B, the tribe node aggregates these signatures into a BLS signature and verifies the aggregated signature. Notably, the system does not verify individual signature shares (i.e., signed votes for B), but instead optimistically aggregates these shares to obtain a single aggregated signature, verifying only the aggregated signature.\n\nThis approach bypasses the costly verification of individual signature shares in the good case when all nodes sign correctly, thus reducing latency. If faulty nodes produce incorrect signatures and the aggregated signature fails verification, the system can then verify the individual signature shares to identify the culprit for appropriate penalization. [...] For consensus, Supra leverages our Moonshot consensus protocol, which achieves a theoretically optimal commit latency of just 3 message delays (md). The seamless integration of our transaction dissemination layer with the consensus mechanism results in an end-to-end latency of only 5.5 md, making low latency a core feature of the system’s design.\n\n## Tribe and Clans: Scalable Node Grouping\n\nWe refer to the entire set of n nodes as a tribe where at most f nodes are Byzantine faulty. To create a scalable solution, we uniformly sample a sub-committee of size nc such that at most fc < nc/2 are Byzantine within the sub-committee, except with a negligible probability of failure. We refer to this sub-committee as a clan.', 'domain': 'supra.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Raft and Paxos : Consensus Algorithms for Distributed Systems', 'url': 'https://medium.com/@mani.saksham12/raft-and-paxos-consensus-algorithms-for-distributed-systems-138cd7c2d35a', 'snippet': '1.   Zab (ZooKeeper Atomic Broadcast): Zab is the underlying protocol used in Apache ZooKeeper for coordinating distributed systems. It is designed for high throughput and low latency in leader-based systems.\n2.   Viewstamped Replication: A predecessor to Paxos, Viewstamped Replication is an early consensus algorithm designed for fault-tolerant replication in distributed systems.\n3.   Raft-based Protocols: Apart from Raft, there are other Raft-based consensus protocols like etcd-raft and HashiCorp’s Raft.\n\nEach of these alternatives and variations offers specific trade-offs, addressing different use cases and requirements in distributed systems. The choice of consensus algorithm depends on factors like system requirements, fault tolerance needs, and performance considerations. [...] 4.   EPaxos: EPaxos is an improvement over traditional Paxos that achieves lower latency and better performance by leveraging dependencies between commands to optimize the commit process. [...] 1.   Multi-Paxos: Multi-Paxos is an optimization of the original Paxos algorithm that reduces the number of communication rounds required to reach consensus. It allows the leader to propose multiple values in sequence without going through the full Prepare Phase each time.\n2.   Fast Paxos: Fast Paxos is another optimization that aims to further reduce the number of communication rounds by allowing acceptors to bypass the leader and directly send messages to each other during the Accept Phase.\n3.   Generalized Paxos: Generalized Paxos is a generalization of Paxos that allows multiple leaders to propose values concurrently, providing increased parallelism in the consensus process.', 'domain': 'medium.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'MH-Raft: An Efficient and Low-Latency Consensus Algorithm for ...', 'url': 'https://ieeexplore.ieee.org/document/11513714', 'snippet': 'Abstract: Raft is a foundational consensus protocol for distributed systems, architected to ensure state machine replication and data', 'domain': 'ieeexplore.ieee.org', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Optimizing Consensus Protocols for Low-Latency Distributed Systems', 'url': 'https://www.researchgate.net/publication/394109052_Optimizing_Consensus_Protocols_for_Low-Latency_Distributed_Systems_A_Comparative_Study_of_Paxos_Raft_and_PBFT', 'snippet': 'This study explores and compares three prominent consensus protocols: Paxos, Raft, and Practical Byzantine Fault Tolerance (PBFT), with a specific emphasis on', 'domain': 'researchgate.net', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Mysticeti: Revolutionizing Consensus on Sui', 'url': 'https://decentralizedthoughts.github.io/2026-03-06-mysticeti-revolutionizing-consensus-on-sui', 'snippet': 'Search the archive\n\n/\n\nSearch by title, author, tag, or a phrase from the post.\n\nPopular topics\n\nTop pages\n\n# Mysticeti: Revolutionizing Consensus on Sui\n\nBy Lefteris Kokoris Kogias, Alberto Sonnino, George Danezis  \n Posted on March 6, 2026\n\n> TL;DR Mysticeti is a novel Byzantine consensus protocol deployed on the Sui blockchain that revolutionizes transaction processing.\n>\n>  Eliminates explicit certification, reducing good-case latency to the theoretical minimum.\n>  Crash-fault masking, avoiding head-of-line blocking for pipelined rounds.\n>  40% CPU usage reduction for consensus in production.\n>  80% latency reduction compared to Bullshark on Sui Mainnet (from ~1.9s to ~400ms). [...] Mysticeti is a novel Byzantine consensus protocol recently deployed on the Sui blockchain. It improves DAG-based consensus in both latency and throughput by lowering the number of rounds per commit and reducing signature generation and verification (i.e., CPU) costs. In this post, we delve into why Mysticeti is currently one of the fastest consensus algorithms in production.\n\n## System Model\n\nMysticeti is designed for a standard Byzantine Fault Tolerant (BFT) setting consisting of $n = 3f+1$ validators, where up to $f$ validators can be Byzantine (arbitrarily malicious).\n\nThe protocol operates under partial synchrony: [...] Hammerhead: which selects the most reliable validators as anchors, lowering the observed latency further.\n Garbage collection: which limits the synchronization requirements and the DoS attack surface.\n Fast-path integration: which will allow extremely low latency for owned-object transactions.\n Auto-unlock integration: which will add equivocation tolerance in seconds instead of epochs, and remove the need to add certification latency in the critical path of shared-object transactions for Sui.\n Better sync algorithms and DAG dissemination: which will allow full nodes to experience near-identical latency to validators without the explicit need for execution certificates.', 'domain': 'decentralizedthoughts.github.io', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'A Low-latency Consensus Algorithm for Geographically Distributed ...', 'url': 'https://vtechworks.lib.vt.edu/items/cd92b46e-8a0b-4c1a-89d3-17ccb85566bb', 'snippet': 'This thesis presents Caesar, a novel multi-leader Generalized Consensus protocol for geographically replicated systems. Caesar is able to achieve', 'domain': 'vtechworks.lib.vt.edu', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Distributed Database Systems and Consensus Protocols - TechRxiv', 'url': 'https://www.techrxiv.org/doi/10.36227/techrxiv.175606742.20986239', 'snippet': 'Raft emerges as a particularly compelling choice for applications where low-latency, high-throughput consensus is prioritized without', 'domain': 'techrxiv.org', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'The Ripple Protocol Consensus Algorithm - Digital Frontiers Institute', 'url': 'https://digitalfrontiersinstitute.org/resource/the-ripple-protocol-consensus-algorithm', 'snippet': 'In addition, it shows that minimal connectivity is required to maintain agreement throughout the whole network. The result is a low-latency', 'domain': 'digitalfrontiersinstitute.org', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Google SRE: Distributed Consensus algorithms and CAP Theorem', 'url': 'https://sre.google/sre-book/managing-critical-state', 'snippet': '## Quorum Leases\n\nQuorum leases (/sre-book/bibliography#Mor14) are a recently developed distributed consensus performance optimization aimed at reducing latency and increasing throughput for read operations. As previously mentioned, in the case of classic Paxos and most other distributed consensus protocols, performing a strongly consistent read (i.e., one that is guaranteed to have the most up-to-date view of state) requires either a distributed consensus operation that reads from a quorum of replicas, or a stable leader replica that is guaranteed to have seen all recent state changing operations. In many systems, read operations vastly outnumber writes, so this reliance on either a distributed operation or a single replica harms latency and system throughput. [...] Almost all distributed consensus systems that have been designed with performance in mind use either the single stable leader pattern or a system of rotating leadership in which each numbered distributed consensus algorithm is preassigned to a replica (usually by a simple modulus of the transaction ID). Algorithms that use this approach include Mencius (/sre-book/bibliography#Mao08) and Egalitarian Paxos (/sre-book/bibliography#Mor12a).\n\nOver a wide area network with clients spread out geographically and replicas from the consensus group located reasonably near to the clients, such leader election leads to lower perceived latency for clients because their network RTT to the nearest replica will, on average, be smaller than that to an arbitrary leader.\n\n## Batching [...] There is a version of the Multi-Paxos protocol that’s useful for cases in which disk write time dominates: this variant doesn’t consider the proposer’s `Accept` message to be an implicit `Accepted` message. Instead, the proposer writes to disk in parallel with the other processes and sends an explicit `Accept` message. Latency then becomes proportional to the time taken to send two messages and for a quorum of processes to execute a synchronous write to disk in parallel.\n\nIf latency for performing a small random write to disk is on the order of 10 milliseconds, the rate of consensus operations will be limited to approximately 100 per second. These times assume that network round-trip times are negligible and the proposer performs its logging in parallel with the acceptors.', 'domain': 'sre.google', 'date': '2026-11-11', 'source': 'Tavily'}]
+02:29:20 |   provider: tavily
+02:29:20 | Confidence: 0.90
+02:29:20 | 
+02:29:20 | ************************************************************
+02:29:20 | DECISION: IGNORE
+02:29:20 | Rule: RULE 2
+02:29:20 | Reason: Friction 75% + weak market
+02:29:20 | ************************************************************
+02:29:20 | 
+02:29:20 | ================================================================================
+02:29:20 | EXECUTION SUMMARY
+02:29:20 | ================================================================================
+02:29:20 | 
+02:29:20 | FRESHNESS CHECK:
+02:29:20 |   Outdated: False
+02:29:20 |   Reason: No known major releases post-cutoff
+02:29:20 | 
+02:29:20 | MARKET SIGNAL:
+02:29:20 |   Adoption: low
+02:29:20 |   Hiring Signal: weak
+02:29:20 |   Ecosystem: N/A
+02:29:20 | 
+02:29:20 | FRICTION ESTIMATE:
+02:29:20 |   Overall: 0.75
+02:29:20 |   Learning Curve: steep
+02:29:20 |   Infra Cost: medium
+02:29:20 |   User Modifier: +0.00
+02:29:20 | 
+02:29:20 | COMBINED:
+02:29:20 |   Watchlist Triggered: False
+02:29:20 |   Combined Confidence: 0.62
+02:29:20 |   Timestamp: 2026-11-11T20:59:20.901770+00:00
+02:29:20 | 
+02:29:20 | ================================================================================
+02:29:20 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\ml\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20261112_022914.log
+02:29:20 | ================================================================================

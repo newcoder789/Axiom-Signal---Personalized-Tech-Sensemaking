@@ -1,0 +1,90 @@
+21:27:36 | 
+21:27:36 | ================================================================================
+21:27:36 | AXIOM TOOL EXECUTION LOG
+21:27:36 | Session: 20260209_212736
+21:27:36 | Started: 2026-02-09T15:57:36.339488+00:00
+21:27:36 | ================================================================================
+21:27:36 | 
+21:27:36 | ------------------------------------------------------------
+21:27:36 | TOOL: FRESHNESS
+21:27:36 | Topic: Langgraph for ai-agnets.
+21:27:36 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+21:27:36 | ------------------------------------------------------------
+21:27:36 | Result from freshness:
+21:27:36 |   is_model_likely_outdated: False
+21:27:36 |   reason: No known major releases post-cutoff
+21:27:36 |   risk: low
+21:27:36 |   model_cutoff: 2024-04-01T00:00:00+00:00
+21:27:36 |   topic_normalized: langgraph ai-agnets.
+21:27:36 |   version_detected: None
+21:27:36 |   version_in_query: None
+21:27:36 | Confidence: 0.70
+21:27:36 | 
+21:27:36 | ------------------------------------------------------------
+21:27:36 | TOOL: MARKET
+21:27:36 | Topic: Langgraph for ai-agnets.
+21:27:36 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+21:27:36 | ------------------------------------------------------------
+21:27:36 | Result from market:
+21:27:36 |   adoption: low
+21:27:36 |   hiring_signal: weak
+21:27:36 |   ecosystem: immature
+21:27:36 |   confidence: 0.6
+21:27:36 |   match_quality: partial
+21:27:36 |   topic_normalized: langgraph ai-agnets.
+21:27:36 | Confidence: 0.60
+21:27:36 | 
+21:27:36 | ------------------------------------------------------------
+21:27:36 | TOOL: FRICTION
+21:27:36 | Topic: Langgraph for ai-agnets.
+21:27:36 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+21:27:36 | ------------------------------------------------------------
+21:27:36 | Result from friction:
+21:27:36 |   learning_curve: medium
+21:27:36 |   infra_cost: medium
+21:27:36 |   operational_risk: medium
+21:27:36 |   baseline: 0.55
+21:27:36 |   overall_friction: 0.55
+21:27:36 |   user_modifier: 0.0
+21:27:36 |   match_quality: partial
+21:27:36 |   topic_normalized: langgraph ai-agnets.
+21:27:36 |   confidence: 0.8
+21:27:36 | Confidence: 0.80
+21:27:37 | 
+21:27:37 | ------------------------------------------------------------
+21:27:37 | TOOL: SEARCH
+21:27:37 | Topic: Langgraph for ai-agnets.
+21:27:37 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+21:27:37 | ------------------------------------------------------------
+21:27:37 | Result from search:
+21:27:37 |   sources: [{'title': 'Understanding Langgraph for ai-agnets.: A Guide for 2024', 'url': 'https://infoq.com/langgraph-for-ai-agnets.-0', 'snippet': 'This simulated guide explores Langgraph for ai-agnets. and its impact on modern software development.', 'domain': 'InfoQ', 'date': '2026-02-09', 'source': 'Simulation'}, {'title': 'Understanding Langgraph for ai-agnets.: A Guide for 2024', 'url': 'https://dev.to/langgraph-for-ai-agnets.-1', 'snippet': 'This simulated guide explores Langgraph for ai-agnets. and its impact on modern software development.', 'domain': 'Dev.to', 'date': '2026-02-09', 'source': 'Simulation'}, {'title': 'Understanding Langgraph for ai-agnets.: A Guide for 2024', 'url': 'https://infoq.com/langgraph-for-ai-agnets.-2', 'snippet': 'This simulated guide explores Langgraph for ai-agnets. and its impact on modern software development.', 'domain': 'InfoQ', 'date': '2026-02-09', 'source': 'Simulation'}]
+21:27:37 |   provider: simulation
+21:27:37 | Confidence: 0.50
+21:27:37 | 
+21:27:37 | ================================================================================
+21:27:37 | EXECUTION SUMMARY
+21:27:37 | ================================================================================
+21:27:37 | 
+21:27:37 | FRESHNESS CHECK:
+21:27:37 |   Outdated: False
+21:27:37 |   Reason: No known major releases post-cutoff
+21:27:37 | 
+21:27:37 | MARKET SIGNAL:
+21:27:37 |   Adoption: low
+21:27:37 |   Hiring Signal: weak
+21:27:37 |   Ecosystem: N/A
+21:27:37 | 
+21:27:37 | FRICTION ESTIMATE:
+21:27:37 |   Overall: 0.55
+21:27:37 |   Learning Curve: medium
+21:27:37 |   Infra Cost: medium
+21:27:37 |   User Modifier: +0.00
+21:27:37 | 
+21:27:37 | COMBINED:
+21:27:37 |   Watchlist Triggered: False
+21:27:37 |   Combined Confidence: 0.65
+21:27:37 |   Timestamp: 2026-02-09T15:57:37.493662+00:00
+21:27:37 | 
+21:27:37 | ================================================================================
+21:27:37 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260209_212736.log
+21:27:37 | ================================================================================

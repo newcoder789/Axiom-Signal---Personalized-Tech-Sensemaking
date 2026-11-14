@@ -1,0 +1,86 @@
+19:48:31 | 
+19:48:31 | ================================================================================
+19:48:31 | AXIOM TOOL EXECUTION LOG
+19:48:31 | Session: 20260207_194831
+19:48:31 | Started: 2026-02-07T14:18:31.095109+00:00
+19:48:31 | ================================================================================
+19:48:31 | 
+19:48:31 | ------------------------------------------------------------
+19:48:31 | TOOL: FRESHNESS
+19:48:31 | Topic: FastAPI
+19:48:31 | Context: {'user_profile': 'Backend dev'}
+19:48:31 | ------------------------------------------------------------
+19:48:31 | Result from freshness:
+19:48:31 |   is_model_likely_outdated: False
+19:48:31 |   reason: No known major releases post-cutoff
+19:48:31 |   risk: low
+19:48:31 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:48:31 |   topic_normalized: fastapi
+19:48:31 |   version_detected: None
+19:48:31 |   version_in_query: None
+19:48:31 | Confidence: 0.70
+19:48:31 | 
+19:48:31 | ------------------------------------------------------------
+19:48:31 | TOOL: MARKET
+19:48:31 | Topic: FastAPI
+19:48:31 | Context: {'user_profile': 'Backend dev'}
+19:48:31 | ------------------------------------------------------------
+19:48:31 | Result from market:
+19:48:31 |   adoption: high
+19:48:31 |   hiring_signal: strong
+19:48:31 |   ecosystem: mature
+19:48:31 |   confidence: 0.8
+19:48:31 |   match_quality: exact
+19:48:31 |   topic_normalized: fastapi
+19:48:31 | Confidence: 0.80
+19:48:31 | 
+19:48:31 | ------------------------------------------------------------
+19:48:31 | TOOL: FRICTION
+19:48:31 | Topic: FastAPI
+19:48:31 | Context: {'user_profile': 'Backend dev'}
+19:48:31 | ------------------------------------------------------------
+19:48:31 | Result from friction:
+19:48:31 |   learning_curve: gentle
+19:48:31 |   infra_cost: low
+19:48:31 |   operational_risk: low
+19:48:31 |   baseline: 0.25
+19:48:31 |   overall_friction: 0.2
+19:48:31 |   user_modifier: -0.05
+19:48:31 |   match_quality: exact
+19:48:31 |   topic_normalized: fastapi
+19:48:31 |   confidence: 0.8
+19:48:31 | Confidence: 0.80
+19:48:31 | 
+19:48:31 | ************************************************************
+19:48:31 | DECISION: PURSUE
+19:48:31 | Rule: RULE 3
+19:48:31 | Reason: Low friction + strong market
+19:48:31 | ************************************************************
+19:48:31 | 
+19:48:31 | ================================================================================
+19:48:31 | EXECUTION SUMMARY
+19:48:31 | ================================================================================
+19:48:31 | 
+19:48:31 | FRESHNESS CHECK:
+19:48:31 |   Outdated: False
+19:48:31 |   Reason: No known major releases post-cutoff
+19:48:31 | 
+19:48:31 | MARKET SIGNAL:
+19:48:31 |   Adoption: high
+19:48:31 |   Hiring Signal: strong
+19:48:31 |   Ecosystem: N/A
+19:48:31 | 
+19:48:31 | FRICTION ESTIMATE:
+19:48:31 |   Overall: 0.2
+19:48:31 |   Learning Curve: gentle
+19:48:31 |   Infra Cost: low
+19:48:31 |   User Modifier: -0.05
+19:48:31 | 
+19:48:31 | COMBINED:
+19:48:31 |   Watchlist Triggered: False
+19:48:31 |   Combined Confidence: 0.77
+19:48:31 |   Timestamp: 2026-02-07T14:18:31.911206+00:00
+19:48:31 | 
+19:48:31 | ================================================================================
+19:48:31 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_194831.log
+19:48:31 | ================================================================================

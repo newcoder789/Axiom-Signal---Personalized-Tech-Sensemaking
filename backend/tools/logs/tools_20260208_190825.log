@@ -1,0 +1,80 @@
+19:08:25 | 
+19:08:25 | ================================================================================
+19:08:25 | AXIOM TOOL EXECUTION LOG
+19:08:25 | Session: 20260208_190825
+19:08:25 | Started: 2026-02-08T13:38:25.256705+00:00
+19:08:25 | ================================================================================
+19:08:25 | 
+19:08:25 | ------------------------------------------------------------
+19:08:25 | TOOL: FRESHNESS
+19:08:25 | Topic: Should I learn Rust?
+19:08:25 | Context: {'signal': {'status': 'ok', 'signal_summary': "Learning Rust is a topic of interest with mixed market signals, suggesting it's worth considering, but with a moderate learning curve.", 'domain': 'backend', 'time_horizon': 'short', 'confidence_level': 'medium', 'user_context_summary': 'An intermediate-level developer with medium risk tolerance and a 3-month planning horizon is considering learning Rust.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['steep learning curve for intermediate developers', 'may require significant time investment for 3-month planning horizon', 'Note: Similar decision made recently - guard against recency bias'], 'known_unknowns': [], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Intermediate level developer. Risk tolerance: medium. Planning horizon: 3 months.', 'memory_hints': '\n📊 TOPIC PATTERNS:\n• steep_learning\n  Based on 1 observations\n• steep_learning\n  Based on 1 observations\n\n🕰️ SIMILAR PAST DECISIONS:\n[NOTE] Should I learn Rust? → WATCHLIST\n  (0 days ago)\n  Reason: The feasibility is medium and the market signal is mixed, indicating that this topic is worth keepin...'}
+19:08:25 | ------------------------------------------------------------
+19:08:25 | Result from freshness:
+19:08:25 |   is_model_likely_outdated: False
+19:08:25 |   reason: No known major releases post-cutoff
+19:08:25 |   risk: low
+19:08:25 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:08:25 |   topic_normalized: should i learn rust?
+19:08:25 |   version_detected: None
+19:08:25 |   version_in_query: None
+19:08:25 | Confidence: 0.70
+19:08:25 | 
+19:08:25 | ------------------------------------------------------------
+19:08:25 | TOOL: MARKET
+19:08:25 | Topic: Should I learn Rust?
+19:08:25 | Context: {'signal': {'status': 'ok', 'signal_summary': "Learning Rust is a topic of interest with mixed market signals, suggesting it's worth considering, but with a moderate learning curve.", 'domain': 'backend', 'time_horizon': 'short', 'confidence_level': 'medium', 'user_context_summary': 'An intermediate-level developer with medium risk tolerance and a 3-month planning horizon is considering learning Rust.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['steep learning curve for intermediate developers', 'may require significant time investment for 3-month planning horizon', 'Note: Similar decision made recently - guard against recency bias'], 'known_unknowns': [], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Intermediate level developer. Risk tolerance: medium. Planning horizon: 3 months.', 'memory_hints': '\n📊 TOPIC PATTERNS:\n• steep_learning\n  Based on 1 observations\n• steep_learning\n  Based on 1 observations\n\n🕰️ SIMILAR PAST DECISIONS:\n[NOTE] Should I learn Rust? → WATCHLIST\n  (0 days ago)\n  Reason: The feasibility is medium and the market signal is mixed, indicating that this topic is worth keepin...'}
+19:08:25 | ------------------------------------------------------------
+19:08:25 | Result from market:
+19:08:25 |   adoption: medium
+19:08:25 |   hiring_signal: moderate
+19:08:25 |   ecosystem: growing
+19:08:25 |   confidence: 0.8
+19:08:25 |   match_quality: partial
+19:08:25 |   topic_normalized: should i learn rust?
+19:08:25 | Confidence: 0.80
+19:08:25 | 
+19:08:25 | ------------------------------------------------------------
+19:08:25 | TOOL: FRICTION
+19:08:25 | Topic: Should I learn Rust?
+19:08:25 | Context: {'signal': {'status': 'ok', 'signal_summary': "Learning Rust is a topic of interest with mixed market signals, suggesting it's worth considering, but with a moderate learning curve.", 'domain': 'backend', 'time_horizon': 'short', 'confidence_level': 'medium', 'user_context_summary': 'An intermediate-level developer with medium risk tolerance and a 3-month planning horizon is considering learning Rust.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['steep learning curve for intermediate developers', 'may require significant time investment for 3-month planning horizon', 'Note: Similar decision made recently - guard against recency bias'], 'known_unknowns': [], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Intermediate level developer. Risk tolerance: medium. Planning horizon: 3 months.', 'memory_hints': '\n📊 TOPIC PATTERNS:\n• steep_learning\n  Based on 1 observations\n• steep_learning\n  Based on 1 observations\n\n🕰️ SIMILAR PAST DECISIONS:\n[NOTE] Should I learn Rust? → WATCHLIST\n  (0 days ago)\n  Reason: The feasibility is medium and the market signal is mixed, indicating that this topic is worth keepin...'}
+19:08:25 | ------------------------------------------------------------
+19:08:25 | Result from friction:
+19:08:25 |   learning_curve: steep
+19:08:25 |   infra_cost: low
+19:08:25 |   operational_risk: medium
+19:08:25 |   baseline: 0.7
+19:08:25 |   overall_friction: 0.7
+19:08:25 |   user_modifier: 0.0
+19:08:25 |   match_quality: partial
+19:08:25 |   topic_normalized: should i learn rust?
+19:08:25 |   confidence: 0.8
+19:08:25 | Confidence: 0.80
+19:08:25 | 
+19:08:25 | ================================================================================
+19:08:25 | EXECUTION SUMMARY
+19:08:25 | ================================================================================
+19:08:25 | 
+19:08:25 | FRESHNESS CHECK:
+19:08:25 |   Outdated: False
+19:08:25 |   Reason: No known major releases post-cutoff
+19:08:25 | 
+19:08:25 | MARKET SIGNAL:
+19:08:25 |   Adoption: medium
+19:08:25 |   Hiring Signal: moderate
+19:08:25 |   Ecosystem: N/A
+19:08:25 | 
+19:08:25 | FRICTION ESTIMATE:
+19:08:25 |   Overall: 0.7
+19:08:25 |   Learning Curve: steep
+19:08:25 |   Infra Cost: low
+19:08:25 |   User Modifier: +0.00
+19:08:25 | 
+19:08:25 | COMBINED:
+19:08:25 |   Watchlist Triggered: False
+19:08:25 |   Combined Confidence: 0.77
+19:08:25 |   Timestamp: 2026-02-08T13:38:25.276283+00:00
+19:08:25 | 
+19:08:25 | ================================================================================
+19:08:25 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260208_190825.log
+19:08:25 | ================================================================================

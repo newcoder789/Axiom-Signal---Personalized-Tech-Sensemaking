@@ -1,0 +1,80 @@
+19:31:14 | 
+19:31:14 | ================================================================================
+19:31:14 | AXIOM TOOL EXECUTION LOG
+19:31:14 | Session: 20260208_193114
+19:31:14 | Started: 2026-02-08T14:01:14.140213+00:00
+19:31:14 | ================================================================================
+19:31:14 | 
+19:31:14 | ------------------------------------------------------------
+19:31:14 | TOOL: FRESHNESS
+19:31:14 | Topic: Rust cli
+19:31:14 | Context: {'signal': {'status': 'ok', 'signal_summary': 'Rust CLI appears to be a topic commonly described as having a steep learning curve, based on limited public discourse.', 'domain': 'backend', 'time_horizon': 'short', 'confidence_level': 'low', 'user_context_summary': 'Relevant to intermediate backend developers with a medium risk tolerance, within a 3-month timeline.'}, 'reality_check': {'feasibility': 'low', 'market_signal': 'mixed', 'risk_factors': ['steep learning curve'], 'known_unknowns': [], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Backend dev Intermediate dev developer. Risk tolerance: medium. Timeline: 3 months.', 'memory_hints': '\n📊 TOPIC PATTERNS:\n• steep_learning\n  Based on 1 observations'}
+19:31:14 | ------------------------------------------------------------
+19:31:14 | Result from freshness:
+19:31:14 |   is_model_likely_outdated: False
+19:31:14 |   reason: No known major releases post-cutoff
+19:31:14 |   risk: low
+19:31:14 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:31:14 |   topic_normalized: rust cli
+19:31:14 |   version_detected: None
+19:31:14 |   version_in_query: None
+19:31:14 | Confidence: 0.70
+19:31:14 | 
+19:31:14 | ------------------------------------------------------------
+19:31:14 | TOOL: MARKET
+19:31:14 | Topic: Rust cli
+19:31:14 | Context: {'signal': {'status': 'ok', 'signal_summary': 'Rust CLI appears to be a topic commonly described as having a steep learning curve, based on limited public discourse.', 'domain': 'backend', 'time_horizon': 'short', 'confidence_level': 'low', 'user_context_summary': 'Relevant to intermediate backend developers with a medium risk tolerance, within a 3-month timeline.'}, 'reality_check': {'feasibility': 'low', 'market_signal': 'mixed', 'risk_factors': ['steep learning curve'], 'known_unknowns': [], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Backend dev Intermediate dev developer. Risk tolerance: medium. Timeline: 3 months.', 'memory_hints': '\n📊 TOPIC PATTERNS:\n• steep_learning\n  Based on 1 observations'}
+19:31:14 | ------------------------------------------------------------
+19:31:14 | Result from market:
+19:31:14 |   adoption: medium
+19:31:14 |   hiring_signal: moderate
+19:31:14 |   ecosystem: growing
+19:31:14 |   confidence: 0.8
+19:31:14 |   match_quality: partial
+19:31:14 |   topic_normalized: rust cli
+19:31:14 | Confidence: 0.80
+19:31:14 | 
+19:31:14 | ------------------------------------------------------------
+19:31:14 | TOOL: FRICTION
+19:31:14 | Topic: Rust cli
+19:31:14 | Context: {'signal': {'status': 'ok', 'signal_summary': 'Rust CLI appears to be a topic commonly described as having a steep learning curve, based on limited public discourse.', 'domain': 'backend', 'time_horizon': 'short', 'confidence_level': 'low', 'user_context_summary': 'Relevant to intermediate backend developers with a medium risk tolerance, within a 3-month timeline.'}, 'reality_check': {'feasibility': 'low', 'market_signal': 'mixed', 'risk_factors': ['steep learning curve'], 'known_unknowns': [], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Backend dev Intermediate dev developer. Risk tolerance: medium. Timeline: 3 months.', 'memory_hints': '\n📊 TOPIC PATTERNS:\n• steep_learning\n  Based on 1 observations'}
+19:31:14 | ------------------------------------------------------------
+19:31:14 | Result from friction:
+19:31:14 |   learning_curve: steep
+19:31:14 |   infra_cost: low
+19:31:14 |   operational_risk: medium
+19:31:14 |   baseline: 0.7
+19:31:14 |   overall_friction: 0.7
+19:31:14 |   user_modifier: 0.0
+19:31:14 |   match_quality: partial
+19:31:14 |   topic_normalized: rust cli
+19:31:14 |   confidence: 0.8
+19:31:14 | Confidence: 0.80
+19:31:14 | 
+19:31:14 | ================================================================================
+19:31:14 | EXECUTION SUMMARY
+19:31:14 | ================================================================================
+19:31:14 | 
+19:31:14 | FRESHNESS CHECK:
+19:31:14 |   Outdated: False
+19:31:14 |   Reason: No known major releases post-cutoff
+19:31:14 | 
+19:31:14 | MARKET SIGNAL:
+19:31:14 |   Adoption: medium
+19:31:14 |   Hiring Signal: moderate
+19:31:14 |   Ecosystem: N/A
+19:31:14 | 
+19:31:14 | FRICTION ESTIMATE:
+19:31:14 |   Overall: 0.7
+19:31:14 |   Learning Curve: steep
+19:31:14 |   Infra Cost: low
+19:31:14 |   User Modifier: +0.00
+19:31:14 | 
+19:31:14 | COMBINED:
+19:31:14 |   Watchlist Triggered: False
+19:31:14 |   Combined Confidence: 0.77
+19:31:14 |   Timestamp: 2026-02-08T14:01:14.173369+00:00
+19:31:14 | 
+19:31:14 | ================================================================================
+19:31:14 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260208_193114.log
+19:31:14 | ================================================================================

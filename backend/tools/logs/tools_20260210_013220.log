@@ -1,0 +1,96 @@
+01:32:20 | 
+01:32:20 | ================================================================================
+01:32:20 | AXIOM TOOL EXECUTION LOG
+01:32:20 | Session: 20260210_013220
+01:32:20 | Started: 2026-02-09T20:02:20.948605+00:00
+01:32:20 | ================================================================================
+01:32:20 | 
+01:32:20 | ------------------------------------------------------------
+01:32:20 | TOOL: FRESHNESS
+01:32:20 | Topic: FastAPI
+01:32:20 | Context: {'user_profile': 'Backend developer'}
+01:32:20 | ------------------------------------------------------------
+01:32:20 | Result from freshness:
+01:32:20 |   is_model_likely_outdated: False
+01:32:20 |   reason: No known major releases post-cutoff
+01:32:20 |   risk: low
+01:32:20 |   model_cutoff: 2024-04-01T00:00:00+00:00
+01:32:20 |   topic_normalized: fastapi
+01:32:20 |   version_detected: None
+01:32:20 |   version_in_query: None
+01:32:20 | Confidence: 0.70
+01:32:20 | 
+01:32:20 | ------------------------------------------------------------
+01:32:20 | TOOL: MARKET
+01:32:20 | Topic: FastAPI
+01:32:20 | Context: {'user_profile': 'Backend developer'}
+01:32:20 | ------------------------------------------------------------
+01:32:20 | Result from market:
+01:32:20 |   adoption: high
+01:32:20 |   hiring_signal: strong
+01:32:20 |   ecosystem: mature
+01:32:20 |   confidence: 0.8
+01:32:20 |   match_quality: exact
+01:32:20 |   topic_normalized: fastapi
+01:32:20 | Confidence: 0.80
+01:32:20 | 
+01:32:20 | ------------------------------------------------------------
+01:32:20 | TOOL: FRICTION
+01:32:20 | Topic: FastAPI
+01:32:20 | Context: {'user_profile': 'Backend developer'}
+01:32:20 | ------------------------------------------------------------
+01:32:20 | Result from friction:
+01:32:20 |   learning_curve: gentle
+01:32:20 |   infra_cost: low
+01:32:20 |   operational_risk: low
+01:32:20 |   baseline: 0.25
+01:32:20 |   overall_friction: 0.2
+01:32:20 |   user_modifier: -0.05
+01:32:20 |   match_quality: exact
+01:32:20 |   topic_normalized: fastapi
+01:32:20 |   confidence: 0.8
+01:32:20 | Confidence: 0.80
+01:32:20 | 
+01:32:20 | ------------------------------------------------------------
+01:32:20 | TOOL: SEARCH
+01:32:20 | Topic: FastAPI
+01:32:20 | Context: {'user_profile': 'Backend developer'}
+01:32:20 | ------------------------------------------------------------
+01:32:25 | Result from search:
+01:32:25 |   sources: [{'title': 'FastAPI', 'url': 'https://fastapi.tiangolo.com/', 'snippet': 'Documentation: \n\nSource Code: \n\nFastAPI is a modern, fast (high-performance), web framework for building APIs with Python based on standard Python type hints.\n\nThe key features are: [...] The key features are:\n\n Fast: Very high performance, on par with NodeJS and Go (thanks to Starlette and Pydantic). One of the fastest Python frameworks available.\n Fast to code: Increase the speed to develop features by about 200% to 300%. \\\n Fewer bugs: Reduce about 40% of human (developer) induced errors. \\\n Intuitive: Great editor support. Completion everywhere. Less time debugging.\n Easy: Designed to be easy to use and learn. Less time reading docs.\n Short: Minimize code duplication. Multiple features from each parameter declaration. Fewer bugs.\n Robust: Get production-ready code. With automatic interactive documentation.\n Standards-based: Based on (and fully compatible with) the open standards for APIs: OpenAPI (previously known as Swagger) and JSON Schema. [...] from fastapi import FastAPI from  fastapi  import FastAPI from pydantic import BaseModel from pydantic import BaseModel from  pydantic  import BaseModel  app = FastAPI() app = FastAPI()   class Item(BaseModel): class Item(BaseModel): class  Item(BaseModel): name: str  name: str name: str price: float  price: float price: float is_offer: bool | None = None  is_offer: bool | None = None is_offer: bool | None = None   @app.get("/") @app. get("/")def read_root(): def  read_root(): return {"Hello": "World"} return{"Hello": "World"}   @app.get("/items/{item_id}") @app. get("/items/{item_id} ")def read_item(item_id: int, q: str | None = None): def  read_item(item_id: int, q: str | None = None): return {"item_id": item_id, "q": q} return{"item_id": item_id, "q": q}   @app.put("/items/{item_id}")', 'domain': 'fastapi.tiangolo.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'FastAPI Tutorial: An Introduction to Using FastAPI - DataCamp', 'url': 'https://www.datacamp.com/tutorial/introduction-fastapi-tutorial', 'snippet': "## What is FastAPI\n\nFastAPI is a high-performing web framework for building APIs with Python 3.7+ based on standard Python type hints. It helps developers build applications quickly and efficiently. FastAPI is built on top of the Starlette web server and includes features that make building web applications easier, such as automatic data validation, error handling, and interactive API docs.\n\nWe will look at all these features individually in this section. First, let’s look at key features as pointed out in the original documentation of FastAPI. [...] ## Conclusion\n\nThe article discussed the idea of API and why they are used. API is important in modern architecture because it allows different software programs to share data and functionality. This makes it possible to create complex systems that are more reliable and easier to maintain.\n\nWe then deep dive into a relatively new framework in Python called FastAPI. FastAPI is a newer API that is designed to be easy to use and efficient. It is a great option for developers who want to create an API quickly and easily.\n\nGitHub star history - created using star-history.com\n\nIf you also want to learn how to create a simple API from a machine learning model in Python using Flask, check out this easy-to-follow, Turning Machine Learning Models into APIs in Python tutorial.\n\n## FastAPI FAQs [...] |  |  |  |  |\n ---  --- |\n|  | Django | Flask | FastAPI |\n| Community | Big.  66K GitHub stars | Big.  61K GitHub stars | Big.  50K GitHub stars |\n| Performance | Django is massive. It isn't the best in terms of performance. | Flask is a micro web framework. It performs better than Django. | FastAPI is one of the fastest web frameworks with native async support that adds to the efficiency of the framework. |\n| Async support | Yes, with limited latency. | No.  Needs Asyncio | FastAPI provides native async support. |\n| Ease of use | Django is massive and hence a bit complicated to learn. | Flask is easy to learn and pretty straightforward in use. | FastAPI is the simplest of all three. |\n| Interactive Documentation | Not interactive | No | Yes (OpenAI, Redoc) |", 'domain': 'datacamp.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'FastAPI - Wikipedia', 'url': 'https://en.wikipedia.org/wiki/FastAPI', 'snippet': '| FastAPI |\n\n| Developer | Sebastián Ramírez |\n| Initial release | December 5, 2018; 7 years ago (2018-12-05) |\n| Stable release | 0.124.4  / 12 December 2025; 59 days ago (12 December 2025) |\n|  |\n| Written in | Python "Python (programming language)") |\n| Type | Web framework |\n| License | MIT |\n| Website | fastapi.tiangolo.com |\n| Repository "Repository (version control)") | github.com/tiangolo/fastapi |\n\nFastAPI is a web framework for building HTTP-based service APIs in Python "Python (programming language)") 3.8+. It uses Pydantic and type hints to validate, serialize and deserialize data. FastAPI also automatically generates OpenAPI documentation for APIs built with it. It was first released in 2018.\n\n## Components\n\n[edit]\n\n### Pydantic\n\n[edit] [...] ### Background tasks\n\n[edit]\n\nFastAPI enables the execution of background tasks after an HTTP response has been sent to the client. This allows the API to immediately respond to user requests while simultaneously processing non-critical or time-consuming operations in the background. Typical applications include sending email notifications, updating caches, or performing data post-processing. [...] ## Components\n\n[edit]\n\n### Pydantic\n\n[edit]\n\nPydantic is a data validation library for Python. While writing code in an IDE, Pydantic provides type hints based on annotations. FastAPI extensively utilizes Pydantic models for data validation, serialization, and automatic API documentation. These models are using standard Python type hints, providing a declarative way to specify the structure and types of data for incoming requests (e.g., HTTP bodies) and outgoing responses.', 'domain': 'en.wikipedia.org', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'FastAPI - Introduction - GeeksforGeeks', 'url': 'https://www.geeksforgeeks.org/python/fastapi-introduction/', 'snippet': "geeksforgeeks\n\n# FastAPI - Introduction\n\nFastAPI is a modern and high-performance Python web framework used to build APIs quickly and efficiently. Designed with simplicity it allows developers to create RESTful APIs using Python's type hints which also enable automatic validation and error handling.\n\nOne of FastAPI’s key features is its ability to generate interactive API documentation automatically making it easier to test and understand API endpoints. It is an ideal choice for beginners and professionals who want to build fast, secure and scalable web applications with minimal effort.\n\n## Features of FastAPI\n\n## Installation and Setup of FastAPI\n\nTo get started with FastAPI:\n\n1. Install Python 3: Make sure Python 3.7 or above is installed.", 'domain': 'geeksforgeeks.org', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'FastAPI: The Modern Python Web Framework That Bridges ...', 'url': 'https://medium.com/codex/fastapi-the-modern-python-web-framework-that-bridges-performance-and-simplicity-cfc4ab807418', 'snippet': 'Sitemap\n\nOpen in app\n\nSign in\n\nSign in\n\n·\n\nEverything connected with Tech & Code. Follow to join our 1M+ monthly readers\n\n# FastAPI: The Modern Python Web Framework That Bridges Performance and Simplicity\n\n## Why choose FastAPI when Django and Flask already exist? How does FastAPI differ from Node.js or Spring Boot in handling async workloads? Let’s dive in with diagrams and real-world use cases.\n\nEresh Gorantla\n\n5 min readJul 2, 2025\n\n## What is FastAPI?\n\nFastAPI is a modern, fast (high-performance) web framework for building APIs with Python 3.7+ based on standard Python type hints. It’s built on top of Starlette (ASGI) and Pydantic (data validation).\n\n### Key Features [...] ## How FastAPI Leverages Non-Blocking I/O\n\nPlease have a look at below code\n\n```\nfrom fastapi import FastAPIimport httpxapp = FastAPI()@app.get("/fetch-data")async def fetch_data():    async with httpx.AsyncClient() as client:        response = await client.get("<Endpoint>")        return response.json() from import import@app.get("/fetch-data")"/fetch-data""/fetch-data" async def fetch_data async with as await"<Endpoint>" return\n```\n\n No thread is blocked during the HTTP call\n Event loop switches to another request\n Maximizes throughput with fewer threads\n\n## FastAPI Components Overview\n\nFastAPI is modular by design. It gives you granular control of:\n\n Request handling\n Routing\n Data validation\n Middleware\n Dependency Injection\n Auth/Security\n Docs generation [...] > Supported mechanisms  \n> OAuth2 with password flow  \n> JWT bearer tokens  \n> HTTP Basic Auth  \n> API Key in header/query/cookie  \n> Scopes and role-based access control\n\n### Built-in Auto Docs with OpenAPI\n\nFastAPI generates interactive Swagger and ReDoc docs:\n\n /docs → Swagger UI\n /redoc → ReDoc\n\nAll these are derived from Type hints, Pydantic models, Path/query/header, params, Response schemas.\n\n### Validation with Pydantic\n\nRequest models automatically validate inputs and provide descriptive errors.', 'domain': 'medium.com', 'date': '2026-02-09', 'source': 'Tavily'}]
+01:32:25 |   provider: tavily
+01:32:25 | Confidence: 0.90
+01:32:25 | 
+01:32:25 | ************************************************************
+01:32:25 | DECISION: PURSUE
+01:32:25 | Rule: RULE 3
+01:32:25 | Reason: Low friction + strong market
+01:32:25 | ************************************************************
+01:32:25 | 
+01:32:25 | ================================================================================
+01:32:25 | EXECUTION SUMMARY
+01:32:25 | ================================================================================
+01:32:25 | 
+01:32:25 | FRESHNESS CHECK:
+01:32:25 |   Outdated: False
+01:32:25 |   Reason: No known major releases post-cutoff
+01:32:25 | 
+01:32:25 | MARKET SIGNAL:
+01:32:25 |   Adoption: high
+01:32:25 |   Hiring Signal: strong
+01:32:25 |   Ecosystem: N/A
+01:32:25 | 
+01:32:25 | FRICTION ESTIMATE:
+01:32:25 |   Overall: 0.2
+01:32:25 |   Learning Curve: gentle
+01:32:25 |   Infra Cost: low
+01:32:25 |   User Modifier: -0.05
+01:32:25 | 
+01:32:25 | COMBINED:
+01:32:25 |   Watchlist Triggered: False
+01:32:25 |   Combined Confidence: 0.8
+01:32:25 |   Timestamp: 2026-02-09T20:02:25.685705+00:00
+01:32:25 | 
+01:32:25 | ================================================================================
+01:32:25 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260210_013220.log
+01:32:25 | ================================================================================

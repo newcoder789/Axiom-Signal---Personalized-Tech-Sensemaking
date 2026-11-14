@@ -1,0 +1,90 @@
+20:40:05 | 
+20:40:05 | ================================================================================
+20:40:05 | AXIOM TOOL EXECUTION LOG
+20:40:05 | Session: 20260209_204005
+20:40:05 | Started: 2026-02-09T15:10:05.195653+00:00
+20:40:05 | ================================================================================
+20:40:05 | 
+20:40:05 | ------------------------------------------------------------
+20:40:05 | TOOL: FRESHNESS
+20:40:05 | Topic: Svelte for production apps
+20:40:05 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+20:40:05 | ------------------------------------------------------------
+20:40:05 | Result from freshness:
+20:40:05 |   is_model_likely_outdated: False
+20:40:05 |   reason: No known major releases post-cutoff
+20:40:05 |   risk: low
+20:40:05 |   model_cutoff: 2024-04-01T00:00:00+00:00
+20:40:05 |   topic_normalized: svelte production apps
+20:40:05 |   version_detected: None
+20:40:05 |   version_in_query: None
+20:40:05 | Confidence: 0.70
+20:40:05 | 
+20:40:05 | ------------------------------------------------------------
+20:40:05 | TOOL: MARKET
+20:40:05 | Topic: Svelte for production apps
+20:40:05 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+20:40:05 | ------------------------------------------------------------
+20:40:05 | Result from market:
+20:40:05 |   adoption: medium
+20:40:05 |   hiring_signal: moderate
+20:40:05 |   ecosystem: growing
+20:40:05 |   confidence: 0.7
+20:40:05 |   match_quality: partial
+20:40:05 |   topic_normalized: svelte production apps
+20:40:05 | Confidence: 0.70
+20:40:05 | 
+20:40:05 | ------------------------------------------------------------
+20:40:05 | TOOL: FRICTION
+20:40:05 | Topic: Svelte for production apps
+20:40:05 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+20:40:05 | ------------------------------------------------------------
+20:40:05 | Result from friction:
+20:40:05 |   learning_curve: medium
+20:40:05 |   infra_cost: low
+20:40:05 |   operational_risk: low
+20:40:05 |   baseline: 0.4
+20:40:05 |   overall_friction: 0.4
+20:40:05 |   user_modifier: 0.0
+20:40:05 |   match_quality: partial
+20:40:05 |   topic_normalized: svelte production apps
+20:40:05 |   confidence: 0.8
+20:40:05 | Confidence: 0.80
+20:40:05 | 
+20:40:05 | ------------------------------------------------------------
+20:40:05 | TOOL: SEARCH
+20:40:05 | Topic: Svelte for production apps
+20:40:05 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+20:40:05 | ------------------------------------------------------------
+20:40:05 | Result from search:
+20:40:05 |   sources: [{'title': 'Understanding Svelte for production apps: A Guide for 2024', 'url': 'https://news.ycombinator.com/svelte-for-production-apps-0', 'snippet': 'This simulated guide explores Svelte for production apps and its impact on modern software development.', 'domain': 'Hacker News', 'date': '2026-02-09', 'source': 'Simulation'}, {'title': 'Understanding Svelte for production apps: A Guide for 2024', 'url': 'https://medium.com/svelte-for-production-apps-1', 'snippet': 'This simulated guide explores Svelte for production apps and its impact on modern software development.', 'domain': 'Medium', 'date': '2026-02-09', 'source': 'Simulation'}, {'title': 'Understanding Svelte for production apps: A Guide for 2024', 'url': 'https://medium.com/svelte-for-production-apps-2', 'snippet': 'This simulated guide explores Svelte for production apps and its impact on modern software development.', 'domain': 'Medium', 'date': '2026-02-09', 'source': 'Simulation'}]
+20:40:05 |   provider: simulation
+20:40:05 | Confidence: 0.50
+20:40:05 | 
+20:40:05 | ================================================================================
+20:40:05 | EXECUTION SUMMARY
+20:40:05 | ================================================================================
+20:40:05 | 
+20:40:05 | FRESHNESS CHECK:
+20:40:05 |   Outdated: False
+20:40:05 |   Reason: No known major releases post-cutoff
+20:40:05 | 
+20:40:05 | MARKET SIGNAL:
+20:40:05 |   Adoption: medium
+20:40:05 |   Hiring Signal: moderate
+20:40:05 |   Ecosystem: N/A
+20:40:05 | 
+20:40:05 | FRICTION ESTIMATE:
+20:40:05 |   Overall: 0.4
+20:40:05 |   Learning Curve: medium
+20:40:05 |   Infra Cost: low
+20:40:05 |   User Modifier: +0.00
+20:40:05 | 
+20:40:05 | COMBINED:
+20:40:05 |   Watchlist Triggered: False
+20:40:05 |   Combined Confidence: 0.68
+20:40:05 |   Timestamp: 2026-02-09T15:10:05.393882+00:00
+20:40:05 | 
+20:40:05 | ================================================================================
+20:40:05 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260209_204005.log
+20:40:05 | ================================================================================

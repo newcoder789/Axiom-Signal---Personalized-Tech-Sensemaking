@@ -1,0 +1,96 @@
+01:32:13 | 
+01:32:13 | ================================================================================
+01:32:13 | AXIOM TOOL EXECUTION LOG
+01:32:13 | Session: 20260210_013213
+01:32:13 | Started: 2026-02-09T20:02:13.032659+00:00
+01:32:13 | ================================================================================
+01:32:13 | 
+01:32:13 | ------------------------------------------------------------
+01:32:13 | TOOL: FRESHNESS
+01:32:13 | Topic: PostgreSQL 17
+01:32:13 | Context: {'user_profile': 'Backend developer'}
+01:32:13 | ------------------------------------------------------------
+01:32:13 | Result from freshness:
+01:32:13 |   is_model_likely_outdated: True
+01:32:13 |   reason: Major release 17 on 2024-09-26 after model cutoff
+01:32:13 |   risk: high
+01:32:13 |   model_cutoff: 2024-04-01T00:00:00+00:00
+01:32:13 |   topic_normalized: postgresql 17
+01:32:13 |   version_detected: 17
+01:32:13 |   version_in_query: 17
+01:32:13 | Confidence: 0.85
+01:32:13 | 
+01:32:13 | ------------------------------------------------------------
+01:32:13 | TOOL: MARKET
+01:32:13 | Topic: PostgreSQL 17
+01:32:13 | Context: {'user_profile': 'Backend developer'}
+01:32:13 | ------------------------------------------------------------
+01:32:13 | Result from market:
+01:32:13 |   adoption: high
+01:32:13 |   hiring_signal: strong
+01:32:13 |   ecosystem: mature
+01:32:13 |   confidence: 0.9
+01:32:13 |   match_quality: exact
+01:32:13 |   topic_normalized: postgresql
+01:32:13 | Confidence: 0.90
+01:32:13 | 
+01:32:13 | ------------------------------------------------------------
+01:32:13 | TOOL: FRICTION
+01:32:13 | Topic: PostgreSQL 17
+01:32:13 | Context: {'user_profile': 'Backend developer'}
+01:32:13 | ------------------------------------------------------------
+01:32:13 | Result from friction:
+01:32:13 |   learning_curve: medium
+01:32:13 |   infra_cost: low
+01:32:13 |   operational_risk: low
+01:32:13 |   baseline: 0.4
+01:32:13 |   overall_friction: 0.35
+01:32:13 |   user_modifier: -0.05
+01:32:13 |   match_quality: exact
+01:32:13 |   topic_normalized: postgresql
+01:32:13 |   confidence: 0.8
+01:32:13 | Confidence: 0.80
+01:32:13 | 
+01:32:13 | ------------------------------------------------------------
+01:32:13 | TOOL: SEARCH
+01:32:13 | Topic: PostgreSQL 17
+01:32:13 | Context: {'user_profile': 'Backend developer'}
+01:32:13 | ------------------------------------------------------------
+01:32:16 | Result from search:
+01:32:16 |   sources: [{'title': 'PostgreSQL 17 Released!', 'url': 'https://www.postgresql.org/about/news/postgresql-17-released-2936/', 'snippet': 'PostgreSQL 17 builds on decades of open source development, improving its\nperformance and scalability while adapting to emergent data access and storage\npatterns. This release of PostgreSQL adds\nsignificant overall performance gains, including an overhauled memory management\nimplementation for vacuum, optimizations to storage access and improvements for\nhigh concurrency workloads, speedups in bulk loading and exports, and query\nexecution improvements for indexes. PostgreSQL 17 has features that benefit\nbrand new workloads and critical systems alike, such as additions to the\ndeveloper experience with the SQL/JSON `JSON_TABLE` command, and enhancements to\nlogical replication that simplify management of high availability workloads and\nmajor version upgrades.\n\n`JSON_TABLE` [...] `JSON_TABLE`\n\n"PostgreSQL 17 highlights how the global open source community, which drives the\ndevelopment of PostgreSQL, builds enhancements that help users at all stages of\ntheir database journey," said Jonathan Katz, a member of the PostgreSQL core\nteam. "Whether it\'s improvements for operating databases at scale or\nnew features that build on a delightful developer experience, PostgreSQL 17\nwill enhance your data management experience."\n\nPostgreSQL, an innovative data management system known for its reliability,\nrobustness, and extensibility, benefits from over 25 years of open source\ndevelopment from a global developer community and has become the preferred open\nsource relational database for organizations of all sizes.\n\n### System-wide performance gains [...] PostgreSQL Elephant Logo\n\n## Quick Links\n\n# PostgreSQL 17 Released!\n\nThe PostgreSQL Global Development Group\ntoday announced the release of PostgreSQL 17,\nthe latest version of the world\'s most advanced open source database.', 'domain': 'postgresql.org', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'PostgreSQL 17 - pgPedia', 'url': 'https://pgpedia.info/postgresql-versions/postgresql-17.html', 'snippet': '# PostgreSQL 17\n\n`PostgreSQL 17` is the latest PostgreSQL major release, released in September 2024.\n\n Release notes (source)\n Released: 2024-09-26\n Current minor version: 17.7 (2025-11-13)\n EOL: 2029-11 (estimated)\n Documentation: PostgreSQL 17 (Index)\n GIT branch: REL\\_17\\_STABLE\n\n### Minor version releases\n\n 17.7 (2025-11-13; release notes; announcement)\n 17.6 (2025-08-14; release notes; announcement)\n 17.5 (2025-05-08; release notes; announcement)\n 17.4 (2025-02-20; release notes; announcement)\n 17.3 (2025-02-13; release notes; announcement)\n 17.2 (2024-11-21; release notes; announcement)\n 17.1 (2024-11-14; release notes; announcement)\n\n## Features\n\n support for incremental backup (initial commit dc212340)\n failover control for logical replication\n\n## Source code and build changes', 'domain': 'pgpedia.info', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'PostgreSQL 17 is now available on IBM Cloud', 'url': 'https://www.ibm.com/new/announcements/postgresql-17-is-now-available-on-ibm-cloud', 'snippet': "PostgreSQL 17 delivers significant performance improvements across various aspects of database operations. This release includes optimizations in query planning and execution, further advancements in parallel query processing, and targeted improvements for specific workload types, leading to faster query execution and reduced resource consumption.\n\n## Developer-friendly enhancements: Empowering your development teams [...] PostgreSQL 17 introduces new features to enhance performance, scalability, security and developer productivity. Improvements to application performance include optimized memory management, faster query execution and accelerated bulk operations. It's a game-changer for unlocking serious performance gains, effortless scaling and boosted developer productivity\n\nWith IBM Cloud's robust ecosystem of extensions and plugins, PostgreSQL 17 enables clients to efficiently build and manage complex, high-performance applications while benefiting from continued improvements in handling data at any scale.\n\n## Performance boosts across the board: Enhanced query execution [...] PostgreSQL 17 continues to focus on developer experience with new and improved features. This release includes new built-in functions for common data manipulation tasks, refinements to existing SQL syntax for improved readability and expressiveness, and enhancements to the extension ecosystem, providing access to a broader range of specialized functionalities. For a complete list of new features, please refer to the manual.\n\nIn addition, customers can continue to access powerful IBM Cloud integrations, such as IBM Cloud Monitoring and IBM Log Analysis for observability, IBM Key Protect for IBM Cloud, and IBM Cloud Hyper Protect Crypto Services for encryption key management.\n\n## Fully managed for enterprise readiness", 'domain': 'ibm.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'Exploring PostgreSQL 17: New Features & Enhancements', 'url': 'https://www.enterprisedb.com/blog/exploring-postgresql-17-new-features-enhancements', 'snippet': '## Improved Logical Replication Dynamics\n\nOne of the more impactful changes in PostgreSQL 17 is the improved interaction between logical replication, physical replication failover, and upgrading processes. Logical replication allows for more granular data synchronization, which is crucial for scenarios where only specific tables or data sets need to be replicated. The ability to failover logical replication slots without having to recreate them significantly enhances the high availability and disaster recovery capabilities of PostgreSQL, making it an even more robust choice for mission-critical applications. [...] As PostgreSQL 17 approaches its official release this fall, it’s clear that this version is packed with features and enhancements that will benefit a wide range of users—from developers working with JSON data to enterprises needing robust, high-availability solutions. The webinar provided a comprehensive overview of these advancements, making it evident that PostgreSQL 17 is not just an incremental update but a significant step forward in database technology. [...] # New in PostgreSQL 17\n\n## Support for incremental backups\n\nOne of the most anticipated features in PostgreSQL 17 is support for incremental backups. While traditional base backups require a full database copy, incremental backups capture only what has changed since the last backup. If you read our blog about Incremental Backup then you already understand how Barman 3.11 and PostgreSQL 17 form a powerful duo capable of delivering seamless enterprise-grade backup strategies. This new functionality will be integrated directly into the server, which will dramatically decrease both storage requirements and recovery times. The feature is important in enterprise database environments where complete backup is time-consuming and resource-intensive.\n\n## JSON flexibility with PostgreSQL', 'domain': 'enterprisedb.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'PostgreSQL 17 - A Major Step Forward in Performance ...', 'url': 'https://www.pgedge.com/blog/postgresql-17-a-major-step-forward-in-performance-logical-replication-and-more', 'snippet': "PostgreSQL 17 continues to enhance performance and capabilities around CTEs, including improvements in query planning and execution. Older versions of Postgres treat CTEs as optimization fences, meaning the planner could not push down predicates into them. However, from PostgreSQL 12 onward, you can define more efficient execution plans. You should always analyze your queries and consider the execution plans when performance is critical.\n\nPerformance tip: If you will be referring to the same result set multiple times, create the CTE with the `MATERIALIZED` keyword. When you create a materialized CTE, Postgres computes and stores the result of the parent query. Then, subsequent queries aren't required to perform complex computations multiple times if you reference the CTE multiple times. [...] `ScalarArrayOpExpr` allows PostgreSQL to optimize queries that involve multiple comparisons that use `IN` or `ANY`.  PostgreSQL 17 has introduced new performance enhancements to make these operations even faster.\n\nIn PostgreSQL 17, significant improvements have been made to B-tree index scans, which optimize performance, particularly for queries with large `IN` lists or `ANY` conditions. These enhancements reduce the number of index scans performed by the system, thereby decreasing CPU and buffer page contention, resulting in faster query execution. [...] One of the key improvements is in handling Scalar Array Operation Expressions (`SAOP`), which allows more efficient traversal of B-tree indexes, particularly for multidimensional queries. For example, when you have multiple index columns (each with its own `IN` list), PostgreSQL 17 can now process these operations more efficiently in a single index scan, rather than multiple scans as in earlier versions. This can lead to performance gains of 20-30% in CPU-bound workloads where page accesses were previously a bottleneck.\n\nAdditionally, PostgreSQL 17 introduces better management of internal locks, further enhancing performance for high-concurrency workloads, especially when scanning multiple dimensions within a B-tree index.", 'domain': 'pgedge.com', 'date': '2026-02-09', 'source': 'Tavily'}]
+01:32:16 |   provider: tavily
+01:32:16 | Confidence: 0.90
+01:32:16 | 
+01:32:16 | ************************************************************
+01:32:16 | DECISION: WATCHLIST
+01:32:16 | Rule: RULE 1
+01:32:16 | Reason: Major release 17 on 2024-09-26 after model cutoff
+01:32:16 | ************************************************************
+01:32:16 | 
+01:32:16 | ================================================================================
+01:32:16 | EXECUTION SUMMARY
+01:32:16 | ================================================================================
+01:32:16 | 
+01:32:16 | FRESHNESS CHECK:
+01:32:16 |   Outdated: True
+01:32:16 |   Reason: Major release 17 on 2024-09-26 after model cutoff
+01:32:16 | 
+01:32:16 | MARKET SIGNAL:
+01:32:16 |   Adoption: high
+01:32:16 |   Hiring Signal: strong
+01:32:16 |   Ecosystem: N/A
+01:32:16 | 
+01:32:16 | FRICTION ESTIMATE:
+01:32:16 |   Overall: 0.35
+01:32:16 |   Learning Curve: medium
+01:32:16 |   Infra Cost: low
+01:32:16 |   User Modifier: -0.05
+01:32:16 | 
+01:32:16 | COMBINED:
+01:32:16 |   Watchlist Triggered: True
+01:32:16 |   Combined Confidence: 0.86
+01:32:16 |   Timestamp: 2026-02-09T20:02:16.443687+00:00
+01:32:16 | 
+01:32:16 | ================================================================================
+01:32:16 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260210_013213.log
+01:32:16 | ================================================================================

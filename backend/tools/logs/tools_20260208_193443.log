@@ -1,0 +1,80 @@
+19:34:43 | 
+19:34:43 | ================================================================================
+19:34:43 | AXIOM TOOL EXECUTION LOG
+19:34:43 | Session: 20260208_193443
+19:34:43 | Started: 2026-02-08T14:04:43.166971+00:00
+19:34:43 | ================================================================================
+19:34:43 | 
+19:34:43 | ------------------------------------------------------------
+19:34:43 | TOOL: FRESHNESS
+19:34:43 | Topic: Postgres
+19:34:43 | Context: {'signal': {'status': 'ok', 'signal_summary': 'Postgres is commonly described as a production-ready database system, but appears to have a steep learning curve. Uncertainty exists due to limited observations.', 'domain': 'database', 'time_horizon': 'medium', 'confidence_level': 'medium', 'user_context_summary': 'This topic is relevant to a backend developer with intermediate skills, aiming to implement a database solution within a 3-month timeline. The medium risk tolerance suggests a balanced approach to learning and implementation.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['steep learning curve for backend developers with intermediate skills', 'limited production-ready experience for users with 3-month timeline'], 'known_unknowns': ['uncertainty exists due to limited observations', 'Postgres is commonly described as a production-ready database system'], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Backend dev intermediate dev developer. Risk tolerance: medium. Timeline: 3 months.', 'memory_hints': '\n📊 TOPIC PATTERNS:\n• production_ready\n  Based on 1 observations\n• steep_learning\n  Based on 2 observations'}
+19:34:43 | ------------------------------------------------------------
+19:34:43 | Result from freshness:
+19:34:43 |   is_model_likely_outdated: False
+19:34:43 |   reason: No known major releases post-cutoff
+19:34:43 |   risk: low
+19:34:43 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:34:43 |   topic_normalized: postgres
+19:34:43 |   version_detected: None
+19:34:43 |   version_in_query: None
+19:34:43 | Confidence: 0.70
+19:34:43 | 
+19:34:43 | ------------------------------------------------------------
+19:34:43 | TOOL: MARKET
+19:34:43 | Topic: Postgres
+19:34:43 | Context: {'signal': {'status': 'ok', 'signal_summary': 'Postgres is commonly described as a production-ready database system, but appears to have a steep learning curve. Uncertainty exists due to limited observations.', 'domain': 'database', 'time_horizon': 'medium', 'confidence_level': 'medium', 'user_context_summary': 'This topic is relevant to a backend developer with intermediate skills, aiming to implement a database solution within a 3-month timeline. The medium risk tolerance suggests a balanced approach to learning and implementation.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['steep learning curve for backend developers with intermediate skills', 'limited production-ready experience for users with 3-month timeline'], 'known_unknowns': ['uncertainty exists due to limited observations', 'Postgres is commonly described as a production-ready database system'], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Backend dev intermediate dev developer. Risk tolerance: medium. Timeline: 3 months.', 'memory_hints': '\n📊 TOPIC PATTERNS:\n• production_ready\n  Based on 1 observations\n• steep_learning\n  Based on 2 observations'}
+19:34:43 | ------------------------------------------------------------
+19:34:43 | Result from market:
+19:34:43 |   adoption: high
+19:34:43 |   hiring_signal: strong
+19:34:43 |   ecosystem: mature
+19:34:43 |   confidence: 0.9
+19:34:43 |   match_quality: partial
+19:34:43 |   topic_normalized: postgres
+19:34:43 | Confidence: 0.90
+19:34:43 | 
+19:34:43 | ------------------------------------------------------------
+19:34:43 | TOOL: FRICTION
+19:34:43 | Topic: Postgres
+19:34:43 | Context: {'signal': {'status': 'ok', 'signal_summary': 'Postgres is commonly described as a production-ready database system, but appears to have a steep learning curve. Uncertainty exists due to limited observations.', 'domain': 'database', 'time_horizon': 'medium', 'confidence_level': 'medium', 'user_context_summary': 'This topic is relevant to a backend developer with intermediate skills, aiming to implement a database solution within a 3-month timeline. The medium risk tolerance suggests a balanced approach to learning and implementation.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['steep learning curve for backend developers with intermediate skills', 'limited production-ready experience for users with 3-month timeline'], 'known_unknowns': ['uncertainty exists due to limited observations', 'Postgres is commonly described as a production-ready database system'], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Backend dev intermediate dev developer. Risk tolerance: medium. Timeline: 3 months.', 'memory_hints': '\n📊 TOPIC PATTERNS:\n• production_ready\n  Based on 1 observations\n• steep_learning\n  Based on 2 observations'}
+19:34:43 | ------------------------------------------------------------
+19:34:43 | Result from friction:
+19:34:43 |   learning_curve: medium
+19:34:43 |   infra_cost: low
+19:34:43 |   operational_risk: low
+19:34:43 |   baseline: 0.4
+19:34:43 |   overall_friction: 0.4
+19:34:43 |   user_modifier: 0.0
+19:34:43 |   match_quality: partial
+19:34:43 |   topic_normalized: postgres
+19:34:43 |   confidence: 0.8
+19:34:43 | Confidence: 0.80
+19:34:43 | 
+19:34:43 | ================================================================================
+19:34:43 | EXECUTION SUMMARY
+19:34:43 | ================================================================================
+19:34:43 | 
+19:34:43 | FRESHNESS CHECK:
+19:34:43 |   Outdated: False
+19:34:43 |   Reason: No known major releases post-cutoff
+19:34:43 | 
+19:34:43 | MARKET SIGNAL:
+19:34:43 |   Adoption: high
+19:34:43 |   Hiring Signal: strong
+19:34:43 |   Ecosystem: N/A
+19:34:43 | 
+19:34:43 | FRICTION ESTIMATE:
+19:34:43 |   Overall: 0.4
+19:34:43 |   Learning Curve: medium
+19:34:43 |   Infra Cost: low
+19:34:43 |   User Modifier: +0.00
+19:34:43 | 
+19:34:43 | COMBINED:
+19:34:43 |   Watchlist Triggered: False
+19:34:43 |   Combined Confidence: 0.8
+19:34:43 |   Timestamp: 2026-02-08T14:04:43.189167+00:00
+19:34:43 | 
+19:34:43 | ================================================================================
+19:34:43 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260208_193443.log
+19:34:43 | ================================================================================

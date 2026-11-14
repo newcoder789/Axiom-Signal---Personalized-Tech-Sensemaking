@@ -1,0 +1,90 @@
+01:23:34 | 
+01:23:34 | ================================================================================
+01:23:34 | AXIOM TOOL EXECUTION LOG
+01:23:34 | Session: 20260210_012334
+01:23:34 | Started: 2026-02-09T19:53:34.569715+00:00
+01:23:34 | ================================================================================
+01:23:34 | 
+01:23:34 | ------------------------------------------------------------
+01:23:34 | TOOL: FRESHNESS
+01:23:34 | Topic: should i work on fixing my daily schedule
+01:23:34 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+01:23:34 | ------------------------------------------------------------
+01:23:34 | Result from freshness:
+01:23:34 |   is_model_likely_outdated: False
+01:23:34 |   reason: No known major releases post-cutoff
+01:23:34 |   risk: low
+01:23:34 |   model_cutoff: 2024-04-01T00:00:00+00:00
+01:23:34 |   topic_normalized: should i work on fixing my daily schedule
+01:23:34 |   version_detected: None
+01:23:34 |   version_in_query: None
+01:23:34 | Confidence: 0.70
+01:23:34 | 
+01:23:34 | ------------------------------------------------------------
+01:23:34 | TOOL: MARKET
+01:23:34 | Topic: should i work on fixing my daily schedule
+01:23:34 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+01:23:34 | ------------------------------------------------------------
+01:23:34 | Result from market:
+01:23:34 |   adoption: low
+01:23:34 |   hiring_signal: weak
+01:23:34 |   ecosystem: immature
+01:23:34 |   confidence: 0.4
+01:23:34 |   match_quality: none
+01:23:34 |   topic_normalized: should i work on fixing my daily schedule
+01:23:34 | Confidence: 0.40
+01:23:34 | 
+01:23:34 | ------------------------------------------------------------
+01:23:34 | TOOL: FRICTION
+01:23:34 | Topic: should i work on fixing my daily schedule
+01:23:34 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+01:23:34 | ------------------------------------------------------------
+01:23:34 | Result from friction:
+01:23:34 |   learning_curve: medium
+01:23:34 |   infra_cost: medium
+01:23:34 |   operational_risk: medium
+01:23:34 |   baseline: 0.5
+01:23:34 |   overall_friction: 0.5
+01:23:34 |   user_modifier: 0.0
+01:23:34 |   match_quality: estimated
+01:23:34 |   topic_normalized: should i work on fixing my daily schedule
+01:23:34 |   confidence: 0.5
+01:23:34 | Confidence: 0.50
+01:23:34 | 
+01:23:34 | ------------------------------------------------------------
+01:23:34 | TOOL: SEARCH
+01:23:34 | Topic: should i work on fixing my daily schedule
+01:23:34 | Context: {'user_profile': 'Backend dev 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+01:23:34 | ------------------------------------------------------------
+01:23:37 | Result from search:
+01:23:37 |   sources: [{'title': 'How To Actually Stick To A Schedule (Even if you lack discipline)', 'url': 'https://www.youtube.com/watch?v=jcaMtfZU0GI', 'snippet': "all about my schedule I would plan my day close a notbook and set it to the side ready to work on my first task but after that I would just go through my day and do whatever task I felt like doing or do anything else even if it wasn't work all because once I spent 60 minutes or so working on a certain task it was easy to forget that I had a plan to follow and often I would just go with the flow doing whatever I thought I should do next which was rarely what I knew I needed to do this is even more true if you have an important task that you're avoiding since we as humans will always try to conserve the most energy possible by going down the path of least resistance unless we have a reason otherwise so to fix this I started keeping my notebook open and beside me on my desk at all times this [...] 50% of that work is at a lower quality than your best and hence it's actually counterproductive to complete so what I decided to do was to follow the principles of deep work and schedule every R of my day this way I could plan my tasks in 60 to 120 minute blocks of time and after each task is complete I could take a 15 to 30 minute break I worked in line with the science of flow and focus allowing me to work less but get more done and get it done to a higher quality which if I don't stick to my schedule that can't happen I end up falling behind and having to work more to catch up or I just don't do any of the work and feel anxious or guilty neither of which I want this gives me an incentive to stick to my schedule because if I stick to my schedule I have the opportunity to work less but [...] to have your schedule in front of you at all times so that what you have to do is obvious and in plain sight rather than hidden in play sight now if you want to see how I actually use the pocket notebook to plan my day check out the video that I will link at the end of this one when I did sit down to do the work that I scheduled I would always try to do it in a state of deep work undistracted fully focused for 60 to 120 Minutes at a time but more often than not I would end up avoiding the work and procrastinating or if I sat down to do it I would get up and quit after 20 minutes because I would tell myself I couldn't focus but really I just didn't understand flow and focus that was until I read the book The Art of Impossible by Steven Cotler when you're trying to work on important tasks", 'domain': 'youtube.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'How to create the best daily routine: 10 simple habits for success', 'url': 'https://www.calm.com/blog/daily-routine', 'snippet': '## The benefits of having a daily routine\n\nA daily routine is a set of structured habits that help bring consistency, productivity, and balance to your life. Whether it’s a morning exercise session, a workday focus plan, or an evening wind-down ritual, daily routines help reduce decision fatigue and create a sense of stability.\n\nHaving a well-thought-out daily routine can bring structure and efficiency to your life, allowing you more time and mental energy to engage in activities that bring you joy and fulfillment. Here are some key benefits of maintaining a daily schedule.\n\n### 1. Maximum productivity [...] ### 1. Maximum productivity\n\nA daily routine can be a game-changer when it comes to productivity. When you plan out your day, you can allocate dedicated time slots for specific tasks, minimizing distractions and making it easier to focus. This, in turn, can reduce stress and help you to gain that elusive healthy work-life balance.\n\nHow to make it happen:\n\n Time-block your day: Assign specific blocks of time to different tasks or types of work and you’ll be able to focus better on the task at hand.\n Prioritize effectively: Use tools like the Eisenhower Box to determine what tasks are urgent and important.\n Set milestones: Break down larger projects into smaller tasks and set milestones to track your progress.\n\n### 2. Goal achievement [...] For productivity: A structured morning routine with exercise, deep work sessions, and intentional breaks.\n\nFor relaxation: A slow morning with mindfulness, a balanced workday, and an evening wind-down.\n\nFor health & fitness: A meal-prep routine, regular movement, and a set bedtime.\n\nNo matter your goals, building a routine that aligns with your lifestyle is key to making it sustainable. Daily routines are more than just schedules—they’re a way to create structure, reduce stress, and optimize your time. Whether you’re building a new routine or refining your current one, small, consistent changes can make a lasting impact.\n\n## Calm your mind. Change your life.', 'domain': 'calm.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'The Importance of Keeping a Routine During Stressful Times', 'url': 'https://www.verywellmind.com/the-importance-of-keeping-a-routine-during-stressful-times-4802638', 'snippet': 'Getting the essentials done is essential, but be sure to find things that you can look forward to. That might mean planning a time to watch a favorite television show or to call a friend. Making these little rewards a part of your routine can help you stay upbeat and focused when you are working on a task that you might not enjoy as much.\n\n## Find What Works for You\n\nIs it better to have a structured daily schedule or just a general to-do list for the day?\n\nSome people might thrive with a highly structured daily schedule that outlines activities in specific blocks, while others might do well with a loose list of things they need to do in the day. [...] Structuring your day also ensures that you accomplish those basic tasks that must be done, which will leave you with the time to schedule in other things that you want or need to accomplish. The essential tasks become habits, so they don\'t take much thought or energy to accomplish. That allows you to devote focused time, attention, and energy to other things you\'d like to do.\n\nYou’ll feel more organized and productive with a regular routine, which will help you feel more proactive and in control in the face of a stressful situation.\n\n## Follow a Routine That Supports Your Health\n\nThere are some things that you can make a part of your daily routine to help manage stress levels. These include: [...] Goldman recommends paying attention to how you feel throughout the day in order to determine what times of day you are the most productive. "If you feel like each day you feel unmotivated and lethargic at a certain time, then that is a sign that you may need a mental break at that time," she says.\n\nWhen you find yourself in those moments, think about what you might need to feel better and get motivated. That might mean that you need to take a break, go for a walk, have a snack, or spend some time working on a hobby.\n\nStructure your day to make the most of the natural ebb and flow of your energy levels. You\'ll get more done and ensure that you\'re getting what you need in terms of rest and relaxation.', 'domain': 'verywellmind.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': "The Secret Benefit Of Routines. It Won't Surprise You. - Headspace", 'url': 'https://www.headspace.com/articles/the-secret-benefit-of-routines-it-wont-surprise-you', 'snippet': 'work tasks, meetings, exercise, paying bills, and all the usual things you need to do. Put these into your schedule. Once this becomes your normal routine, it’s easier to accomplish everything, because it becomes habit.” As a paperwork-phobe, I identify strongly with this: since I started setting aside 20 minutes a day to keep on top of life admin, instead of letting it grow into a mountain I die on every few months, I sleep better and enjoy each day more. [...] Dr. Orma has some advice: “Sit down with a pad of paper and write out everything you do each day over the course of a week. See what you can cut or reduce. Then see what you can set as a normal routine, something you do at a set time each day or week. It has to work with your lifestyle. If you like to stay up late, getting up early as part of your routine may not work.” Once you have your routine, give it a little time and it’ll start to feel like second nature—but if you realize something isn’t working, don’t be afraid to change it. Sports psychologist Dr. Jim Taylor, an expert on the power of routine for athletes in training, tells me: “It can be worthwhile to alter routines periodically to keep things fresh and stimulating.” This is another secret bonus of routines: once you’ve [...] Dr. Steve Orma, a CBT clinical psychologist who specializes in treating insomnia, anxiety, and stress, tells me that routine is a big part of the work he does in all these areas. “To manage anxiety,” he says, “you need to consistently check in with yourself about what you’re worrying about, then address it. Just as we create routines with exercise for our physical bodies, we should do the same for our mental health. One way to do this is scheduling ‘thinking time’ to think through any problems or worries weighing on you instead of letting them build up.” This is one reason that daily journaling can be helpful for those who struggle with anxiety. Orma adds: “Routine also helps with stress … Create a set schedule for doing chores, work tasks, meetings, exercise, paying bills, and all the', 'domain': 'headspace.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'Psychological Benefits of Routines - WebMD', 'url': 'https://www.webmd.com/mental-health/psychological-benefits-of-routine', 'snippet': "Other mental health challenges. In another study, scientists studied circadian rhythms, which are the periods of rest and activity that you go through in a typical day. Disruptions of these cycles triggered depression, mood disorders, and other problems. The researchers also found that people with disturbed circadian rhythms were more likely to be lonely and less likely to be happy.\n\n## Tips for Creating and Sticking to a Routine\n\nIf you already have a daily routine, start by modifying it. But don't make too many changes at once. Write down your new routine. It can be in the form of a schedule, or it can be a list with items to check off. Your chances of success will be higher if you do most things at the same time each day.", 'domain': 'webmd.com', 'date': '2026-02-09', 'source': 'Tavily'}]
+01:23:37 |   provider: tavily
+01:23:37 | Confidence: 0.90
+01:23:37 | 
+01:23:37 | ================================================================================
+01:23:37 | EXECUTION SUMMARY
+01:23:37 | ================================================================================
+01:23:37 | 
+01:23:37 | FRESHNESS CHECK:
+01:23:37 |   Outdated: False
+01:23:37 |   Reason: No known major releases post-cutoff
+01:23:37 | 
+01:23:37 | MARKET SIGNAL:
+01:23:37 |   Adoption: low
+01:23:37 |   Hiring Signal: weak
+01:23:37 |   Ecosystem: N/A
+01:23:37 | 
+01:23:37 | FRICTION ESTIMATE:
+01:23:37 |   Overall: 0.5
+01:23:37 |   Learning Curve: medium
+01:23:37 |   Infra Cost: medium
+01:23:37 |   User Modifier: +0.00
+01:23:37 | 
+01:23:37 | COMBINED:
+01:23:37 |   Watchlist Triggered: False
+01:23:37 |   Combined Confidence: 0.62
+01:23:37 |   Timestamp: 2026-02-09T19:53:37.817888+00:00
+01:23:37 | 
+01:23:37 | ================================================================================
+01:23:37 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260210_012334.log
+01:23:37 | ================================================================================
