@@ -1,13 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import type { Journal } from '@/lib/schema';
+import type { JournalListItem } from './JournalCard';
 import { JournalCard } from './JournalCard';
 import { CreateJournalDialog } from './CreateJournalDialog';
 import { useRouter } from 'next/navigation';
 
 interface JournalListProps {
-    journals: Journal[];
+    journals: JournalListItem[];
 }
 
 export function JournalList({ journals }: JournalListProps) {
