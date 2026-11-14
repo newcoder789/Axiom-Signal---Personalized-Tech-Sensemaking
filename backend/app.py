@@ -188,11 +188,58 @@ async def test_broadcast():
 @app.get("/health")
 @app.get("/api/health")
 async def health_check():
-    """Lightweight health check for Render to prevent OOM during startup."""
+    """Lightweight liveness probe (no I/O, does not block startup)."""
     from datetime import datetime
     return {
         "status": "healthy",
         "timestamp": str(datetime.now())
+    }
+
+@app.get("/ready")
+@app.get("/api/ready")
+async def readiness_check():
+    """
+    Readiness probe verifying operational dependencies:
+    1. Database reachable (SELECT 1 probe)
+    2. GROQ_API_KEY is configured (does NOT call LLM)
+    3. LangGraph workflow compiled/importable
+    Does NOT trigger heavy embedding model load.
+    Returns 200 when all pass; 503 with failed check names otherwise.
+    """
+    from database.engine import check_db_connection
+    checks = {}
+    
+    # 1. Database check
+    checks["database"] = "ok" if check_db_connection() else "failed"
+    
+    # 2. LLM Key configured
+    groq_key = os.getenv("GROQ_API_KEY")
+    checks["groq_configured"] = "ok" if bool(groq_key and groq_key.strip()) else "failed"
+    
+    # 3. LangGraph compilation check
+    try:
+        from graph.graph_utils import app as graph_app
+        checks["graph_compiled"] = "ok" if graph_app is not None else "failed"
+    except Exception as e:
+        checks["graph_compiled"] = f"failed: {str(e)}"
+        
+    all_ready = all(v == "ok" for v in checks.values())
+    
+    if not all_ready:
+        from fastapi.responses import JSONResponse
+        failed_checks = [k for k, v in checks.items() if v != "ok"]
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "not_ready",
+                "failed_checks": failed_checks,
+                "checks": checks
+            }
+        )
+        
+    return {
+        "status": "ready",
+        "checks": checks
     }
 
 @app.post("/api/verdict")
