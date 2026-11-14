@@ -49,10 +49,10 @@ The benchmark recorded evaluations across two models and five synthetic evaluati
 ## 3. Critical Forensic Inquiries
 
 ### (a) Does the data show the 120B model hitting 429 TPM errors as P0.1 claimed?
-**FINDING: NO.**
+**FINDING: NOT EVIDENCED IN THIS FILE (NOT DISPROVED).**
 - Every single entry for `gpt-oss-120b` records `"error": null` and `"schema_valid": true`.
 - Zero 429 rate limit events, zero retry attempts, and zero HTTP headers are recorded in this file.
-- While 120B has lower token limits on Groq free tiers in production documentation, **this benchmark artifact does not contain empirical evidence of 429 TPM errors**. The claim in P0.1 that 120B failed due to 429 TPM is an external narrative, not a measured artifact of this dataset.
+- While 120B has lower token limits on Groq free tiers in production documentation, **the 429 claim is not evidenced in this file** (though not disproved as an operational reality on live high-volume runs). The claim in P0.1 that 120B failed due to 429 TPM is an external narrative, not a measured artifact of this dataset.
 
 ### (b) Does it contain any quality or accuracy comparison, or only speed/tokens?
 **FINDING: SPEED AND TOKENS ONLY.**

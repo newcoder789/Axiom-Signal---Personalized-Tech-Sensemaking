@@ -45,16 +45,16 @@
 |:---|:---|:---|:---:|:---:|:---:|:---:|:---|
 | `POST` | `/api/auth/[...nextauth]` | `frontend/src/app/api/auth/[...nextauth]/route.ts` | 1 | No | NextAuth handler | **KEEP** | NextAuth session handler. |
 | `POST` | `/api/decide/analyze` | `frontend/src/app/api/decide/analyze/route.ts` | 6 | Yes (`BACKEND_URL/api/verdict`) | NextAuth session | **KEEP** | UI decide analyze BFF route. |
-| `POST` | `/api/decide/save` | `frontend/src/app/api/decide/save/route.ts` | 6 | No (Direct Neon/Prisma DB) | NextAuth session | **KEEP** | Saves decision to Postgres. |
-| `POST` | `/api/feedback` | `frontend/src/app/api/feedback/route.ts` | 5 | No (Direct Neon/Prisma DB) | NextAuth session | **KEEP** | Stores feedback. |
+| `POST` | `/api/decide/save` | `frontend/src/app/api/decide/save/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Saves decision to Postgres. |
+| `POST` | `/api/feedback` | `frontend/src/app/api/feedback/route.ts` | 5 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Stores feedback. |
 | `GET` | `/api/health` | `frontend/src/app/api/health/route.ts` | 4 | No | None | **KEEP** | Frontend liveness check. |
-| `GET`, `POST` | `/api/journal` | `frontend/src/app/api/journal/route.ts` | 6 | No (Direct Neon/Prisma DB) | NextAuth session | **KEEP** | Journal CRUD. |
-| `GET` | `/api/journals` | `frontend/src/app/api/journals/route.ts` | 6 | No (Direct Neon/Prisma DB) | NextAuth session | **KEEP** | Journal listings. |
-| `GET`, `POST` | `/api/thoughts` | `frontend/src/app/api/thoughts/route.ts` | 6 | No (Direct Neon/Prisma DB) | NextAuth session | **KEEP** | Thought capture. |
+| `GET`, `POST` | `/api/journal` | `frontend/src/app/api/journal/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Journal CRUD. |
+| `GET` | `/api/journals` | `frontend/src/app/api/journals/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Journal listings. |
+| `GET`, `POST` | `/api/thoughts` | `frontend/src/app/api/thoughts/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Thought capture. |
 | `POST` | `/api/thoughts/analyze` | `frontend/src/app/api/thoughts/analyze/route.ts` | 6 | Yes (`BACKEND_URL/api/agent/task`) | NextAuth session | **KEEP** | Proxies task analysis. |
-| `GET` | `/api/thoughts/recent` | `frontend/src/app/api/thoughts/recent/route.ts` | 6 | No (Direct Neon/Prisma DB) | NextAuth session | **KEEP** | Fetches recent thoughts. |
-| `GET`, `PUT`, `DELETE`| `/api/thoughts/[id]` | `frontend/src/app/api/thoughts/[id]/route.ts` | 6 | No (Direct Neon/Prisma DB) | NextAuth session | **KEEP** | Individual thought CRUD. |
-| `POST` | `/api/thoughts/[id]/feedback` | `frontend/src/app/api/thoughts/[id]/feedback/route.ts` | 6 | No (Direct Neon/Prisma DB) | NextAuth session | **KEEP** | Thought feedback. |
+| `GET` | `/api/thoughts/recent` | `frontend/src/app/api/thoughts/recent/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Fetches recent thoughts. |
+| `GET`, `PUT`, `DELETE`| `/api/thoughts/[id]` | `frontend/src/app/api/thoughts/[id]/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Individual thought CRUD. |
+| `POST` | `/api/thoughts/[id]/feedback` | `frontend/src/app/api/thoughts/[id]/feedback/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Thought feedback. |
 | `POST` | `/api/verdict` | `frontend/src/app/api/verdict/route.ts` | 7 | Yes (`effectiveBackendUrl/api/verdict`) | Optional demo header | **KEEP** | Primary verdict BFF proxy route. |
 
 ---

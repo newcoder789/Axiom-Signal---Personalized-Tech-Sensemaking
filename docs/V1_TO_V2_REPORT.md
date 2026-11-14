@@ -177,7 +177,7 @@ flowchart TD
 | **Cost per Verdict** | $0.001914 | **< $0.000600** | Proportional to 70% token reduction at standard rates. |
 | **P95 Latency** | 54.85 s | **< 8.00 s** | Removing 2 network hops and PyTorch cold-start overhead. |
 | **FastAPI Idle RSS** | 589.31 MB | **< 280.00 MB** | Removing PyTorch from backend memory space. |
-| **Storage Engines** | 3 (SQLite, Redis, Postgres) | **1 (Postgres)** | Eliminates synchronization loops and split-brain data states. |
+| **Storage Engines** | 3 (SQLite, Redis, Postgres) | **1 (Postgres)** | Replaces multiple synchronization loops and reduces split-brain data risks. |
 
 ---
 
@@ -186,8 +186,8 @@ flowchart TD
 | Phase | Objective | Status | Acceptance Proof |
 |:---|:---|:---:|:---|
 | **Day 1** | Baseline Truth & Hardware Constraints | **DONE** | `DAY1_REPORT.md` + 25-case baseline results. |
-| **Day 2** | Honesty, Hardening & Test Infrastructure | **DONE** | 14/14 offline tests passing, CI workflow, audit reports. |
-| **Day 3** | Unified Storage & BFF Security | NOT STARTED | Postgres migration with `pgvector`, Next.js BFF token auth. |
+| **Day 2** | Honesty, Hardening & Test Infrastructure | **DONE** | 21/21 offline tests passing, CI workflow, audit reports. |
+| **Day 3** | Unified Storage & BFF Security | NOT STARTED | Postgres migration with `pgvector`, Next.js BFF token auth, require NextAuth session + per-user rate limit on `/api/verdict`. |
 | **Day 4** | Pipeline Redesign (1-Call Synthesis) | NOT STARTED | Single LLM invocation graph with < 3,500 tokens/case. |
 | **Day 5** | Continuous Ingestion & Polishing | NOT STARTED | Automated feed worker, UI confidence dials, final eval. |
 
@@ -199,6 +199,9 @@ On Day 1, P0.1 claimed that `Next.js -> FastAPI -> LangGraph -> Groq -> Next.js`
 > *"Should I adopt DuckDB for in-memory analytics in our Python backend?"*
 
 On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with zero retries under strict quota controls. The request succeeded in 13.87 seconds. Evidence is recorded in [e2e_p01.json](file:///c:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Personalized%20Tech%20Sensemaking/docs/day2/evidence/e2e_p01.json).
+
+> [!IMPORTANT]
+> **Live Verification Scope:** This E2E test represents **one single sample** executed while the remote Neon Postgres database was unreachable (`/ready` database check failed) and Redis was offline. Consequently, the memory retrieval and storage nodes operated in fallback mode (empty context) and were **not exercised** during this test run.
 
 | Field | P0.1 Claim | Day 2 Live Measured | Match? | Notes |
 |:---|:---|:---|:---:|:---|
@@ -216,7 +219,14 @@ On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with 
 
 ## 9. Honest Limitations & Open Questions
 
-1. **Single-User Evaluation Dataset:** The 25 evaluation cases are self-curated and lack external consensus validation.
-2. **Groq Free-Tier Fragility:** 200,000 TPD limit is insufficient for sustained production evaluation (only ~16 verdicts/day at V1 token consumption).
-3. **Unresolved TPD Token Accounting:** The discrepancy between harness-counted tokens (301,742) and Groq's daily meter limit remains empirically unresolved.
-4. **Unreachable Neon Postgres In Development:** When running without outbound network connectivity to the private database cluster, `/ready` reports `database: failed` with 503, which successfully tests the fail-fast degradation path while in development mode.
+1. **P0.1 Cost Claim Origin vs Pipeline Reality:** The claimed cost of ~$0.00015/verdict originated in `model_benchmark_results.json` where single-call tasks were evaluated with small prompts:
+   - For example, Task T1 recorded `est_input_tokens: 661`, `est_output_tokens: 229`. At list rates ($0.075/1M prompt, $0.30/1M completion):
+     $$\text{Cost} = (661 \times 0.000000075) + (229 \times 0.00000030) = 0.0000496 + 0.0000687 \approx \$0.000118$$
+   - In the actual Axiom V1 pipeline, however, 2 to 3 sequential LangGraph calls were executed per verdict, consuming between 6.8k and 8.8k prompt tokens and ~4.5k completion tokens (total 12,070 tokens/verdict). This yielded an empirical cost of **$0.001914/verdict** (12.76× higher than the benchmark snippet).
+2. **Multi-Store Degradation Risks:** In local and containerized setups:
+   - **Ephemeral SQLite Risk (RISK, not observed):** In containerized deployments without persistent volume mounts, restarts risk data loss if relying on local SQLite fallback.
+   - **Neon Latency Risk (RISK, not observed):** Intermittent network disconnects or remote pooler timeouts risk stalling blocking synchronous DB queries.
+3. **Single-User Evaluation Dataset:** The 25 evaluation cases are self-curated and lack external consensus validation.
+4. **Groq Free-Tier Fragility:** 200,000 TPD limit is insufficient for sustained production evaluation (only ~16 verdicts/day at V1 token consumption).
+5. **Unresolved TPD Token Accounting:** The discrepancy between harness-counted tokens (301,742) and Groq's daily meter limit remains empirically unresolved.
+6. **Next.js Verdict Public Route:** The Next.js `/api/verdict` route is currently public (no session verification or per-user rate limit). Hardening this with a required NextAuth session and per-user rate limiting is scheduled for Day 3.

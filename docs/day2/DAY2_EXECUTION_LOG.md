@@ -13,9 +13,18 @@
 - **Command:** `git status`
 - **Working directory:** `c:\Users\aryan\Desktop\TheFolder\some\ml\genai\Axiom Signal — Personalized Tech Sensemaking`
 - **Exit code:** 0
-- **Output:** `On branch day1-baseline / nothing to commit, working tree clean`
+- **Output:**
+  ```text
+  On branch day1-baseline
+  Untracked files:
+    (use "git add <file>..." to include in what will be committed)
+          docs/day2/
+
+  nothing added to commit but untracked files present (use "git add" to track)
+  ```
+- **Explanation:** The evidence file `docs/day2/evidence/git_state_start.txt` records untracked directory `docs/day2/` (which was created to hold the evidence file itself). Additionally, the top commit on `day1-baseline` at start was `5e620a5` ("logs and result benchmark"). As shown by `git show --stat 5e620a5`, commit `5e620a5` added `.vscode/settings.json`, `backend/eval/model_benchmark_results.json`, and 162 tool execution log files (`backend/tools/logs/tools_*.log`), totaling 164 files changed and 15,937 insertions.
 - **Status:** VERIFIED
-- **Evidence:** `docs/day2/evidence/git_state_start.txt`
+- **Evidence:** `docs/day2/evidence/git_state_start.txt`, commit `5e620a5`
 
 ### Step 0.2 — Save git state
 - **Timestamp:** 2026-11-14T14:14:18+05:30
@@ -242,17 +251,70 @@
 ## Task 11: Closeout & Commit Ledger
 
 ### Commit History on `v2-dev` since `v1-reference`
-1. `9989c7d` — `feat(day2): add e2e_p01 runner script and verified live evidence (Task 7)`
-2. `3513ef2` — `fix(backend): align error detail string with existing test assertions`
-3. `12f0818` — `docs(day2): add architecture decision log and comprehensive V1 to V2 transition report (Task 10 draft)`
-4. `c64ea96` — `docs(review): audit P0.1 model benchmark results against 429 and selection claims (Task 8)`
-5. `eff0211` — `feat(ci): add pytest config, day2 hardening suite (14/14 pass), frontend typecheck fix, and GitHub Actions CI workflow (Task 6)`
-6. `aac5375` — `feat(health): add /ready dependency checks, fail-fast DB mode for production, and configurable SQL echo (Task 5)`
-7. `0e41597` — `feat(security): remove /api/debug/state and protect destructive routes with X-Admin-Token (Task 4)`
-8. `4bcd0e5` — `fix(pipeline): propagate rate limits as 503 llm_rate_limited and failures as 500 without masking (Task 3)`
-9. `98cd42c` — `feat(tools): remove simulated search fallback and return deterministic empty state on missing API keys (Task 2)`
-10. `585f844` — `docs(day2): add route inventory, mock audit, and browser direct call analysis (Task 1)`
-11. `e599b07` — `Merge branch 'day1-baseline' into v2-dev`
+1. `f41413b` — `docs(day2): add complete replayable Day 2 execution log (Task 11 closeout)`
+2. `9989c7d` — `feat(day2): add e2e_p01 runner script and verified live evidence (Task 7)`
+3. `3513ef2` — `fix(backend): align error detail string with existing test assertions`
+4. `12f0818` — `docs(day2): add architecture decision log and comprehensive V1 to V2 transition report (Task 10 draft)`
+5. `c64ea96` — `docs(review): audit P0.1 model benchmark results against 429 and selection claims (Task 8)`
+6. `eff0211` — `feat(ci): add pytest config, day2 hardening suite (14/14 pass), frontend typecheck fix, and GitHub Actions CI workflow (Task 6)`
+7. `aac5375` — `feat(health): add /ready dependency checks, fail-fast DB mode for production, and configurable SQL echo (Task 5)`
+8. `0e41597` — `feat(security): remove /api/debug/state and protect destructive routes with X-Admin-Token (Task 4)`
+9. `4bcd0e5` — `fix(pipeline): propagate rate limits as 503 llm_rate_limited and failures as 500 without masking (Task 3)`
+10. `98cd42c` — `feat(tools): remove simulated search fallback and return deterministic empty state on missing API keys (Task 2)`
+11. `585f844` — `docs(day2): add route inventory, mock audit, and browser direct call analysis (Task 1)`
+12. `e599b07` — `Merge branch 'day1-baseline' into v2-dev`
+
+---
+
+## Day 2 Patch Execution Log
+
+### Patch Step 1 — Evidence Consistency & Commit 5e620a5 Analysis
+- **Command:** `git show --stat 5e620a5`
+- **Output:** Verified commit `5e620a5` ("logs and result benchmark") added 164 files (+15,937 insertions), including `model_benchmark_results.json`, `.vscode/settings.json`, and 162 tool logs under `backend/tools/logs/`.
+- **Status:** VERIFIED
+
+### Patch Step 2 — Missing Tests & Inventory Decisions
+- **Commands:**
+  - Removed `/api/test-broadcast` (returns 404).
+  - Protected `/api/assistant/sync` with `X-Admin-Token` verification.
+  - Updated `/api/memory/search` to return `similarity: null` instead of hardcoded 0.85/0.9.
+  - Added test cases in `backend/tests/test_day2_hardening.py`:
+    1. `test_production_no_database_url_raises` (verifies `APP_ENV=production` raises on startup without `DATABASE_URL`).
+    2. `test_development_fallback_sqlite_logs_warning` (verifies fallback to SQLite and warning logged).
+    3. `test_memory_not_written_on_failure` (verifies no memory written on mocked 429 or generic 500 error).
+    4. `test_admin_token_branches` (verifies missing [403], wrong [403], correct [200]).
+    5. `test_test_broadcast_endpoint_removed` (verifies 404).
+    6. `test_assistant_sync_protected_with_admin_token` (verifies admin token protection).
+    7. `test_memory_search_no_longer_hardcoded_similarity` (verifies similarity is None/null).
+- **Test Command:**
+  `C:\Users\aryan\anaconda3\python.exe -m pytest backend/tests/test_day2_hardening.py backend/tests/test_p0_integration.py -v > docs/day2/evidence/pytest_offline_v2.txt`
+- **Exit code:** 0
+- **Result:** **21 passed, 1 deselected, 0 failed in 87.50s**. Saved to `docs/day2/evidence/pytest_offline_v2.txt`.
+- **Status:** VERIFIED
+
+### Patch Step 3 — Frontend Typecheck & Vitest Status
+- **Action:** Replaced `journals as any` with typed mapping in `frontend/src/app/journal/page.tsx` producing `(Journal & { thoughtCount?: number })[]`.
+- **Command:** `cd frontend; npx tsc --noEmit`
+- **Exit code:** 0 (clean, 0 errors).
+- **Vitest Status:** Marked **BLOCKED**; `vitest` is not installed in `frontend/package.json` (`npm error Missing script: "test"`, `vitest` not in `node_modules`).
+- **Status:** VERIFIED
+
+### Patch Step 4 — CI Validation
+- **Command:** `python -c "import yaml; data = yaml.safe_load(open('.github/workflows/ci.yml')); print('YAML valid:', list(data.keys()), 'jobs:', list(data.get('jobs', {}).keys()))"`
+- **Result:** Valid YAML: keys `['name', True, 'jobs']`, jobs `['backend-tests', 'frontend-check']`.
+- **Note:** GitHub Actions runners cannot be executed locally without external container harnesses (e.g. `act`), which require Docker host bindings.
+- **Status:** VERIFIED
+
+### Patch Step 5 — Report & Review Fixes
+- Updated `docs/V1_TO_V2_REPORT.md` and `docs/DECISION_LOG.md`:
+  - Added T1 pricing arithmetic for P0.1 claimed cost origin ($0.000118 vs $0.001914 pipeline reality).
+  - Clarified SQLite data loss and Neon timeouts as "RISK (not observed)".
+  - Replaced "eliminates completely" with measured trade-off descriptions.
+  - Added note in `MODEL_BENCHMARK_REVIEW.md` that 429 claim is "not evidenced in this file" rather than disproved.
+  - Added note that E2E success was a single sample with remote DB unreachable and Redis offline (memory not exercised).
+  - Fixed "Prisma" references to "Drizzle" in `docs/day2/ROUTE_INVENTORY.md`.
+  - Added Day 3 item requiring NextAuth session + per-user rate limit on Next.js `/api/verdict`.
+- **Status:** VERIFIED
 
 ### File Ledger
 | File | Changes | Status |
