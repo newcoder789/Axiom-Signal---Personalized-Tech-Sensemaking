@@ -193,8 +193,30 @@ flowchart TD
 
 ---
 
-## 8. Honest Limitations & Open Questions
+## 8. P0.1 End-to-End Live Claim Verification
+
+On Day 1, P0.1 claimed that `Next.js -> FastAPI -> LangGraph -> Groq -> Next.js` executed end-to-end and returned HTTP 200, `isDemo: false`, `verdict: "explore"`, `confidence: 0.7`, and `null` visualization fields for the prompt:
+> *"Should I adopt DuckDB for in-memory analytics in our Python backend?"*
+
+On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with zero retries under strict quota controls. The request succeeded in 13.87 seconds. Evidence is recorded in [e2e_p01.json](file:///c:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Personalized%20Tech%20Sensemaking/docs/day2/evidence/e2e_p01.json).
+
+| Field | P0.1 Claim | Day 2 Live Measured | Match? | Notes |
+|:---|:---|:---|:---:|:---|
+| **HTTP Status** | `200` | `200` | **MATCH** | Returned successfully |
+| **`isDemo`** | `false` | `false` | **MATCH** | Live backend output |
+| **`verdict`** | `"explore"` | `"explore"` | **MATCH** | Matches claim exactly |
+| **`confidence`** | `0.7` | `0.7` | **MATCH** | Matches claim exactly |
+| **`reasoningGraph`** | `null` | `null` | **MATCH** | Visualization field is null |
+| **`confidenceHistory`** | `null` | `null` | **MATCH** | Visualization field is null |
+| **`memory_matches`** | `null` | `null` | **MATCH** | Visualization field is null |
+| **Model** | `openai/gpt-oss-20b` | `openai/gpt-oss-20b` | **MATCH** | Configured model in backend `.env` |
+| **Latency** | Unmeasured | `13.87s` | **MEASURED** | Recorded in `e2e_p01.json` |
+
+---
+
+## 9. Honest Limitations & Open Questions
 
 1. **Single-User Evaluation Dataset:** The 25 evaluation cases are self-curated and lack external consensus validation.
 2. **Groq Free-Tier Fragility:** 200,000 TPD limit is insufficient for sustained production evaluation (only ~16 verdicts/day at V1 token consumption).
 3. **Unresolved TPD Token Accounting:** The discrepancy between harness-counted tokens (301,742) and Groq's daily meter limit remains empirically unresolved.
+4. **Unreachable Neon Postgres In Development:** When running without outbound network connectivity to the private database cluster, `/ready` reports `database: failed` with 503, which successfully tests the fail-fast degradation path while in development mode.
