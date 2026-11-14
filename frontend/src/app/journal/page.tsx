@@ -4,5 +4,5 @@ import { JournalList } from '../components/journal/JournalList';
 export default async function JournalsPage() {
     const journals = await getJournals();
 
-    return <JournalList journals={journals} />;
+    return <JournalList journals={journals as any} />;
 }

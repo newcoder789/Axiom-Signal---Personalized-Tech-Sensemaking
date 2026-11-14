@@ -1,0 +1,86 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-6.2.5, py-1.11.0, pluggy-1.6.0 -- C:\Users\aryan\Anaconda3\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'brownie-base' -> deadline=None, max_examples=50, stateful_step_count=10, report_multiple_bugs=False, database=DirectoryBasedExampleDatabase(WindowsPath('C:/Users/aryan/.brownie/hypothesis'))
+rootdir: C:\Users\aryan\Desktop\TheFolder\some\ml\genai\Axiom Signal — Personalized Tech Sensemaking, configfile: pytest.ini
+plugins: anyio-4.2.0, eth-brownie-1.21.0, hypothesis-6.27.3, langsmith-0.6.9, forked-1.6.0, xdist-1.34.0, web3-6.11.0
+collecting ... collected 15 items / 1 deselected / 14 selected
+
+backend/tests/test_p0_integration.py::test_backend_health PASSED         [  7%]
+backend/tests/test_p0_integration.py::test_invalid_verdict_input_missing_topic PASSED [ 14%]
+backend/tests/test_p0_integration.py::test_valid_verdict_schema_mocked PASSED [ 21%]
+backend/tests/test_p0_integration.py::test_backend_failure_handling PASSED [ 28%]
+backend/tests/test_p0_integration.py::test_missing_credentials_handling PASSED [ 35%]
+backend/tests/test_day2_hardening.py::test_liveness_health PASSED        [ 42%]
+backend/tests/test_day2_hardening.py::test_readiness_healthy PASSED      [ 50%]
+backend/tests/test_day2_hardening.py::test_readiness_db_failure PASSED   [ 57%]
+backend/tests/test_day2_hardening.py::test_readiness_groq_missing PASSED [ 64%]
+backend/tests/test_day2_hardening.py::test_deterministic_empty_web_search PASSED [ 71%]
+backend/tests/test_day2_hardening.py::test_rate_limit_surfaces_503 PASSED [ 78%]
+backend/tests/test_day2_hardening.py::test_generic_pipeline_failure_surfaces_500 PASSED [ 85%]
+backend/tests/test_day2_hardening.py::test_admin_token_protection PASSED [ 92%]
+backend/tests/test_day2_hardening.py::test_debug_endpoint_removed PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\pydantic\_internal\_generate_schema.py:312: 14 warnings
+  C:\Users\aryan\Anaconda3\Lib\site-packages\pydantic\_internal\_generate_schema.py:312: PydanticDeprecatedSince20: `json_encoders` is deprecated. See https://docs.pydantic.dev/2.9/concepts/serialization/#custom-serializers for alternatives. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/
+    warnings.warn(
+
+backend\logic\agent_evolution.py:13
+  C:\Users\aryan\Desktop\TheFolder\some\ml\genai\Axiom Signal — Personalized Tech Sensemaking\backend\logic\agent_evolution.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.last_update = datetime.utcnow()
+
+backend\app.py:92
+  C:\Users\aryan\Desktop\TheFolder\some\ml\genai\Axiom Signal — Personalized Tech Sensemaking\backend\app.py:92: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\fastapi\applications.py:4495
+  C:\Users\aryan\Anaconda3\Lib\site-packages\fastapi\applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:958: 13 warnings
+  C:\Users\aryan\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:958: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    inlocs = ast.Compare(ast.Str(name.id), [ast.In()], [locs])
+
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:961: 12 warnings
+  C:\Users\aryan\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:961: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    expr = ast.IfExp(test, self.display(name), ast.Str(name.id))
+
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:1071: 23 warnings
+  C:\Users\aryan\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:1071: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    syms.append(ast.Str(sym))
+
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:1073: 23 warnings
+  C:\Users\aryan\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:1073: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    expls.append(ast.Str(expl))
+
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:823: 85 warnings
+  C:\Users\aryan\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:823: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    keys = [ast.Str(key) for key in current.keys()]
+
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:933: 23 warnings
+  C:\Users\aryan\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:933: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    assertmsg = ast.Str("")
+
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:935: 23 warnings
+  C:\Users\aryan\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:935: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    template = ast.BinOp(assertmsg, ast.Add(), ast.Str(explanation))
+
+..\..\..\..\..\..\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:947: 24 warnings
+  C:\Users\aryan\Anaconda3\Lib\site-packages\_pytest\assertion\rewrite.py:947: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    clear = ast.Assign(variables, ast.NameConstant(None))
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+========== 14 passed, 1 deselected, 243 warnings in 83.95s (0:01:23) ==========
+
+INFO: Could not find files for the given pattern(s).
