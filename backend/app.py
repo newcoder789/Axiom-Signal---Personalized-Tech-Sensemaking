@@ -174,16 +174,8 @@ def read_root():
 
 @app.get("/api/test-broadcast")
 async def test_broadcast():
-    """Temporary endpoint to test WS notifications"""
-    await ws_manager.broadcast({
-        "event": "notification",
-        "data": {
-            "type": "surprise",
-            "title": "Test Contradiction",
-            "content": "This is a test notification for the proactive RAG system."
-        }
-    })
-    return {"status": "broadcast_sent"}
+    """Endpoint removed per Day 2 Route Inventory cleanup."""
+    raise HTTPException(status_code=404, detail="Endpoint removed")
 
 @app.get("/health")
 @app.get("/api/health")
@@ -432,7 +424,7 @@ async def search_memory(request: MemorySearchRequest):
                     "verdict": d.get("verdict", ""),
                     "confidence": d.get("confidence", 0),
                     "relative_time": "previously", # Could calculate this
-                    "similarity": 0.85 # Mock for now, or extract if available
+                    "similarity": d.get("similarity", None) # Return actual similarity or null (no mock)
                 })
 
         # 2. Topic Patterns
@@ -444,7 +436,7 @@ async def search_memory(request: MemorySearchRequest):
                     "text": p.get("description", ""),
                     "verdict": "pattern",
                     "confidence": p.get("confidence", 0),
-                    "similarity": 0.9
+                    "similarity": p.get("similarity", None)
                 })
 
         return {
@@ -753,8 +745,9 @@ async def get_latest_thought(user_id: str = "default"):
 
 
 @app.post("/api/assistant/sync")
-async def trigger_data_sync():
-    """Manually trigger a sync from Postgres into the local memory system."""
+async def trigger_data_sync(request: Request):
+    """Manually trigger a sync from Postgres into the local memory system (protected with admin token)."""
+    verify_admin_token(request)
     result = await data_bridge.sync_now()
     if result["success"]:
         return result
