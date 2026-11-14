@@ -103,16 +103,21 @@ class WebSearchTool(BaseTool):
             except Exception as e:
                 print(f"  [SEARCH] SerpAPI failed: {e}")
 
-        # 3. Simulation (Fallback 2 - The "Safety Net")
+        # 3. No API Available / All Failed -> Explicit Honest Empty State (No Simulation)
         if not sources:
-            print(f"  [SEARCH] All real APIs failed or unavailable. Using simulation.")
-            sources = self._simulate_search(topic)
-            provider = "simulation"
+            print(f"  [SEARCH] No live search provider available (Tavily/SerpAPI keys absent or failed).")
+            provider = "none"
 
+        search_available = provider in ("tavily", "serpapi") and len(sources) > 0
         return ToolOutput(
-            raw_data={"topic": topic, "provider": provider},
-            structured_data={"sources": sources, "provider": provider},
-            confidence=0.9 if provider != "simulation" else 0.5,
+            raw_data={"topic": topic, "provider": provider, "search_available": search_available},
+            structured_data={
+                "sources": sources,
+                "provider": provider,
+                "search_available": search_available,
+                "reason": "no_search_api_key" if provider == "none" else "search_completed"
+            },
+            confidence=0.9 if search_available else 0.0,
             tool_name=self.name
         )
 
@@ -124,30 +129,8 @@ class WebSearchTool(BaseTool):
             if domain.startswith("www."):
                 domain = domain[4:]
             return domain
-        except:
+        except Exception:
             return "unknown"
-
-    def _simulate_search(self, topic: str) -> List[Dict[str, Any]]:
-        """The pre-existing simulation logic as a final safety net."""
-        domains = [
-            {"name": "Medium", "url": "medium.com"},
-            {"name": "Hacker News", "url": "news.ycombinator.com"},
-            {"name": "Dev.to", "url": "dev.to"},
-            {"name": "InfoQ", "url": "infoq.com"},
-        ]
-        
-        results = []
-        for i in range(3):
-            domain = random.choice(domains)
-            results.append({
-                "title": f"Understanding {topic}: A Guide for 2024",
-                "url": f"https://{domain['url']}/{topic.lower().replace(' ', '-')}-{i}",
-                "snippet": f"This simulated guide explores {topic} and its impact on modern software development.",
-                "domain": domain["name"],
-                "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-                "source": "Simulation"
-            })
-        return results
 
     def health_check(self) -> Dict[str, Any]:
         return {
