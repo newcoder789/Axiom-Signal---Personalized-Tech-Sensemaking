@@ -1,0 +1,44 @@
+{
+  "status_code": 200,
+  "latency_sec": 13.87,
+  "isDemo": false,
+  "verdict": "explore",
+  "confidence": 0.7,
+  "reasoning": "You\u2019re dealing with a technology that isn\u2019t proven but has a decent hype score and a mixed market signal. Status is okay, but feasibility is only medium, implying a learning curve and some uncertainty. This fits the \u201cexplore\u201d bucket: promising but unproven, worth a small experiment before committing...",
+  "actionItems": [
+    {
+      "text": "Build a minimal viable prototype to test the core feature in a controlled environment",
+      "completed": false
+    },
+    {
+      "text": "Run a short pilot with a small group of target users and collect quantitative and qualitative feedback",
+      "completed": false
+    },
+    {
+      "text": "Measure key metrics (adoption rate, performance, cost) to compare against your ROI expectations",
+      "completed": false
+    },
+    {
+      "text": "Document lessons learned and decide whether to scale, pivot, or abandon",
+      "completed": false
+    }
+  ],
+  "visualization_fields": {
+    "reasoningGraph": null,
+    "confidenceHistory": null,
+    "memory_matches": null
+  },
+  "ratelimit_headers": {},
+  "model": "openai/gpt-oss-20b",
+  "token_usage": "UNMEASURED",
+  "cost_usd_est": "UNMEASURED (tokens not exposed in response body)",
+  "claim_comparison": {
+    "status": "MATCH",
+    "isDemo": "MATCH",
+    "verdict": "MATCH",
+    "confidence": "MATCH",
+    "reasoningGraph_null": "MATCH",
+    "confidenceHistory_null": "MATCH",
+    "memory_matches_null": "MATCH"
+  }
+}
