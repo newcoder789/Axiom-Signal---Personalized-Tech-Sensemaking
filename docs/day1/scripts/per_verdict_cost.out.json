@@ -1,0 +1,33 @@
+{
+  "source": "C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal \u2014 Personalized Tech Sensemaking/backend/eval/baseline/results_20261112_024841.json",
+  "n_run1_cases": 25,
+  "n_measured": 24,
+  "excluded": [
+    {
+      "name": "AngularJS 1.x",
+      "tokens": {
+        "total_tokens": "unavailable"
+      }
+    }
+  ],
+  "sum_prompt_tokens": 189622,
+  "sum_completion_tokens": 112120,
+  "sum_total_tokens": 301742,
+  "tokens_per_verdict": 12572.583333333334,
+  "tokens_per_verdict_rounded": 12573,
+  "prompt_avg": 7900.916666666667,
+  "prompt_avg_rounded": 7901,
+  "completion_avg": 4671.666666666667,
+  "completion_avg_rounded": 4672,
+  "list_price_prompt_per_1m_usd": 0.075,
+  "list_price_completion_per_1m_usd": 0.3,
+  "cost_total_usd": 0.04785765,
+  "cost_per_verdict_usd": 0.00199406875,
+  "cost_per_verdict_usd_6dp": 0.001994,
+  "p0_1_claim_usd": 0.00015,
+  "ratio_vs_p0_1_claim": 13.293791666666667,
+  "ratio_vs_p0_1_claim_1dp": 13.3,
+  "benchmark_20b_per_task_avg_usd": 0.000133,
+  "ratio_vs_benchmark_20b_avg": 14.99299812030075,
+  "ratio_vs_benchmark_20b_avg_about": 15
+}

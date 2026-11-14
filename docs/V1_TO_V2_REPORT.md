@@ -55,7 +55,7 @@ Across a single verdict execution, V1 makes **2 to 3 sequential LLM calls**:
 4. **Node 3 (`verdict_node`):** Evaluates deterministic contract rules (e.g. freshness outdated -> watchlist). If rules trigger, short-circuits with 0 additional LLM calls; if mixed signals exist, invokes `VERDICT_PROMPT_WITH_MEMORY` on Groq. (0 to 1 LLM calls).
 5. **Node 4 (`memory_store_node`):** Persists verdict and state embeddings to Redis. (0 LLM calls).
 
-**Total Tokens per Verdict:** Mean **12,070 tokens** (Run 1 consumed 301,742 tokens over 25 cases).
+**Total Tokens per Verdict:** Mean **12,573 tokens** (Run 1 consumed 301,742 tokens over 24 MEASURED cases; AngularJS 1.x has none).
 
 ---
 
@@ -75,12 +75,12 @@ All metrics below are derived directly from saved Day 1 output files:
 | **Prompt Tokens (Run 1 Total)** | **189,622 tokens** | `results_20261112_024841.json` |
 | **Completion Tokens (Run 1 Total)**| **112,120 tokens** | `results_20261112_024841.json` |
 | **Total Tokens Consumed (Run 1)**| **301,742 tokens** | `results_20261112_024841.json` |
-| **Tokens per Verdict (Mean)** | **12,070 tokens** | Computed (`301,742 / 25`) |
+| **Tokens per Verdict (Mean)** | **12,573 tokens** | Computed (`301,742 / 24` MEASURED; `docs/day1/scripts/per_verdict_cost.py`) |
 | **Median Case Latency** | **43.82 s** | `DAY1_REPORT.md:L102` |
 | **P95 Case Latency** | **54.85 s** | `DAY1_REPORT.md:L103` |
 | **Cases Exceeding 60s Timeout** | **1 case** (`Backbone.js`: 63.88s) | `DAY1_REPORT.md:L104` |
-| **Measured Cost per Verdict** | **$0.001914** | `DAY1_REPORT.md:L225-230` ($0.04786 / 25) |
-| **P0.1 Claimed Cost per Verdict** | ~$0.00015 | P0.1 verification docs (**12.76× underestimate**) |
+| **Measured Cost per Verdict** | **$0.001994** | `docs/day1/scripts/per_verdict_cost.py` ($0.047858 / 24 MEASURED) |
+| **P0.1 Claimed Cost per Verdict** | $0.00015 | P0.1 verification docs (**13.3× the P0.1 claim**) |
 | **FastAPI Idle Peak RSS (Windows)**| **589.31 MB** | `spikes/embedding_ram/results.json` |
 | **Embedding Peak RSS (`sentence-transformers`)** | **434.06 MB** (Load: 52.64s) | `spikes/embedding_ram/results.json` |
 | **Embedding Peak RSS (`fastembed`)** | **227.21 MB** (Load: 2.15s) | `spikes/embedding_ram/results.json` |
@@ -96,7 +96,7 @@ All metrics below are derived directly from saved Day 1 output files:
 | Problem / Defect | Evidence (File:Line / Metric) | Severity | Status After Day 2 | Planned Fix & Day |
 |:---|:---|:---:|:---:|:---|
 | **Eager Model Load at Import** | `backend/graph/graph_utils.py:19` imports PyTorch / `SentenceTransformer` at top-level; 589 MB idle RAM. | HIGH | OPEN | Day 4: Lazy-load ONNX `fastembed`. |
-| **2-3 Sequential LLM Calls per Verdict** | `graph_utils.py:441, 673, 1010` (mean 12,070 tokens/verdict; 43.8s latency). | HIGH | OPEN | Day 4: Collapse into 1 structured LLM call with pre-retrieved context. |
+| **2-3 Sequential LLM Calls per Verdict** | `graph_utils.py:441, 673, 1010` (mean 12,573 tokens/verdict over 24 MEASURED; 43.8s latency). | HIGH | OPEN | Day 4: Collapse into 1 structured LLM call with pre-retrieved context. |
 | **Guardrail Text Leaking into Reasoning** | `graph_utils.py:1047, 1051` appends `[Confidence dampened...]` directly to user reasoning string. | MEDIUM | OPEN | Day 4: Move internal guardrail telemetry to metadata ledger. |
 | **No Schema Retry on Output Failure** | Case 1.04 `AngularJS 1.x` failed completely due to Pydantic validation error. | MEDIUM | OPEN | Day 4: Structured tool calling / schema repair retry loop. |
 | **Fallback Verdict Masking 429s** | In Run 2 case 2.09+, 429 exceptions were caught and emitted as synthetic `watchlist` verdicts. | CRITICAL | **FIXED** (Task 3) | Propagated as HTTP 503 `llm_rate_limited` with `retry_after_seconds`. |
@@ -173,8 +173,8 @@ flowchart TD
 | Metric | V1 Measured | V2 TARGET | Reasoning for Target |
 |:---|---:|---:|:---|
 | **LLM Calls per Verdict** | 2 to 3 sequential calls | **1 call** | Eliminates intermediate node roundtrips and token re-ingestion. |
-| **Tokens per Verdict** | 12,070 tokens | **< 3,500 tokens** | Pre-filtering and single structured output prompt. |
-| **Cost per Verdict** | $0.001914 | **< $0.000600** | Proportional to 70% token reduction at standard rates. |
+| **Tokens per Verdict** | 12,573 tokens | **< 3,500 tokens** | Pre-filtering and single structured output prompt. |
+| **Cost per Verdict** | $0.001994 | **< $0.000600** | Proportional to 70% token reduction at standard rates. |
 | **P95 Latency** | 54.85 s | **< 8.00 s** | Removing 2 network hops and PyTorch cold-start overhead. |
 | **FastAPI Idle RSS** | 589.31 MB | **< 280.00 MB** | Removing PyTorch from backend memory space. |
 | **Storage Engines** | 3 (SQLite, Redis, Postgres) | **1 (Postgres)** | Replaces multiple synchronization loops and reduces split-brain data risks. |
@@ -198,7 +198,7 @@ flowchart TD
 On Day 1, P0.1 claimed that `Next.js -> FastAPI -> LangGraph -> Groq -> Next.js` executed end-to-end and returned HTTP 200, `isDemo: false`, `verdict: "explore"`, `confidence: 0.7`, and `null` visualization fields for the prompt:
 > *"Should I adopt DuckDB for in-memory analytics in our Python backend?"*
 
-On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with zero retries under strict quota controls. The request succeeded in 13.87 seconds. Evidence is recorded in [e2e_p01.json](file:///c:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Personalized%20Tech%20Sensemaking/docs/day2/evidence/e2e_p01.json).
+On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with zero retries under strict quota controls. The request succeeded in **13.87 seconds**. That latency is a **single sample**, tokens were **UNMEASURED**, and it is **not comparable** to the Run 1 baseline median (**43.82 s**, n=25). Evidence is recorded in [e2e_p01.json](file:///c:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Personalized%20Tech%20Sensemaking/docs/day2/evidence/e2e_p01.json).
 
 > [!IMPORTANT]
 > **Live Verification Scope:** This E2E test represents **one single sample** executed while the remote Neon Postgres database was unreachable (`/ready` database check failed) and Redis was offline. Consequently, the memory retrieval and storage nodes operated in fallback mode (empty context) and were **not exercised** during this test run.
@@ -213,7 +213,7 @@ On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with 
 | **`confidenceHistory`** | `null` | `null` | **MATCH** | Visualization field is null |
 | **`memory_matches`** | `null` | `null` | **MATCH** | Visualization field is null |
 | **Model** | `openai/gpt-oss-20b` | `openai/gpt-oss-20b` | **MATCH** | Configured model in backend `.env` |
-| **Latency** | Unmeasured | `13.87s` | **MEASURED** | Recorded in `e2e_p01.json` |
+| **Latency** | Unmeasured | `13.87s` | **MEASURED (single sample; tokens UNMEASURED; not comparable to baseline median 43.82 s)** | Recorded in `e2e_p01.json` |
 
 ---
 
@@ -222,11 +222,11 @@ On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with 
 1. **P0.1 Cost Claim Origin vs Pipeline Reality:** The claimed cost of ~$0.00015/verdict originated in `model_benchmark_results.json` where single-call tasks were evaluated with small prompts:
    - For example, Task T1 recorded `est_input_tokens: 661`, `est_output_tokens: 229`. At list rates ($0.075/1M prompt, $0.30/1M completion):
      $$\text{Cost} = (661 \times 0.000000075) + (229 \times 0.00000030) = 0.0000496 + 0.0000687 \approx \$0.000118$$
-   - In the actual Axiom V1 pipeline, however, 2 to 3 sequential LangGraph calls were executed per verdict, consuming between 6.8k and 8.8k prompt tokens and ~4.5k completion tokens (total 12,070 tokens/verdict). This yielded an empirical cost of **$0.001914/verdict** (12.76× higher than the benchmark snippet).
+   - In the actual Axiom V1 pipeline, however, 2 to 3 sequential LangGraph calls were executed per verdict. Over the 24 MEASURED cases: prompt average **7,901**, completion average **4,672**, **12,573 tokens/verdict**. Empirical cost **$0.001994/verdict** — **13.3× the P0.1 claim** of $0.00015, and **about 15× the benchmark's own 20B average** ($0.000133).
 2. **Multi-Store Degradation Risks:** In local and containerized setups:
    - **Ephemeral SQLite Risk (RISK, not observed):** In containerized deployments without persistent volume mounts, restarts risk data loss if relying on local SQLite fallback.
    - **Neon Latency Risk (RISK, not observed):** Intermittent network disconnects or remote pooler timeouts risk stalling blocking synchronous DB queries.
 3. **Single-User Evaluation Dataset:** The 25 evaluation cases are self-curated and lack external consensus validation.
-4. **Groq Free-Tier Fragility:** 200,000 TPD limit is insufficient for sustained production evaluation (only ~16 verdicts/day at V1 token consumption).
+4. **Groq Free-Tier Fragility:** 200,000 TPD would be about 16 verdicts/day if Groq's meter matched our counted tokens; Run 1 completed 25 verdicts without a 429, so this is unresolved.
 5. **Unresolved TPD Token Accounting:** The discrepancy between harness-counted tokens (301,742) and Groq's daily meter limit remains empirically unresolved.
 6. **Next.js Verdict Public Route:** The Next.js `/api/verdict` route is currently public (no session verification or per-user rate limit). Hardening this with a required NextAuth session and per-user rate limiting is scheduled for Day 3.

@@ -21,7 +21,7 @@ The following errors and omissions from the initial draft have been forensically
    - Combined Clear Defunct/Hype Tech (Hype + Dead + Vaporware): **10/13 (76.9%)**
 2. **Working Tree Provenance:** Clarified that the baseline did not run against pristine commit `cdc8159` alone, but against a working tree containing uncommitted P0.1 integration edits (`GROQ_MODEL` environment variable support, `/health` route, mock removal in `frontend/src/app/api/verdict/route.ts`). These uncommitted changes have been preserved cleanly without secrets in branch `p0-1-recovered` (commit `5ddd846`).
 3. **Groq Quota Narrative & 429 Forensic Verification:**
-   - Run 1 completed **all 25 cases cleanly with zero 429 errors**, consuming 301,742 tokens (mean 12,070 tokens/case).
+   - Run 1 completed **all 25 cases cleanly with zero 429 errors**, consuming 301,742 tokens (mean **12,573 tokens/verdict** over the **24 MEASURED cases**; AngularJS 1.x has no token data). About 16 verdicts/day if Groq's meter matched our counted tokens; Run 1 completed 25 verdicts without a 429, so this is unresolved.
    - Quota exhaustion (200,000 TPD limit) struck during **Run 2 starting at case 2.09 (`NeuralFlux DB`, line 5124 of `task-969.log`)**.
    - Verbatim Groq 429 message recorded:
      > `Rate limit reached for model openai/gpt-oss-20b in organization org_01kfp82jfsf8esk7zd6xx1v4w0 service tier on_demand on tokens per day (TPD): Limit 200000, Used 198127, Requested 4346. Please try again in 17m48.336s.`
@@ -33,7 +33,7 @@ The following errors and omissions from the initial draft have been forensically
    - Decoupled lazy loading reduces idle memory to ~40-60 MB, allowing the system to run comfortably.
 6. **Infrastructure Hostname Redaction:** Redacted the private Upstash Redis hostname to `[REDACTED-UPSTASH-HOST].upstash.io:6379`.
 7. **Token Double-Count Investigation (Closeout):** Investigated the apparent discrepancy between Run 1 total tokens (301,742 counted by `UsageCallbackHandler`) and the Groq 429 at Run 2 case 2.09 ("`Used 198127`"). Verified handler does **NOT** double-count — both `response.llm_output["token_usage"]` and `generation.message.response_metadata["token_usage"]` refer to the same object in `langchain-groq`; the handler only reads from one source per LLM event (ratio confirmed = 1.0 against a live call stub). The 429 reflects a rolling 24-hour TPD window that reset between Run 1 (which started when prior usage existed from earlier that day) and Run 2.
-8. **Pricing Correction:** Removed the Llama 3.3 70B proxy rate and "$0.008 per verdict" figure. Official rate for `openai/gpt-oss-20b` from `https://console.groq.com/docs/models` (fetched 2026-11-14): **$0.075 / 1M prompt tokens, $0.30 / 1M completion tokens**. Corrected Run 1 cost: **$0.047858 total**, **$0.001914 per verdict** — 12.76× higher than the P0.1 claim of ~$0.00015/verdict. No prompt-caching discount applies (Groq returns `prompt_tokens_details: null` for this model).
+8. **Pricing Correction:** Removed the Llama 3.3 70B proxy rate and "$0.008 per verdict" figure. Official rate for `openai/gpt-oss-20b` from `https://console.groq.com/docs/models` (fetched 2026-11-14): **$0.075 / 1M prompt tokens, $0.30 / 1M completion tokens**. Recomputed over the 24 MEASURED cases (`docs/day1/scripts/per_verdict_cost.py`): **$0.047858 total**, **$0.001994 per verdict** — **13.3× the P0.1 claim** of $0.00015, and **about 15× the benchmark's own 20B average** ($0.000133). No prompt-caching discount applies (Groq returns `prompt_tokens_details: null` for this model).
 9. **Hosting Section — Docker Benchmark Completed (Closeout):** Replaced the "UNMEASURED (Docker Daemon Inactive)" row with real measurements from container `axiom-hosting-fit` on `python:3.11-slim` with 512 MB memory cap. See updated Docker section below.
 10. **Hosting Arithmetic — Errata/Table Consistency Fix:** Removed the misleading "Lazy-Loaded FastEmbed (Spike)" row that compared a minimal 45.2 MB spike app against the full Axiom backend. Retained the row with a corrected label. Corrected errata RAM figures to match the table (1,023.37 MB / 816.52 MB).
 
@@ -288,15 +288,15 @@ $$\text{Projected RAM} = \text{App Idle RSS} + \text{Embedder Peak RSS}$$
 |:---|---:|:---|---:|
 | Prompt tokens | 189,622 | $0.075 / 1M | $0.014222 |
 | Completion tokens | 112,120 | $0.30 / 1M | $0.033636 |
-| **Total Run 1 (25 cases)** | **301,742** | — | **$0.047858** |
-| **Per verdict (25 verdicts)** | ~12,070 / verdict | — | **$0.001914** |
+| **Total Run 1 (24 MEASURED cases; AngularJS 1.x excluded)** | **301,742** | — | **$0.047858** |
+| **Per verdict (24 MEASURED)** | **12,573** (prompt avg **7,901**; completion avg **4,672**) | — | **$0.001994** |
 
 > [!WARNING]
-> The P0.1 document claimed ~$0.00015 per verdict. The measured cost is **$0.001914 per verdict — 12.76× higher than claimed**. The P0.1 figure assumed a different token budget or model rate. The official Groq rate table was consulted directly; no third-party tracker figures were used.
+> The P0.1 document claimed $0.00015 per verdict. The measured cost is **$0.001994 per verdict — 13.3× the P0.1 claim**. The same figure is **about 15× the benchmark's own 20B average** ($0.000133 per task in `model_benchmark_results.json`). Denominator is 24 MEASURED cases, not 25. Script: `docs/day1/scripts/per_verdict_cost.py`.
 
 **Corrected cost projection at scale:**
-- 1,000 verdicts/day: ~$1.91/day (~$57/month)
-- 10,000 verdicts/day: ~$19.14/day (~$575/month)
+- 1,000 verdicts/day: ~$1.99/day (~$60/month)
+- 10,000 verdicts/day: ~$19.94/day (~$598/month)
 
 ---
 
