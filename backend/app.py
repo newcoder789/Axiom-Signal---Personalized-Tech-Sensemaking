@@ -820,31 +820,39 @@ async def execute_agent_task(data: Dict[str, Any]):
         return result
     raise HTTPException(status_code=500, detail=result.get("error", "Task execution failed"))
 
-@app.get("/api/debug/state")
-async def get_debug_state(userId: str = "default"):
-    """Expose internal agent state for UI dashboards."""
-    from logic.conversation_manager import conversation_manager
-    from logic.agent_evolution import agent_evolution
-    return {
-        "evolution": {
-            "score": agent_evolution.engagement_score,
-            "strategy": agent_evolution.current_strategy,
-            "config": agent_evolution.get_strategy_config()
-        },
-        "history_depth": len(conversation_manager.history)
-    }
+# ============================================================================
+# Admin / Destructive Endpoints (Interim Protection)
+# ============================================================================
+
+def verify_admin_token(request: Request):
+    """
+    Verify X-Admin-Token header against ADMIN_TOKEN env var.
+    INTERIM (Day 2): Replaced by proper JWT / session auth on Day 3.
+    If ADMIN_TOKEN is unset, destructive endpoints return 404 (disabled).
+    """
+    import hmac
+    admin_token = os.getenv("ADMIN_TOKEN")
+    if not admin_token:
+        # Endpoint is disabled if no token is configured
+        raise HTTPException(status_code=404, detail="Endpoint disabled: ADMIN_TOKEN not configured")
+    
+    header_token = request.headers.get("X-Admin-Token")
+    if not header_token or not hmac.compare_digest(header_token, admin_token):
+        raise HTTPException(status_code=403, detail="Forbidden: invalid or missing X-Admin-Token")
 
 @app.post("/api/user/memory/prune")
-async def prune_memories(data: Dict[str, Any]):
-    """Delete old or low-importance memories."""
+async def prune_memories(request: Request, data: Dict[str, Any]):
+    """Delete old or low-importance memories (Admin token protected)."""
+    verify_admin_token(request)
     user_id = data.get("userId", "default")
     days = data.get("days", 30)
     print(f"🔥 Pruning memories for {user_id} older than {days} days")
     return {"success": True, "message": f"Pruned memories older than {days} days"}
 
 @app.post("/api/agent/strategy/override")
-async def override_strategy(data: Dict[str, Any]):
-    """Manually set agent behavior strategy."""
+async def override_strategy(request: Request, data: Dict[str, Any]):
+    """Manually set agent behavior strategy (Admin token protected)."""
+    verify_admin_token(request)
     user_id = data.get("userId", "default")
     strategy_name = data.get("strategy")
     
@@ -853,7 +861,6 @@ async def override_strategy(data: Dict[str, Any]):
         
     from logic.agent_evolution import agent_evolution
     print(f"🤖 Manual strategy override for {user_id}: {strategy_name}")
-    # Force the score to trigger the strategy
     score = 1.0 if strategy_name == "proactive" else 0.0 if strategy_name == "concise" else 0.5
     agent_evolution.engagement_score = score
     agent_evolution.current_strategy = strategy_name
@@ -861,8 +868,9 @@ async def override_strategy(data: Dict[str, Any]):
     return {"success": True, "strategy": strategy_name}
 
 @app.delete("/api/user/memory/clear")
-async def clear_memories(userId: str = "default"):
-    """Nuclear reset: Delete all short-term and long-term memory."""
+async def clear_memories(request: Request, userId: str = "default"):
+    """Nuclear reset: Delete all short-term and long-term memory (Admin token protected)."""
+    verify_admin_token(request)
     from logic.conversation_manager import conversation_manager
     from memory.memory_service import MemoryService
     
