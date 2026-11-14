@@ -1,0 +1,90 @@
+02:05:41 | 
+02:05:41 | ================================================================================
+02:05:41 | AXIOM TOOL EXECUTION LOG
+02:05:41 | Session: 20260210_020541
+02:05:41 | Started: 2026-02-09T20:35:41.836748+00:00
+02:05:41 | ================================================================================
+02:05:41 | 
+02:05:41 | ------------------------------------------------------------
+02:05:41 | TOOL: FRESHNESS
+02:05:41 | Topic: current context
+02:05:41 | Context: {'user_profile': 'Developer intermediate developer. Risk tolerance: medium. Timeline: 3 months.'}
+02:05:41 | ------------------------------------------------------------
+02:05:41 | Result from freshness:
+02:05:41 |   is_model_likely_outdated: False
+02:05:41 |   reason: No known major releases post-cutoff
+02:05:41 |   risk: low
+02:05:41 |   model_cutoff: 2024-04-01T00:00:00+00:00
+02:05:41 |   topic_normalized: current context
+02:05:41 |   version_detected: None
+02:05:41 |   version_in_query: None
+02:05:41 | Confidence: 0.70
+02:05:41 | 
+02:05:41 | ------------------------------------------------------------
+02:05:41 | TOOL: MARKET
+02:05:41 | Topic: current context
+02:05:41 | Context: {'user_profile': 'Developer intermediate developer. Risk tolerance: medium. Timeline: 3 months.'}
+02:05:41 | ------------------------------------------------------------
+02:05:41 | Result from market:
+02:05:41 |   adoption: low
+02:05:41 |   hiring_signal: weak
+02:05:41 |   ecosystem: immature
+02:05:41 |   confidence: 0.4
+02:05:41 |   match_quality: none
+02:05:41 |   topic_normalized: current context
+02:05:41 | Confidence: 0.40
+02:05:41 | 
+02:05:41 | ------------------------------------------------------------
+02:05:41 | TOOL: FRICTION
+02:05:41 | Topic: current context
+02:05:41 | Context: {'user_profile': 'Developer intermediate developer. Risk tolerance: medium. Timeline: 3 months.'}
+02:05:41 | ------------------------------------------------------------
+02:05:41 | Result from friction:
+02:05:41 |   learning_curve: medium
+02:05:41 |   infra_cost: medium
+02:05:41 |   operational_risk: medium
+02:05:41 |   baseline: 0.5
+02:05:41 |   overall_friction: 0.5
+02:05:41 |   user_modifier: 0.0
+02:05:41 |   match_quality: estimated
+02:05:41 |   topic_normalized: current context
+02:05:41 |   confidence: 0.5
+02:05:41 | Confidence: 0.50
+02:05:41 | 
+02:05:41 | ------------------------------------------------------------
+02:05:41 | TOOL: SEARCH
+02:05:41 | Topic: current context
+02:05:41 | Context: {'user_profile': 'Developer intermediate developer. Risk tolerance: medium. Timeline: 3 months.'}
+02:05:41 | ------------------------------------------------------------
+02:05:46 | Result from search:
+02:05:46 |   sources: [{'title': 'Understanding Current Context - Oracle Help Center', 'url': 'https://docs.oracle.com/cd/F44947_01/pt858pbr3/eng/pt/tpcd/concept_UnderstandingCurrentContext-074adb.html?pli=ul_d40e67_tpcd', 'snippet': '# Understanding Current Context\n\nMost PeopleCode programs run in a current context.\nThe current context determines which buffer fields can be contextually\nreferenced from PeopleCode, and which row of data is the current row\non each scroll level at the time a PeopleCode program is running.\n\nImage: Current context for rowsets\n\nThe current context\nfor the data buffer access classes is similar to the current context\nfor accessing the component buffer, as shown in the following diagram:\n\nCurrent context for rowsets\n\nIn this example, a PeopleCode program is running\nin a buffer field on the second row of the level one rowset. The following\ncode returns a row object for the second row of the level one rowset,\nbecause that is the row that is the current context.\n\n`Local Row &ROW`\n`&ROW = GetRow();` [...] `Local Row &ROW`\n`&ROW = GetRow();`\n\nThe following code returns the B2 level two rowset\nbecause of the current context:\n\n`Local Rowset &ROWSET2`\n`&ROWSET2 = &ROW.GetRowset(SCROLL.EMPL_CHKLST_ITM);`\n\nThis code does not return either the C2 or the A2\nrowsets. It returns only the rowset associated with the second row\nof the level one rowset.\n\n## Creating Records or Rowsets and Current Context\n\nWhen you instantiate a record object using the CreateRecord\nfunction, you are only creating an area in the data buffers that has\nthe same structure as the record definition. It does not contain any\ndata. This record object does not have a parent rowset and is not\nassociated with a row. It is a freestanding record object and, therefore,\nis not considered part of the current context. [...] The same concept applies when you instantiate a\nrowset object using the CreateRowset function. You are only creating\nan area in the data buffers that has the same structure as the records\nor rowset that the new rowset is based on. The rowset does not contain\nany data. This type of rowset does not have a parent rowset or row.', 'domain': 'docs.oracle.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'What is Current Context | IGI Global Scientific Publishing', 'url': 'https://www.igi-global.com/dictionary/current-context/44405', 'snippet': 'IGI Global Scientific Publishing\nIGI Global Scientific Publishing\n\nShortly You Will Be Redirected to Our Partner eContent Pro\'s Website\n\nIGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in English language copy editing. eContent Pro is\npleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 25% discount (automatically applied at checkout) on these services.\n\nLearn More and Upload Your Manuscript\n\nInfoScipedia LogoScipedia\n\n# What is Current Context\n\nHandbook of Research on Digital Crime, Cyberspace Security, and Information Assurance\n\n## Related Books View All Books [...] ## Related Books View All Books\n\nCybersecurity Risks in Organizational Digital Transformation and AI Infrastructure\nAI-Enhanced Biosurveillance\nIntegrating AI and Six Sigma for Strategic Security\nDemystifying the Darknet\nAdvancing Cybersecurity at the Intersection of Parallel Computing and Blockchain\nInnovating AI-Driven Security for Computing, Games, and Data Science\nOrganized Cybercrime\nEnhancing Cybersecurity Risk Governance With Blockchain and AI\nCybersecurity, AI Collaboration, and Software Practice for Healthcare\nDeepfakes, Smart Narratives, and Building Trust in the Age of AI\n\n## Related Journals View All Journals [...] ## Related Journals View All Journals\n\nInternational Journal of Blockchain Applications and Secure Computing (IJBASC)\nInternational Journal of Security and Privacy in Pervasive Computing (IJSPPC)\nInternational Journal of Cybersecurity and Risk Assessment (IJCRA)\nInternational Journal of Cyber Research and Education (IJCRE)\neContent Pro Discount Banner\nInfoSci OnDemand\nECP Editorial Services\nAGOSR\nWorld Forgotten Children\'s Foundation\nCommittee on Publication Ethics (COPE)")', 'domain': 'igi-global.com', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'kubectl config current-context - Kubernetes', 'url': 'https://kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_current-context/', 'snippet': '#### KubeCon + CloudNativeCon Europe 2026\n\nJoin us for four days of incredible opportunities to collaborate, learn and share with the cloud native community.  \nBuy your ticket now! 23 - 26 March | Amsterdam, The Netherlands\n\n# kubectl config current-context\n\n## Synopsis\n\nDisplay the current-context.\n\n`kubectl config current-context [flags]`\n\n## Examples\n\n `# Display the current-context\nkubectl config current-context`\n\n## Options\n\n|  |  |\n --- |\n| -h, --help | |\n|  | help for current-context |\n\nhelp for current-context\n\n## Parent Options Inherited [...] | --match-server-version | |\n|  | Require server version to match client version |\n| -n, --namespace string | |\n|  | If present, the namespace scope for this CLI request |\n| --password string | |\n|  | Password for basic authentication to the API server |\n| --profile string     Default: "none" | |\n|  | Name of profile to capture. One of (none|cpu|heap|goroutine|threadcreate|block|mutex|trace) |\n| --profile-output string     Default: "profile.pprof" | |\n|  | Name of the file to write the profile to |\n| --request-timeout string     Default: "0" | |\n|  | The length of time to wait before giving up on a single server request. Non-zero values should contain a corresponding time unit (e.g. 1s, 2m, 3h). A value of zero means don\'t timeout requests. |\n| -s, --server string | | [...] | --client-key string | |\n|  | Path to a client key file for TLS |\n| --cluster string | |\n|  | The name of the kubeconfig cluster to use |\n| --context string | |\n|  | The name of the kubeconfig context to use |\n| --disable-compression | |\n|  | If true, opt-out of response compression for all requests to the server |\n| --insecure-skip-tls-verify | |\n|  | If true, the server\'s certificate will not be checked for validity. This will make your HTTPS connections insecure |\n| --kubeconfig string | |\n|  | use a particular kubeconfig file |\n| --kuberc string | |\n|  | Path to the kuberc file to use for preferences. This can be disabled by exporting KUBECTL\\_KUBERC=false feature gate or turning off the feature KUBERC=off. |\n| --match-server-version | |', 'domain': 'kubernetes.io', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'Context in Communication | Definition, Importance, Types & Examples', 'url': 'https://clariti.app/blog/context-in-communication/', 'snippet': 'Context in communication encompasses the who, what, where, when, and why of a message. It includes the situational factors and the background knowledge that the communicators share.\n\nFor example, a simple directive like “finish the report” can vary significantly in meaning depending on the context, such as the urgency, the expected format, or the recipient’s current workload. Effective communication requires not just the exchange of words but also the sharing of contextual understanding, which can significantly impact how the message is received and acted upon. [...] Context in communication encompasses the who, what, where, when, and why of a message. It includes the situational factors and the background knowledge that the communicators share.\n\nFor example, a simple directive like “finish the report” can vary significantly in meaning depending on the context, such as the urgency, the expected format, or the recipient’s current workload. Effective communication requires not just the exchange of words but also the sharing of contextual understanding, which can significantly impact how the message is received and acted upon. [...] ### What are the 5 examples of context?\n\nHistorical Context: Understanding past events and discussions that influence current conversations. Cultural Context: Recognizing cultural norms and values that shape communication styles and interpretations. Situational Context: Considering the specific circumstances that impact communication. Relational Context: Dynamics of relationships between communicators. Physical Context: The physical setting or location where the communication takes place.\n\n## Blog Categories\n\nBusiness Communication\n\nInstant Messaging\n\nInternal Communication\n\nOnline Collaboration\n\nTeam Communication\n\n## Recent Post\n\n### From Emails to Tasks: How Email + Chat + To-Dos Fix Project Management Chaos\n\n### How Sales Teams Can Use Clariti to Improve Customer Response Time', 'domain': 'clariti.app', 'date': '2026-02-09', 'source': 'Tavily'}, {'title': 'The Setting Matters - AAC Community', 'url': 'https://aaccommunity.net/ccc/the-setting-matters/', 'snippet': 'Historical Context  \nThe historical context involves the expectation of the speaker and the audience in situations that happen regularly or have happened in the past. If, for example, an individual does an annual sales presentation for a particular client there will, over time, evolve certain expectations about what will happen and how things will go. That does not mean that the same thing must happen every time, but the speaker should be aware of both their own historical expectations and that of the audience. [...] In the example above, context referred to the place. Context or setting may also be the time of day. For example, a person who uses a picture board was at a meeting at 5:00. He had been there a while. He saw someone walking to the elevator. He pointed to “home”. Because of the time of day, he could mean “I want to go home” or “Are you going home?” When asked “who?” he pointed to the person at the elevator. The time of day helped the message.\n\nWho is the person talking with? This may also provide context clues. For example, imagine a person makes a happy “eee” sound. If he says it to his brother, maybe it means “tickle me”. If he says the same thing to his friend, it might mean “let’s go fast”. The partner can be a critical clue to understanding. [...] Alt image for concept handout\n\n## Related Videos\n\nWhile this video is not specific to people with complex communication needs, it describes how important context is in all of our communications.\n\n## Deepen Your Understanding\n\nEach type and instance of communication will have a specific context. Communication context will, for example, be different for a television broadcaster than for a door-to-door salesperson. A communications context can be thought of as the environment or human eco-system, in which communication takes place. Determining the context of a particular instance of communication involves considering the cultural, historical, psychological, social and physical factors at play.', 'domain': 'aaccommunity.net', 'date': '2026-02-09', 'source': 'Tavily'}]
+02:05:46 |   provider: tavily
+02:05:46 | Confidence: 0.90
+02:05:46 | 
+02:05:46 | ================================================================================
+02:05:46 | EXECUTION SUMMARY
+02:05:46 | ================================================================================
+02:05:46 | 
+02:05:46 | FRESHNESS CHECK:
+02:05:46 |   Outdated: False
+02:05:46 |   Reason: No known major releases post-cutoff
+02:05:46 | 
+02:05:46 | MARKET SIGNAL:
+02:05:46 |   Adoption: low
+02:05:46 |   Hiring Signal: weak
+02:05:46 |   Ecosystem: N/A
+02:05:46 | 
+02:05:46 | FRICTION ESTIMATE:
+02:05:46 |   Overall: 0.5
+02:05:46 |   Learning Curve: medium
+02:05:46 |   Infra Cost: medium
+02:05:46 |   User Modifier: +0.00
+02:05:46 | 
+02:05:46 | COMBINED:
+02:05:46 |   Watchlist Triggered: False
+02:05:46 |   Combined Confidence: 0.62
+02:05:46 |   Timestamp: 2026-02-09T20:35:46.191394+00:00
+02:05:46 | 
+02:05:46 | ================================================================================
+02:05:46 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260210_020541.log
+02:05:46 | ================================================================================

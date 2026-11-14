@@ -1,14 +1,14 @@
 {
-  "sentence_transformers": {
+  "st": {
     "config": "sentence-transformers (all-MiniLM-L6-v2)",
     "dim": 384,
-    "load_time_sec": 178.73,
-    "rss_before_mb": 35.77,
-    "rss_loaded_mb": 378.01,
-    "peak_rss_mb": 439.1,
-    "rss_increase_mb": 403.33,
-    "median_single_ms": 52.25,
-    "batch_32_ms": 508.85,
+    "load_time_sec": 52.6395,
+    "rss_before_mb": 35.75,
+    "rss_loaded_mb": 372.84,
+    "peak_rss_mb": 434.06,
+    "rss_increase_mb": 398.31,
+    "median_single_ms": 12.51,
+    "batch_32_ms": 161.65,
     "similarities": [
       {
         "pair": [
@@ -92,16 +92,16 @@
       }
     ]
   },
-  "fastembed": {
+  "fe": {
     "config": "fastembed (BAAI/bge-small-en-v1.5)",
     "dim": 384,
-    "load_time_sec": 39.29,
-    "rss_before_mb": 35.88,
-    "rss_loaded_mb": 226.44,
-    "peak_rss_mb": 242.25,
-    "rss_increase_mb": 206.38,
-    "median_single_ms": 22.18,
-    "batch_32_ms": 812.27,
+    "load_time_sec": 2.1538,
+    "rss_before_mb": 35.58,
+    "rss_loaded_mb": 211.38,
+    "peak_rss_mb": 227.21,
+    "rss_increase_mb": 191.64,
+    "median_single_ms": 8.18,
+    "batch_32_ms": 311.06,
     "similarities": [
       {
         "pair": [
@@ -185,26 +185,21 @@
       }
     ]
   },
-  "fastapi_app_idle": {
+  "app_idle": {
     "config": "FastAPI backend app (idle)",
-    "load_time_sec": 116.98,
-    "rss_before_mb": 35.81,
-    "peak_rss_mb": 587.75,
-    "rss_increase_mb": 551.94
+    "load_time_sec": 43.9197,
+    "rss_before_mb": 35.66,
+    "peak_rss_mb": 589.31,
+    "rss_increase_mb": 553.65
   },
   "hosting_estimate_512mb": {
-    "app_idle_rss_mb": 587.75,
-    "st_peak_rss_mb": 439.1,
-    "fe_peak_rss_mb": 242.25,
+    "app_idle_rss_mb": 589.31,
+    "st_peak_rss_mb": 434.06,
+    "fe_peak_rss_mb": 227.21,
     "headroom_mb": 100.0,
-    "st_total_mb": 687.75,
+    "st_total_mb": 1123.37,
     "st_fits_512mb": false,
-    "fe_total_mb": 687.75,
-    "fe_fits_512mb": false,
-    "conclusion": "FastAPI app alone (587.75 MB) exceeds 512 MB without any embedding or request processing. Adding 100 MB headroom requires at least 688 MB. Will crash with OOM on 512 MB RAM without decoupling or lazy-loading."
-  },
-  "docker_container_test": {
-    "status": "SKIPPED",
-    "reason": "Docker Desktop daemon is not running on the Windows host (npipe:////./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified). Empirical process RSS was measured directly using psutil with high-precision memory tracking."
+    "fe_total_mb": 916.52,
+    "fe_fits_512mb": false
   }
 }

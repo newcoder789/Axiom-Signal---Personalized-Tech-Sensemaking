@@ -1,0 +1,58 @@
+00:31:50 | 
+00:31:50 | ================================================================================
+00:31:50 | AXIOM TOOL EXECUTION LOG
+00:31:50 | Session: 20261112_003150
+00:31:50 | Started: 2026-11-11T19:01:50.604054+00:00
+00:31:50 | ================================================================================
+00:31:50 | 
+00:31:50 | ------------------------------------------------------------
+00:31:50 | TOOL: FRESHNESS
+00:31:50 | Topic: Blockchain-powered version control
+00:31:50 | Context: {'user_profile': 'Software engineer, looking for better Git workflows'}
+00:31:50 | ------------------------------------------------------------
+00:31:50 | Result from freshness:
+00:31:50 |   is_model_likely_outdated: False
+00:31:50 |   reason: No known major releases post-cutoff
+00:31:50 |   risk: low
+00:31:50 |   model_cutoff: 2024-04-01T00:00:00+00:00
+00:31:50 |   topic_normalized: blockchain-powered version control
+00:31:50 |   version_detected: None
+00:31:50 |   version_in_query: None
+00:31:50 | Confidence: 0.70
+00:31:50 | 
+00:31:50 | ------------------------------------------------------------
+00:31:50 | TOOL: MARKET
+00:31:50 | Topic: Blockchain-powered version control
+00:31:50 | Context: {'user_profile': 'Software engineer, looking for better Git workflows'}
+00:31:50 | ------------------------------------------------------------
+00:31:50 | Result from market:
+00:31:50 |   adoption: low
+00:31:50 |   hiring_signal: weak
+00:31:50 |   ecosystem: immature
+00:31:50 |   confidence: 0.4
+00:31:50 |   match_quality: none
+00:31:50 |   topic_normalized: blockchain-powered version control
+00:31:50 | Confidence: 0.40
+00:31:50 | 
+00:31:50 | ------------------------------------------------------------
+00:31:50 | TOOL: FRICTION
+00:31:50 | Topic: Blockchain-powered version control
+00:31:50 | Context: {'user_profile': 'Software engineer, looking for better Git workflows'}
+00:31:50 | ------------------------------------------------------------
+00:31:50 | Result from friction:
+00:31:50 |   learning_curve: steep
+00:31:50 |   infra_cost: medium
+00:31:50 |   operational_risk: high
+00:31:50 |   baseline: 0.5
+00:31:50 |   overall_friction: 0.75
+00:31:50 |   user_modifier: 0.0
+00:31:50 |   match_quality: estimated
+00:31:50 |   topic_normalized: blockchain-powered version control
+00:31:50 |   confidence: 0.5
+00:31:50 | Confidence: 0.50
+00:31:50 | 
+00:31:50 | ------------------------------------------------------------
+00:31:50 | TOOL: SEARCH
+00:31:50 | Topic: Blockchain-powered version control
+00:31:50 | Context: {'user_profile': 'Software engineer, looking for better Git workflows'}
+00:31:50 | ------------------------------------------------------------

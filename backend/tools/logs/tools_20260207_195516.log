@@ -1,0 +1,86 @@
+19:55:16 | 
+19:55:16 | ================================================================================
+19:55:16 | AXIOM TOOL EXECUTION LOG
+19:55:16 | Session: 20260207_195516
+19:55:16 | Started: 2026-02-07T14:25:16.686369+00:00
+19:55:16 | ================================================================================
+19:55:16 | 
+19:55:16 | ------------------------------------------------------------
+19:55:16 | TOOL: FRESHNESS
+19:55:16 | Topic: PostgreSQL 17 features
+19:55:16 | Context: {'signal': {'status': 'ok', 'signal_summary': 'PostgreSQL 17 appears to be a new major version of the PostgreSQL database management system, commonly described as including various features and improvements. However, the exact details of these features are unclear and may require further investigation.', 'domain': 'database', 'time_horizon': 'long', 'confidence_level': 'medium', 'user_context_summary': 'As a database administrator, this topic is relevant to your role, as it may impact the management and maintenance of PostgreSQL databases. However, the level of detail and technical expertise required to understand the features of PostgreSQL 17 is likely to be high.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': [], 'known_unknowns': [], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Database administrator', 'memory_hints': 'No relevant memories found.'}
+19:55:16 | ------------------------------------------------------------
+19:55:16 | Result from freshness:
+19:55:16 |   is_model_likely_outdated: True
+19:55:16 |   reason: Major release 17 on 2024-09-26 after model cutoff
+19:55:16 |   risk: high
+19:55:16 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:55:16 |   topic_normalized: postgresql 17 features
+19:55:16 |   version_detected: 17
+19:55:16 |   version_in_query: 17
+19:55:16 | Confidence: 0.85
+19:55:16 | 
+19:55:16 | ------------------------------------------------------------
+19:55:16 | TOOL: MARKET
+19:55:16 | Topic: PostgreSQL 17 features
+19:55:16 | Context: {'signal': {'status': 'ok', 'signal_summary': 'PostgreSQL 17 appears to be a new major version of the PostgreSQL database management system, commonly described as including various features and improvements. However, the exact details of these features are unclear and may require further investigation.', 'domain': 'database', 'time_horizon': 'long', 'confidence_level': 'medium', 'user_context_summary': 'As a database administrator, this topic is relevant to your role, as it may impact the management and maintenance of PostgreSQL databases. However, the level of detail and technical expertise required to understand the features of PostgreSQL 17 is likely to be high.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': [], 'known_unknowns': [], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Database administrator', 'memory_hints': 'No relevant memories found.'}
+19:55:16 | ------------------------------------------------------------
+19:55:16 | Result from market:
+19:55:16 |   adoption: high
+19:55:16 |   hiring_signal: strong
+19:55:16 |   ecosystem: mature
+19:55:16 |   confidence: 0.9
+19:55:16 |   match_quality: partial
+19:55:16 |   topic_normalized: postgresql features
+19:55:16 | Confidence: 0.90
+19:55:16 | 
+19:55:16 | ------------------------------------------------------------
+19:55:16 | TOOL: FRICTION
+19:55:16 | Topic: PostgreSQL 17 features
+19:55:16 | Context: {'signal': {'status': 'ok', 'signal_summary': 'PostgreSQL 17 appears to be a new major version of the PostgreSQL database management system, commonly described as including various features and improvements. However, the exact details of these features are unclear and may require further investigation.', 'domain': 'database', 'time_horizon': 'long', 'confidence_level': 'medium', 'user_context_summary': 'As a database administrator, this topic is relevant to your role, as it may impact the management and maintenance of PostgreSQL databases. However, the level of detail and technical expertise required to understand the features of PostgreSQL 17 is likely to be high.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': [], 'known_unknowns': [], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Database administrator', 'memory_hints': 'No relevant memories found.'}
+19:55:16 | ------------------------------------------------------------
+19:55:16 | Result from friction:
+19:55:16 |   learning_curve: medium
+19:55:16 |   infra_cost: low
+19:55:16 |   operational_risk: low
+19:55:16 |   baseline: 0.4
+19:55:16 |   overall_friction: 0.4
+19:55:16 |   user_modifier: 0.0
+19:55:16 |   match_quality: partial
+19:55:16 |   topic_normalized: postgresql features
+19:55:16 |   confidence: 0.8
+19:55:16 | Confidence: 0.80
+19:55:16 | 
+19:55:16 | ************************************************************
+19:55:16 | DECISION: WATCHLIST
+19:55:16 | Rule: RULE 1
+19:55:16 | Reason: Major release 17 on 2024-09-26 after model cutoff
+19:55:16 | ************************************************************
+19:55:16 | 
+19:55:16 | ================================================================================
+19:55:16 | EXECUTION SUMMARY
+19:55:16 | ================================================================================
+19:55:16 | 
+19:55:16 | FRESHNESS CHECK:
+19:55:16 |   Outdated: True
+19:55:16 |   Reason: Major release 17 on 2024-09-26 after model cutoff
+19:55:16 | 
+19:55:16 | MARKET SIGNAL:
+19:55:16 |   Adoption: high
+19:55:16 |   Hiring Signal: strong
+19:55:16 |   Ecosystem: N/A
+19:55:16 | 
+19:55:16 | FRICTION ESTIMATE:
+19:55:16 |   Overall: 0.4
+19:55:16 |   Learning Curve: medium
+19:55:16 |   Infra Cost: low
+19:55:16 |   User Modifier: +0.00
+19:55:16 | 
+19:55:16 | COMBINED:
+19:55:16 |   Watchlist Triggered: True
+19:55:16 |   Combined Confidence: 0.85
+19:55:16 |   Timestamp: 2026-02-07T14:25:16.709929+00:00
+19:55:16 | 
+19:55:16 | ================================================================================
+19:55:16 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_195516.log
+19:55:16 | ================================================================================

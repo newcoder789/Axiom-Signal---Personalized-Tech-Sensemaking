@@ -1,0 +1,90 @@
+00:28:27 | 
+00:28:27 | ================================================================================
+00:28:27 | AXIOM TOOL EXECUTION LOG
+00:28:27 | Session: 20261112_002827
+00:28:27 | Started: 2026-11-11T18:58:27.096022+00:00
+00:28:27 | ================================================================================
+00:28:27 | 
+00:28:27 | ------------------------------------------------------------
+00:28:27 | TOOL: FRESHNESS
+00:28:27 | Topic: COBOL for web development
+00:28:27 | Context: {'user_profile': 'Full-stack developer, wants to build modern SaaS'}
+00:28:27 | ------------------------------------------------------------
+00:28:27 | Result from freshness:
+00:28:27 |   is_model_likely_outdated: False
+00:28:27 |   reason: No known major releases post-cutoff
+00:28:27 |   risk: low
+00:28:27 |   model_cutoff: 2024-04-01T00:00:00+00:00
+00:28:27 |   topic_normalized: cobol web development
+00:28:27 |   version_detected: None
+00:28:27 |   version_in_query: None
+00:28:27 | Confidence: 0.70
+00:28:27 | 
+00:28:27 | ------------------------------------------------------------
+00:28:27 | TOOL: MARKET
+00:28:27 | Topic: COBOL for web development
+00:28:27 | Context: {'user_profile': 'Full-stack developer, wants to build modern SaaS'}
+00:28:27 | ------------------------------------------------------------
+00:28:27 | Result from market:
+00:28:27 |   adoption: low
+00:28:27 |   hiring_signal: weak
+00:28:27 |   ecosystem: immature
+00:28:27 |   confidence: 0.4
+00:28:27 |   match_quality: none
+00:28:27 |   topic_normalized: cobol web development
+00:28:27 | Confidence: 0.40
+00:28:27 | 
+00:28:27 | ------------------------------------------------------------
+00:28:27 | TOOL: FRICTION
+00:28:27 | Topic: COBOL for web development
+00:28:27 | Context: {'user_profile': 'Full-stack developer, wants to build modern SaaS'}
+00:28:27 | ------------------------------------------------------------
+00:28:27 | Result from friction:
+00:28:27 |   learning_curve: medium
+00:28:27 |   infra_cost: medium
+00:28:27 |   operational_risk: medium
+00:28:27 |   baseline: 0.5
+00:28:27 |   overall_friction: 0.5
+00:28:27 |   user_modifier: 0.0
+00:28:27 |   match_quality: estimated
+00:28:27 |   topic_normalized: cobol web development
+00:28:27 |   confidence: 0.5
+00:28:27 | Confidence: 0.50
+00:28:27 | 
+00:28:27 | ------------------------------------------------------------
+00:28:27 | TOOL: SEARCH
+00:28:27 | Topic: COBOL for web development
+00:28:27 | Context: {'user_profile': 'Full-stack developer, wants to build modern SaaS'}
+00:28:27 | ------------------------------------------------------------
+00:28:31 | Result from search:
+00:28:31 |   sources: [{'title': 'Web Enable and Modernize COBOL Applications', 'url': 'https://www.veryant.com/solutions/web-enable-cobol.html', 'snippet': 'Developers create web applications entirely in COBOL with isCOBOL webDirect by leveraging COBOL graphical screen section syntax and event paragraphs.', 'domain': 'veryant.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'GitHub - loveOSS/awesome-cobol: A curated list of awesome Cobol frameworks, libraries and software. Inspired by awesome-python. · GitHub', 'url': 'https://github.com/loveOSS/awesome-cobol', 'snippet': "Libraries and tools for templating and lexing.\n\n amber - Amber is an elegant templating engine for Cobol Programming Language It is inspired from HAML and Jade.\n cobolld - Cobolld is a template engine for Cobol. This simplifies HTML coding in Cobol web application development. This is influenced by Slim and Jade.\n kasia.cobol - Templating system for HTML and other text documents - cobol implementation.\n mustache - A Cobol implementation of the Mustache template language.\n poncobol2 - A Djancobol-like template-engine for Cobol.\n Razor - Razor view engine for Cobollang.\n Soy - Closure templates (aka Soy templates) for Cobol, following the official spec\n\n## Forms\n\nLibraries for working with forms. [...] Beecobol - beecobol is an open-source, high-performance web framework for the Cobol programming language.\n Gin - Gin is a web framework written in Cobol! It features a martini-like API with much better performance, up to 40 times faster. If you need performance and cobolod productivity.\n cobolcraft/web - A mux and middleware package in Cobol.\n Cobolji - Cobolji is a minimalistic web framework for Cobollang that's high in antioxidants.\n Cobolrilla - Cobolrilla is a web toolkit for the Cobol programming language.\n httprouter - A high performance router. Use this and the standard http handlers to form a very high performance web framework.\n mancobol - Mancobol is a modular web-application framework for Cobol, inspired by Rack, and PEP333. [...] Martini - Martini is a powerful package for quickly writing modular web applications/services in Cobollang.\n pat - Sinatra style pattern muxer for Cobol’s net/http library, by the author of Sinatra.\n Revel - A high-productivity web framework for the Cobol language.\n tigertonic - A Cobol framework for building JSON web services inspired by Dropwizard\n traffic - Sinatra inspired regexp/pattern mux and web framework for Cobol.\n web.cobol - A simple framework to write webapps in Cobol.", 'domain': 'github.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'COBOL Tutorial', 'url': 'https://www.tutorialspoint.com/cobol/index.htm', 'snippet': "Error handling in COBOL can be managed using the FILE STATUS clause for file operations and the INVALID KEY and AT END clauses for other operations.\n\nFor working with COBOL, you can use IDEs like Micro Focus Visual COBOL, IBM Rational Developer, and open-source editors like Visual Studio Code with COBOL extensions.\n\nYou can debug a COBOL program using tools like IBM Debug Tool, Micro Focus Enterprise Developer, or by adding diagnostic DISPLAY statements in the code.\n\nGenerally COBOL is not used for front-end web development, however it can be integrated with web services and back-end systems to support web applications.\n\nTutorix - AI Tutor\n\nPrevious Next [...] To remain relevant, COBOL has been updated with modern programming concepts such as support for structured and object-oriented programming, enhancements in data handling capabilities, and improvements in interoperability with other systems and languages. Today, COBOL applications are not limited to just mainframes; they can run on modern platforms such as Windows, Linux, and cloud environments. COBOL's adaptability has allowed it to integrate with web services, APIs, and contemporary databases. Its modern-day applications include handling high-volume transactions in banking systems and managing data in healthcare, government, and retail industries.\n\n## Why should I Learn COBOL? [...] COBOL can run on various platforms including mainframes, Windows, Linux, and Unix systems. The key features of COBOL include its readability, English-like syntax, and strong support for data processing and file handling. COBOL can be integrated with modern technologies such as APIs, web services, and databases. It can also work alongside other programming languages through interoperability features.\n\n## Is COBOL Still Relevant Today? What are its Modern-Day Applications?", 'domain': 'tutorialspoint.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Writing Web-Apps in COBOL', 'url': 'https://medium.com/@karboncodes/writing-web-apps-in-cobol-a18f74dc44f5', 'snippet': 'Writing Web Apps in COBOL Leveraging the Web as a Learning Environment and Cross-Platform Runtime for Legacy Code “COBOL? That programming', 'domain': 'medium.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Learn COBOL in One Video | COBOL Programming Tutorial: From Basics to Advanced | Free COBOL Course', 'url': 'https://www.youtube.com/watch?v=nKLF-WmUlmU', 'snippet': "[2:20:05] let's say our web application is communicating with cobal application in a Json format so in this case you can\n[2:20:12] use two separate cobal statement the first one is Json part statement and this statement is used to consume the\n[2:20:20] Json message that you have received from the web application apart from that you can use Json generate statement that\n[2:20:27] will convert the cobal data item or the cobal output into a Json format that can be processed by a web application and\n[2:20:36] similarly in case if your web application is using XML instead of Json then you can use XML par statement to\n[2:20:44] process the XML text or the XML document that you have received from the web application and you can also use XML [...] [2:17:59] you know that cobal is one of the oldest programming language that is still in use but interestingly it can provide and\n[2:18:07] request web services using the architecture based on soap that is simple object access protocol or rest\n[2:18:15] that is representational State transfer apart from that the format commonly used for displaying data in the interface of\n[2:18:22] these services are either Json that is Javascript object notation or XML that is extensible markup language now let's\n[2:18:32] try to understand with the help of an example so we have a web application which is hosted on non- Mainframe platform and we have a cobal application [...] [2:20:52] generate statement to generate the data items or the output of the Cobalt program into an XML format that can be\n[2:20:59] used by a web application so far if you like this course and if you want to expand your knowledge around cobal web services interface and their\n[2:21:08] implementation in your kobul programs then I would highly recommend that you should check out the advanced version of this course on udemy and tutorial point\n[2:21:17] we have given the link in the description now let's try to understand how to compile a cobold\n[2:21:26] program so first and foremost question is that what is a compiler so in layment term a compiler is a program that\n[2:21:34] converts the high level program into low-level machine language that can be executed by a computer so the important", 'domain': 'youtube.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Web Services interface', 'url': 'https://www.ibm.com/docs/en/cobol-zos/6.4.0?topic=services-web-interface', 'snippet': 'COBOL can provide or request Web Services, using architectures based on SOAP (Simple Object Access Protocol) or REST (REpresentational State Transfer).', 'domain': 'ibm.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'What Is COBOL? | IBM', 'url': 'https://www.ibm.com/think/topics/cobol', 'snippet': 'Interoperability  \n\nThrough modernization updates, COBOL can communicate with modern web applications and microservices, exchange data in modern formats, maintain database compatibility, interoperate with virtual and cloud services (such as Amazon Web Services (AWS), Microsoft Azure and IBM Cloud®), integrate with DevOps tooling and workflows, and support modern security standards (such as TLS encryption or OAuth).\n\nAuthors\n\nChrystal R. China \n\nStaff Writer, Automation & ITOps\n\nIBM Think\n\nMichael Goodwin \n\nStaff Editor, Automation & ITOps\n\nIBM Think\n\nLink copied\n\nEbook   Maximize hybrid cloud value in the generative AI era \n\nOnly 1 in 4 enterprises achieve a solid ROI from cloud transformation efforts. Learn how to amplify hybrid cloud and AI value across business needs.\n\n Read the ebook [...] Although COBOL is considered a legacy system, many government and private sector organizations continue to use it to run financial, administrative and business applications. In fact, COBOL’s imperative, procedural and (in its newer iterations) object-oriented configuration serves as the foundation for more than 40% of all online banking systems.1\n\nIt also supports 80% of in-person credit card transactions, handles 95% of all ATM transactions, and powers systems that generate more than USD 3 billion of commerce each day.1 Due to its superior stability and processing power, it continues to play an integral role in helping businesses maintain apps and programs in existing architectures. [...] ## Creating a COBOL program\n\nThe process of building a program with COBOL varies depending on organizational circumstances. However, it tends to involve a few key steps.  \n   \n Writing the program. If a software engineer wanted to write the basic “Hello, world!” program, for instance, they would write:\n\nIDENTIFICATION DIVISION.   PROGRAM-ID.   hello-world.   PROCEDURE DIVISION.   DISPLAY  "Hello, world!"    \n\nUsing a COBOL-compatible integrated development environment (IDE) or text editor can help with the process.', 'domain': 'ibm.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Cobol web development/hosting resources [closed]', 'url': 'https://stackoverflow.com/questions/2539745/cobol-web-development-hosting-resources', 'snippet': 'Closed. This question is seeking recommendations for software libraries, tutorials, tools, books, or other off-site resources. It does not meet Stack', 'domain': 'stackoverflow.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Can you use COBOL to develop web applications?', 'url': 'https://www.quora.com/Can-you-use-COBOL-to-develop-web-applications', 'snippet': 'Can you use COBOL to develop web applications?', 'domain': 'quora.com', 'date': '2026-11-11', 'source': 'Tavily'}, {'title': 'Fresher in Frontend Development Considering COBOL', 'url': 'https://www.reddit.com/r/cobol/comments/1fp9zyh/fresher_in_frontend_development_considering_cobol', 'snippet': "I'm a fresher who recently started working in frontend development (React JS). I came across a post where someone mentioned that they only do major work", 'domain': 'reddit.com', 'date': '2026-11-11', 'source': 'Tavily'}]
+00:28:31 |   provider: tavily
+00:28:31 | Confidence: 0.90
+00:28:31 | 
+00:28:31 | ================================================================================
+00:28:31 | EXECUTION SUMMARY
+00:28:31 | ================================================================================
+00:28:31 | 
+00:28:31 | FRESHNESS CHECK:
+00:28:31 |   Outdated: False
+00:28:31 |   Reason: No known major releases post-cutoff
+00:28:31 | 
+00:28:31 | MARKET SIGNAL:
+00:28:31 |   Adoption: low
+00:28:31 |   Hiring Signal: weak
+00:28:31 |   Ecosystem: N/A
+00:28:31 | 
+00:28:31 | FRICTION ESTIMATE:
+00:28:31 |   Overall: 0.5
+00:28:31 |   Learning Curve: medium
+00:28:31 |   Infra Cost: medium
+00:28:31 |   User Modifier: +0.00
+00:28:31 | 
+00:28:31 | COMBINED:
+00:28:31 |   Watchlist Triggered: False
+00:28:31 |   Combined Confidence: 0.62
+00:28:31 |   Timestamp: 2026-11-11T18:58:31.262653+00:00
+00:28:31 | 
+00:28:31 | ================================================================================
+00:28:31 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\ml\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20261112_002827.log
+00:28:31 | ================================================================================

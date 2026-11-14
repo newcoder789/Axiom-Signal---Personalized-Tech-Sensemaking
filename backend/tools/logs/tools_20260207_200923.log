@@ -1,0 +1,80 @@
+20:09:23 | 
+20:09:23 | ================================================================================
+20:09:23 | AXIOM TOOL EXECUTION LOG
+20:09:23 | Session: 20260207_200923
+20:09:23 | Started: 2026-02-07T14:39:23.953981+00:00
+20:09:23 | ================================================================================
+20:09:23 | 
+20:09:23 | ------------------------------------------------------------
+20:09:23 | TOOL: FRESHNESS
+20:09:23 | Topic: Rust for CLI tools
+20:09:23 | Context: {'signal': {'status': 'ok', 'signal_summary': 'Rust is commonly described as a systems programming language used for building CLI tools, but its adoption in frontend development appears to be limited and unclear. Some developers present it as a way to improve performance and security, but this is not a widely established practice.', 'domain': 'backend', 'time_horizon': 'medium', 'confidence_level': 'medium', 'user_context_summary': "This topic is unlikely to be relevant to the user's current role as a frontend developer, but may be of interest for learning new skills or exploring alternative approaches to building CLI tools."}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['Steep learning curve for developers without prior experience in systems programming', 'Limited adoption in frontend development may lead to limited resources and community support'], 'known_unknowns': ['How Rust will perform in large-scale production environments', "Whether Rust's performance and security benefits will outweigh its complexity", 'How Rust will integrate with existing frontend development workflows'], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Frontend developer', 'memory_hints': 'No relevant memories found.'}
+20:09:23 | ------------------------------------------------------------
+20:09:23 | Result from freshness:
+20:09:23 |   is_model_likely_outdated: False
+20:09:23 |   reason: No known major releases post-cutoff
+20:09:23 |   risk: low
+20:09:23 |   model_cutoff: 2024-04-01T00:00:00+00:00
+20:09:23 |   topic_normalized: rust cli tools
+20:09:23 |   version_detected: None
+20:09:23 |   version_in_query: None
+20:09:23 | Confidence: 0.70
+20:09:23 | 
+20:09:23 | ------------------------------------------------------------
+20:09:23 | TOOL: MARKET
+20:09:23 | Topic: Rust for CLI tools
+20:09:23 | Context: {'signal': {'status': 'ok', 'signal_summary': 'Rust is commonly described as a systems programming language used for building CLI tools, but its adoption in frontend development appears to be limited and unclear. Some developers present it as a way to improve performance and security, but this is not a widely established practice.', 'domain': 'backend', 'time_horizon': 'medium', 'confidence_level': 'medium', 'user_context_summary': "This topic is unlikely to be relevant to the user's current role as a frontend developer, but may be of interest for learning new skills or exploring alternative approaches to building CLI tools."}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['Steep learning curve for developers without prior experience in systems programming', 'Limited adoption in frontend development may lead to limited resources and community support'], 'known_unknowns': ['How Rust will perform in large-scale production environments', "Whether Rust's performance and security benefits will outweigh its complexity", 'How Rust will integrate with existing frontend development workflows'], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Frontend developer', 'memory_hints': 'No relevant memories found.'}
+20:09:23 | ------------------------------------------------------------
+20:09:23 | Result from market:
+20:09:23 |   adoption: medium
+20:09:23 |   hiring_signal: moderate
+20:09:23 |   ecosystem: growing
+20:09:23 |   confidence: 0.8
+20:09:23 |   match_quality: partial
+20:09:23 |   topic_normalized: rust cli tools
+20:09:23 | Confidence: 0.80
+20:09:23 | 
+20:09:23 | ------------------------------------------------------------
+20:09:23 | TOOL: FRICTION
+20:09:23 | Topic: Rust for CLI tools
+20:09:23 | Context: {'signal': {'status': 'ok', 'signal_summary': 'Rust is commonly described as a systems programming language used for building CLI tools, but its adoption in frontend development appears to be limited and unclear. Some developers present it as a way to improve performance and security, but this is not a widely established practice.', 'domain': 'backend', 'time_horizon': 'medium', 'confidence_level': 'medium', 'user_context_summary': "This topic is unlikely to be relevant to the user's current role as a frontend developer, but may be of interest for learning new skills or exploring alternative approaches to building CLI tools."}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['Steep learning curve for developers without prior experience in systems programming', 'Limited adoption in frontend development may lead to limited resources and community support'], 'known_unknowns': ['How Rust will perform in large-scale production environments', "Whether Rust's performance and security benefits will outweigh its complexity", 'How Rust will integrate with existing frontend development workflows'], 'hype_score': 5, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Frontend developer', 'memory_hints': 'No relevant memories found.'}
+20:09:23 | ------------------------------------------------------------
+20:09:23 | Result from friction:
+20:09:23 |   learning_curve: steep
+20:09:23 |   infra_cost: low
+20:09:23 |   operational_risk: medium
+20:09:23 |   baseline: 0.7
+20:09:23 |   overall_friction: 0.7
+20:09:23 |   user_modifier: 0.0
+20:09:23 |   match_quality: partial
+20:09:23 |   topic_normalized: rust cli tools
+20:09:23 |   confidence: 0.8
+20:09:23 | Confidence: 0.80
+20:09:23 | 
+20:09:23 | ================================================================================
+20:09:23 | EXECUTION SUMMARY
+20:09:23 | ================================================================================
+20:09:23 | 
+20:09:23 | FRESHNESS CHECK:
+20:09:23 |   Outdated: False
+20:09:23 |   Reason: No known major releases post-cutoff
+20:09:23 | 
+20:09:23 | MARKET SIGNAL:
+20:09:23 |   Adoption: medium
+20:09:23 |   Hiring Signal: moderate
+20:09:23 |   Ecosystem: N/A
+20:09:23 | 
+20:09:23 | FRICTION ESTIMATE:
+20:09:23 |   Overall: 0.7
+20:09:23 |   Learning Curve: steep
+20:09:23 |   Infra Cost: low
+20:09:23 |   User Modifier: +0.00
+20:09:23 | 
+20:09:23 | COMBINED:
+20:09:23 |   Watchlist Triggered: False
+20:09:23 |   Combined Confidence: 0.77
+20:09:23 |   Timestamp: 2026-02-07T14:39:23.979735+00:00
+20:09:23 | 
+20:09:23 | ================================================================================
+20:09:23 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_200923.log
+20:09:23 | ================================================================================

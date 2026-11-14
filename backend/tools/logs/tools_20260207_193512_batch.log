@@ -1,0 +1,554 @@
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | AXIOM TOOL EXECUTION LOG
+19:35:12 | Session: 20260207_193512_batch
+19:35:12 | Started: 2026-02-07T14:05:12.417027+00:00
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRESHNESS
+19:35:12 | Topic: PostgreSQL 17
+19:35:12 | Context: {'user_profile': 'DBA'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from freshness:
+19:35:12 |   is_model_likely_outdated: True
+19:35:12 |   reason: Major release 17 on 2024-09-26 after model cutoff
+19:35:12 |   risk: high
+19:35:12 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:35:12 |   topic_normalized: postgresql 17
+19:35:12 |   version_detected: 17
+19:35:12 |   version_in_query: 17
+19:35:12 | Confidence: 0.85
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: MARKET
+19:35:12 | Topic: PostgreSQL 17
+19:35:12 | Context: {'user_profile': 'DBA'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from market:
+19:35:12 |   adoption: high
+19:35:12 |   hiring_signal: strong
+19:35:12 |   ecosystem: mature
+19:35:12 |   confidence: 0.9
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: postgresql
+19:35:12 | Confidence: 0.90
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRICTION
+19:35:12 | Topic: PostgreSQL 17
+19:35:12 | Context: {'user_profile': 'DBA'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from friction:
+19:35:12 |   learning_curve: medium
+19:35:12 |   infra_cost: low
+19:35:12 |   operational_risk: low
+19:35:12 |   baseline: 0.4
+19:35:12 |   overall_friction: 0.4
+19:35:12 |   user_modifier: 0.0
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: postgresql
+19:35:12 |   confidence: 0.8
+19:35:12 | Confidence: 0.80
+19:35:12 | 
+19:35:12 | ************************************************************
+19:35:12 | DECISION: WATCHLIST
+19:35:12 | Rule: RULE 1
+19:35:12 | Reason: Major release 17 on 2024-09-26 after model cutoff
+19:35:12 | ************************************************************
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | EXECUTION SUMMARY
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | FRESHNESS CHECK:
+19:35:12 |   Outdated: True
+19:35:12 |   Reason: Major release 17 on 2024-09-26 after model cutoff
+19:35:12 | 
+19:35:12 | MARKET SIGNAL:
+19:35:12 |   Adoption: high
+19:35:12 |   Hiring Signal: strong
+19:35:12 |   Ecosystem: N/A
+19:35:12 | 
+19:35:12 | FRICTION ESTIMATE:
+19:35:12 |   Overall: 0.4
+19:35:12 |   Learning Curve: medium
+19:35:12 |   Infra Cost: low
+19:35:12 |   User Modifier: +0.00
+19:35:12 | 
+19:35:12 | COMBINED:
+19:35:12 |   Watchlist Triggered: True
+19:35:12 |   Combined Confidence: 0.85
+19:35:12 |   Timestamp: 2026-02-07T14:05:12.441667+00:00
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_193512_batch.log
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRESHNESS
+19:35:12 | Topic: Python 3.13
+19:35:12 | Context: {'user_profile': 'Backend dev'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from freshness:
+19:35:12 |   is_model_likely_outdated: True
+19:35:12 |   reason: Major release 3.13 on 2024-10-07 after model cutoff
+19:35:12 |   risk: high
+19:35:12 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:35:12 |   topic_normalized: python 3.13
+19:35:12 |   version_detected: 3.13
+19:35:12 |   version_in_query: 3.13
+19:35:12 | Confidence: 0.85
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: MARKET
+19:35:12 | Topic: Python 3.13
+19:35:12 | Context: {'user_profile': 'Backend dev'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from market:
+19:35:12 |   adoption: high
+19:35:12 |   hiring_signal: strong
+19:35:12 |   ecosystem: mature
+19:35:12 |   confidence: 0.95
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: python
+19:35:12 | Confidence: 0.95
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRICTION
+19:35:12 | Topic: Python 3.13
+19:35:12 | Context: {'user_profile': 'Backend dev'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from friction:
+19:35:12 |   learning_curve: gentle
+19:35:12 |   infra_cost: low
+19:35:12 |   operational_risk: low
+19:35:12 |   baseline: 0.15
+19:35:12 |   overall_friction: 0.15
+19:35:12 |   user_modifier: 0.0
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: python
+19:35:12 |   confidence: 0.8
+19:35:12 | Confidence: 0.80
+19:35:12 | 
+19:35:12 | ************************************************************
+19:35:12 | DECISION: WATCHLIST
+19:35:12 | Rule: RULE 1
+19:35:12 | Reason: Major release 3.13 on 2024-10-07 after model cutoff
+19:35:12 | ************************************************************
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | EXECUTION SUMMARY
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | FRESHNESS CHECK:
+19:35:12 |   Outdated: True
+19:35:12 |   Reason: Major release 3.13 on 2024-10-07 after model cutoff
+19:35:12 | 
+19:35:12 | MARKET SIGNAL:
+19:35:12 |   Adoption: high
+19:35:12 |   Hiring Signal: strong
+19:35:12 |   Ecosystem: N/A
+19:35:12 | 
+19:35:12 | FRICTION ESTIMATE:
+19:35:12 |   Overall: 0.15
+19:35:12 |   Learning Curve: gentle
+19:35:12 |   Infra Cost: low
+19:35:12 |   User Modifier: +0.00
+19:35:12 | 
+19:35:12 | COMBINED:
+19:35:12 |   Watchlist Triggered: True
+19:35:12 |   Combined Confidence: 0.87
+19:35:12 |   Timestamp: 2026-02-07T14:05:12.483663+00:00
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_193512_batch.log
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRESHNESS
+19:35:12 | Topic: Zig programming
+19:35:12 | Context: {'user_profile': 'Web developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from freshness:
+19:35:12 |   is_model_likely_outdated: False
+19:35:12 |   reason: No known major releases post-cutoff
+19:35:12 |   risk: low
+19:35:12 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:35:12 |   topic_normalized: zig programming
+19:35:12 |   version_detected: None
+19:35:12 |   version_in_query: None
+19:35:12 | Confidence: 0.70
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: MARKET
+19:35:12 | Topic: Zig programming
+19:35:12 | Context: {'user_profile': 'Web developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from market:
+19:35:12 |   adoption: low
+19:35:12 |   hiring_signal: weak
+19:35:12 |   ecosystem: immature
+19:35:12 |   confidence: 0.7
+19:35:12 |   match_quality: partial
+19:35:12 |   topic_normalized: zig programming
+19:35:12 | Confidence: 0.70
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRICTION
+19:35:12 | Topic: Zig programming
+19:35:12 | Context: {'user_profile': 'Web developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from friction:
+19:35:12 |   learning_curve: steep
+19:35:12 |   infra_cost: low
+19:35:12 |   operational_risk: medium
+19:35:12 |   baseline: 0.75
+19:35:12 |   overall_friction: 0.75
+19:35:12 |   user_modifier: 0.0
+19:35:12 |   match_quality: partial
+19:35:12 |   topic_normalized: zig programming
+19:35:12 |   confidence: 0.8
+19:35:12 | Confidence: 0.80
+19:35:12 | 
+19:35:12 | ************************************************************
+19:35:12 | DECISION: IGNORE
+19:35:12 | Rule: RULE 2
+19:35:12 | Reason: Friction 75% + weak market
+19:35:12 | ************************************************************
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | EXECUTION SUMMARY
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | FRESHNESS CHECK:
+19:35:12 |   Outdated: False
+19:35:12 |   Reason: No known major releases post-cutoff
+19:35:12 | 
+19:35:12 | MARKET SIGNAL:
+19:35:12 |   Adoption: low
+19:35:12 |   Hiring Signal: weak
+19:35:12 |   Ecosystem: N/A
+19:35:12 | 
+19:35:12 | FRICTION ESTIMATE:
+19:35:12 |   Overall: 0.75
+19:35:12 |   Learning Curve: steep
+19:35:12 |   Infra Cost: low
+19:35:12 |   User Modifier: +0.00
+19:35:12 | 
+19:35:12 | COMBINED:
+19:35:12 |   Watchlist Triggered: False
+19:35:12 |   Combined Confidence: 0.73
+19:35:12 |   Timestamp: 2026-02-07T14:05:12.519916+00:00
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_193512_batch.log
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRESHNESS
+19:35:12 | Topic: FastAPI
+19:35:12 | Context: {'user_profile': 'Backend developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from freshness:
+19:35:12 |   is_model_likely_outdated: False
+19:35:12 |   reason: No known major releases post-cutoff
+19:35:12 |   risk: low
+19:35:12 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:35:12 |   topic_normalized: fastapi
+19:35:12 |   version_detected: None
+19:35:12 |   version_in_query: None
+19:35:12 | Confidence: 0.70
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: MARKET
+19:35:12 | Topic: FastAPI
+19:35:12 | Context: {'user_profile': 'Backend developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from market:
+19:35:12 |   adoption: high
+19:35:12 |   hiring_signal: strong
+19:35:12 |   ecosystem: mature
+19:35:12 |   confidence: 0.8
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: fastapi
+19:35:12 | Confidence: 0.80
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRICTION
+19:35:12 | Topic: FastAPI
+19:35:12 | Context: {'user_profile': 'Backend developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from friction:
+19:35:12 |   learning_curve: gentle
+19:35:12 |   infra_cost: low
+19:35:12 |   operational_risk: low
+19:35:12 |   baseline: 0.25
+19:35:12 |   overall_friction: 0.2
+19:35:12 |   user_modifier: -0.05
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: fastapi
+19:35:12 |   confidence: 0.8
+19:35:12 | Confidence: 0.80
+19:35:12 | 
+19:35:12 | ************************************************************
+19:35:12 | DECISION: PURSUE
+19:35:12 | Rule: RULE 3
+19:35:12 | Reason: Low friction + strong market
+19:35:12 | ************************************************************
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | EXECUTION SUMMARY
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | FRESHNESS CHECK:
+19:35:12 |   Outdated: False
+19:35:12 |   Reason: No known major releases post-cutoff
+19:35:12 | 
+19:35:12 | MARKET SIGNAL:
+19:35:12 |   Adoption: high
+19:35:12 |   Hiring Signal: strong
+19:35:12 |   Ecosystem: N/A
+19:35:12 | 
+19:35:12 | FRICTION ESTIMATE:
+19:35:12 |   Overall: 0.2
+19:35:12 |   Learning Curve: gentle
+19:35:12 |   Infra Cost: low
+19:35:12 |   User Modifier: -0.05
+19:35:12 | 
+19:35:12 | COMBINED:
+19:35:12 |   Watchlist Triggered: False
+19:35:12 |   Combined Confidence: 0.77
+19:35:12 |   Timestamp: 2026-02-07T14:05:12.547051+00:00
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_193512_batch.log
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRESHNESS
+19:35:12 | Topic: React
+19:35:12 | Context: {'user_profile': 'Frontend developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from freshness:
+19:35:12 |   is_model_likely_outdated: False
+19:35:12 |   reason: No known major releases post-cutoff
+19:35:12 |   risk: low
+19:35:12 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:35:12 |   topic_normalized: react
+19:35:12 |   version_detected: None
+19:35:12 |   version_in_query: None
+19:35:12 | Confidence: 0.70
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: MARKET
+19:35:12 | Topic: React
+19:35:12 | Context: {'user_profile': 'Frontend developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from market:
+19:35:12 |   adoption: high
+19:35:12 |   hiring_signal: strong
+19:35:12 |   ecosystem: mature
+19:35:12 |   confidence: 0.9
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: react
+19:35:12 | Confidence: 0.90
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRICTION
+19:35:12 | Topic: React
+19:35:12 | Context: {'user_profile': 'Frontend developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from friction:
+19:35:12 |   learning_curve: medium
+19:35:12 |   infra_cost: low
+19:35:12 |   operational_risk: low
+19:35:12 |   baseline: 0.35
+19:35:12 |   overall_friction: 0.25
+19:35:12 |   user_modifier: -0.1
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: react
+19:35:12 |   confidence: 0.8
+19:35:12 | Confidence: 0.80
+19:35:12 | 
+19:35:12 | ************************************************************
+19:35:12 | DECISION: PURSUE
+19:35:12 | Rule: RULE 3
+19:35:12 | Reason: Low friction + strong market
+19:35:12 | ************************************************************
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | EXECUTION SUMMARY
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | FRESHNESS CHECK:
+19:35:12 |   Outdated: False
+19:35:12 |   Reason: No known major releases post-cutoff
+19:35:12 | 
+19:35:12 | MARKET SIGNAL:
+19:35:12 |   Adoption: high
+19:35:12 |   Hiring Signal: strong
+19:35:12 |   Ecosystem: N/A
+19:35:12 | 
+19:35:12 | FRICTION ESTIMATE:
+19:35:12 |   Overall: 0.25
+19:35:12 |   Learning Curve: medium
+19:35:12 |   Infra Cost: low
+19:35:12 |   User Modifier: -0.10
+19:35:12 | 
+19:35:12 | COMBINED:
+19:35:12 |   Watchlist Triggered: False
+19:35:12 |   Combined Confidence: 0.8
+19:35:12 |   Timestamp: 2026-02-07T14:05:12.575987+00:00
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_193512_batch.log
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRESHNESS
+19:35:12 | Topic: Rust for CLI
+19:35:12 | Context: {'user_profile': 'Frontend developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from freshness:
+19:35:12 |   is_model_likely_outdated: False
+19:35:12 |   reason: No known major releases post-cutoff
+19:35:12 |   risk: low
+19:35:12 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:35:12 |   topic_normalized: rust cli
+19:35:12 |   version_detected: None
+19:35:12 |   version_in_query: None
+19:35:12 | Confidence: 0.70
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: MARKET
+19:35:12 | Topic: Rust for CLI
+19:35:12 | Context: {'user_profile': 'Frontend developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from market:
+19:35:12 |   adoption: medium
+19:35:12 |   hiring_signal: moderate
+19:35:12 |   ecosystem: growing
+19:35:12 |   confidence: 0.8
+19:35:12 |   match_quality: partial
+19:35:12 |   topic_normalized: rust cli
+19:35:12 | Confidence: 0.80
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRICTION
+19:35:12 | Topic: Rust for CLI
+19:35:12 | Context: {'user_profile': 'Frontend developer'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from friction:
+19:35:12 |   learning_curve: steep
+19:35:12 |   infra_cost: low
+19:35:12 |   operational_risk: medium
+19:35:12 |   baseline: 0.7
+19:35:12 |   overall_friction: 0.7
+19:35:12 |   user_modifier: 0.0
+19:35:12 |   match_quality: partial
+19:35:12 |   topic_normalized: rust cli
+19:35:12 |   confidence: 0.8
+19:35:12 | Confidence: 0.80
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | EXECUTION SUMMARY
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | FRESHNESS CHECK:
+19:35:12 |   Outdated: False
+19:35:12 |   Reason: No known major releases post-cutoff
+19:35:12 | 
+19:35:12 | MARKET SIGNAL:
+19:35:12 |   Adoption: medium
+19:35:12 |   Hiring Signal: moderate
+19:35:12 |   Ecosystem: N/A
+19:35:12 | 
+19:35:12 | FRICTION ESTIMATE:
+19:35:12 |   Overall: 0.7
+19:35:12 |   Learning Curve: steep
+19:35:12 |   Infra Cost: low
+19:35:12 |   User Modifier: +0.00
+19:35:12 | 
+19:35:12 | COMBINED:
+19:35:12 |   Watchlist Triggered: False
+19:35:12 |   Combined Confidence: 0.77
+19:35:12 |   Timestamp: 2026-02-07T14:05:12.603531+00:00
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_193512_batch.log
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRESHNESS
+19:35:12 | Topic: Svelte
+19:35:12 | Context: {'user_profile': 'Full stack dev'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from freshness:
+19:35:12 |   is_model_likely_outdated: False
+19:35:12 |   reason: No known major releases post-cutoff
+19:35:12 |   risk: low
+19:35:12 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:35:12 |   topic_normalized: svelte
+19:35:12 |   version_detected: None
+19:35:12 |   version_in_query: None
+19:35:12 | Confidence: 0.70
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: MARKET
+19:35:12 | Topic: Svelte
+19:35:12 | Context: {'user_profile': 'Full stack dev'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from market:
+19:35:12 |   adoption: medium
+19:35:12 |   hiring_signal: moderate
+19:35:12 |   ecosystem: growing
+19:35:12 |   confidence: 0.7
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: svelte
+19:35:12 | Confidence: 0.70
+19:35:12 | 
+19:35:12 | ------------------------------------------------------------
+19:35:12 | TOOL: FRICTION
+19:35:12 | Topic: Svelte
+19:35:12 | Context: {'user_profile': 'Full stack dev'}
+19:35:12 | ------------------------------------------------------------
+19:35:12 | Result from friction:
+19:35:12 |   learning_curve: medium
+19:35:12 |   infra_cost: low
+19:35:12 |   operational_risk: low
+19:35:12 |   baseline: 0.4
+19:35:12 |   overall_friction: 0.4
+19:35:12 |   user_modifier: 0.0
+19:35:12 |   match_quality: exact
+19:35:12 |   topic_normalized: svelte
+19:35:12 |   confidence: 0.8
+19:35:12 | Confidence: 0.80
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | EXECUTION SUMMARY
+19:35:12 | ================================================================================
+19:35:12 | 
+19:35:12 | FRESHNESS CHECK:
+19:35:12 |   Outdated: False
+19:35:12 |   Reason: No known major releases post-cutoff
+19:35:12 | 
+19:35:12 | MARKET SIGNAL:
+19:35:12 |   Adoption: medium
+19:35:12 |   Hiring Signal: moderate
+19:35:12 |   Ecosystem: N/A
+19:35:12 | 
+19:35:12 | FRICTION ESTIMATE:
+19:35:12 |   Overall: 0.4
+19:35:12 |   Learning Curve: medium
+19:35:12 |   Infra Cost: low
+19:35:12 |   User Modifier: +0.00
+19:35:12 | 
+19:35:12 | COMBINED:
+19:35:12 |   Watchlist Triggered: False
+19:35:12 |   Combined Confidence: 0.73
+19:35:12 |   Timestamp: 2026-02-07T14:05:12.638087+00:00
+19:35:12 | 
+19:35:12 | ================================================================================
+19:35:12 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_193512_batch.log
+19:35:12 | ================================================================================

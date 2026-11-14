@@ -1,0 +1,86 @@
+19:55:15 | 
+19:55:15 | ================================================================================
+19:55:15 | AXIOM TOOL EXECUTION LOG
+19:55:15 | Session: 20260207_195515
+19:55:15 | Started: 2026-02-07T14:25:15.321254+00:00
+19:55:15 | ================================================================================
+19:55:15 | 
+19:55:15 | ------------------------------------------------------------
+19:55:15 | TOOL: FRESHNESS
+19:55:15 | Topic: FastAPI for building REST APIs
+19:55:15 | Context: {'signal': {'status': 'ok', 'signal_summary': 'FastAPI is a modern, fast (high-performance), web framework for building REST APIs in Python, commonly described as a successor to Flask and Django Rest Framework. However, its adoption and maturity level appear to be unclear.', 'domain': 'backend', 'time_horizon': 'medium', 'confidence_level': 'medium', 'user_context_summary': 'As a backend Python developer, this topic is relevant to your skill set, and understanding FastAPI can enhance your ability to build efficient REST APIs.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['Steep learning curve for developers without prior experience with Python async frameworks', 'May require additional setup for production deployment'], 'known_unknowns': ['Adoption and maturity level of FastAPI in large-scale production environments', 'Comparison of FastAPI to other Python async frameworks like Sanic and Starlette', 'Best practices for securing FastAPI applications'], 'hype_score': 6, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Backend Python developer', 'memory_hints': 'No relevant memories found.'}
+19:55:15 | ------------------------------------------------------------
+19:55:15 | Result from freshness:
+19:55:15 |   is_model_likely_outdated: False
+19:55:15 |   reason: No known major releases post-cutoff
+19:55:15 |   risk: low
+19:55:15 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:55:15 |   topic_normalized: fastapi building rest apis
+19:55:15 |   version_detected: None
+19:55:15 |   version_in_query: None
+19:55:15 | Confidence: 0.70
+19:55:15 | 
+19:55:15 | ------------------------------------------------------------
+19:55:15 | TOOL: MARKET
+19:55:15 | Topic: FastAPI for building REST APIs
+19:55:15 | Context: {'signal': {'status': 'ok', 'signal_summary': 'FastAPI is a modern, fast (high-performance), web framework for building REST APIs in Python, commonly described as a successor to Flask and Django Rest Framework. However, its adoption and maturity level appear to be unclear.', 'domain': 'backend', 'time_horizon': 'medium', 'confidence_level': 'medium', 'user_context_summary': 'As a backend Python developer, this topic is relevant to your skill set, and understanding FastAPI can enhance your ability to build efficient REST APIs.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['Steep learning curve for developers without prior experience with Python async frameworks', 'May require additional setup for production deployment'], 'known_unknowns': ['Adoption and maturity level of FastAPI in large-scale production environments', 'Comparison of FastAPI to other Python async frameworks like Sanic and Starlette', 'Best practices for securing FastAPI applications'], 'hype_score': 6, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Backend Python developer', 'memory_hints': 'No relevant memories found.'}
+19:55:15 | ------------------------------------------------------------
+19:55:15 | Result from market:
+19:55:15 |   adoption: high
+19:55:15 |   hiring_signal: strong
+19:55:15 |   ecosystem: mature
+19:55:15 |   confidence: 0.8
+19:55:15 |   match_quality: partial
+19:55:15 |   topic_normalized: fastapi building rest apis
+19:55:15 | Confidence: 0.80
+19:55:15 | 
+19:55:15 | ------------------------------------------------------------
+19:55:15 | TOOL: FRICTION
+19:55:15 | Topic: FastAPI for building REST APIs
+19:55:15 | Context: {'signal': {'status': 'ok', 'signal_summary': 'FastAPI is a modern, fast (high-performance), web framework for building REST APIs in Python, commonly described as a successor to Flask and Django Rest Framework. However, its adoption and maturity level appear to be unclear.', 'domain': 'backend', 'time_horizon': 'medium', 'confidence_level': 'medium', 'user_context_summary': 'As a backend Python developer, this topic is relevant to your skill set, and understanding FastAPI can enhance your ability to build efficient REST APIs.'}, 'reality_check': {'feasibility': 'medium', 'market_signal': 'mixed', 'risk_factors': ['Steep learning curve for developers without prior experience with Python async frameworks', 'May require additional setup for production deployment'], 'known_unknowns': ['Adoption and maturity level of FastAPI in large-scale production environments', 'Comparison of FastAPI to other Python async frameworks like Sanic and Starlette', 'Best practices for securing FastAPI applications'], 'hype_score': 6, 'evidence_summary': 'Assessment based on general ecosystem patterns and industry knowledge, not direct evidence'}, 'user_profile': 'Backend Python developer', 'memory_hints': 'No relevant memories found.'}
+19:55:15 | ------------------------------------------------------------
+19:55:15 | Result from friction:
+19:55:15 |   learning_curve: gentle
+19:55:15 |   infra_cost: low
+19:55:15 |   operational_risk: low
+19:55:15 |   baseline: 0.25
+19:55:15 |   overall_friction: 0.2
+19:55:15 |   user_modifier: -0.05
+19:55:15 |   match_quality: partial
+19:55:15 |   topic_normalized: fastapi building rest apis
+19:55:15 |   confidence: 0.8
+19:55:15 | Confidence: 0.80
+19:55:15 | 
+19:55:15 | ************************************************************
+19:55:15 | DECISION: PURSUE
+19:55:15 | Rule: RULE 3
+19:55:15 | Reason: Low friction + strong market
+19:55:15 | ************************************************************
+19:55:15 | 
+19:55:15 | ================================================================================
+19:55:15 | EXECUTION SUMMARY
+19:55:15 | ================================================================================
+19:55:15 | 
+19:55:15 | FRESHNESS CHECK:
+19:55:15 |   Outdated: False
+19:55:15 |   Reason: No known major releases post-cutoff
+19:55:15 | 
+19:55:15 | MARKET SIGNAL:
+19:55:15 |   Adoption: high
+19:55:15 |   Hiring Signal: strong
+19:55:15 |   Ecosystem: N/A
+19:55:15 | 
+19:55:15 | FRICTION ESTIMATE:
+19:55:15 |   Overall: 0.2
+19:55:15 |   Learning Curve: gentle
+19:55:15 |   Infra Cost: low
+19:55:15 |   User Modifier: -0.05
+19:55:15 | 
+19:55:15 | COMBINED:
+19:55:15 |   Watchlist Triggered: False
+19:55:15 |   Combined Confidence: 0.77
+19:55:15 |   Timestamp: 2026-02-07T14:25:15.352986+00:00
+19:55:15 | 
+19:55:15 | ================================================================================
+19:55:15 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260207_195515.log
+19:55:15 | ================================================================================

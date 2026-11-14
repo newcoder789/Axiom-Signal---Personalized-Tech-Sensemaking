@@ -1,0 +1,90 @@
+11:03:02 | 
+11:03:02 | ================================================================================
+11:03:02 | AXIOM TOOL EXECUTION LOG
+11:03:02 | Session: 20260210_110302
+11:03:02 | Started: 2026-02-10T05:33:02.996567+00:00
+11:03:02 | ================================================================================
+11:03:02 | 
+11:03:02 | ------------------------------------------------------------
+11:03:02 | TOOL: FRESHNESS
+11:03:02 | Topic: rust cli for startup
+11:03:02 | Context: {'user_profile': 'Developer 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+11:03:02 | ------------------------------------------------------------
+11:03:03 | Result from freshness:
+11:03:03 |   is_model_likely_outdated: False
+11:03:03 |   reason: No known major releases post-cutoff
+11:03:03 |   risk: low
+11:03:03 |   model_cutoff: 2024-04-01T00:00:00+00:00
+11:03:03 |   topic_normalized: rust cli startup
+11:03:03 |   version_detected: None
+11:03:03 |   version_in_query: None
+11:03:03 | Confidence: 0.70
+11:03:03 | 
+11:03:03 | ------------------------------------------------------------
+11:03:03 | TOOL: MARKET
+11:03:03 | Topic: rust cli for startup
+11:03:03 | Context: {'user_profile': 'Developer 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+11:03:03 | ------------------------------------------------------------
+11:03:03 | Result from market:
+11:03:03 |   adoption: medium
+11:03:03 |   hiring_signal: moderate
+11:03:03 |   ecosystem: growing
+11:03:03 |   confidence: 0.8
+11:03:03 |   match_quality: partial
+11:03:03 |   topic_normalized: rust cli startup
+11:03:03 | Confidence: 0.80
+11:03:03 | 
+11:03:03 | ------------------------------------------------------------
+11:03:03 | TOOL: FRICTION
+11:03:03 | Topic: rust cli for startup
+11:03:03 | Context: {'user_profile': 'Developer 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+11:03:03 | ------------------------------------------------------------
+11:03:03 | Result from friction:
+11:03:03 |   learning_curve: steep
+11:03:03 |   infra_cost: low
+11:03:03 |   operational_risk: medium
+11:03:03 |   baseline: 0.7
+11:03:03 |   overall_friction: 0.7
+11:03:03 |   user_modifier: 0.0
+11:03:03 |   match_quality: partial
+11:03:03 |   topic_normalized: rust cli startup
+11:03:03 |   confidence: 0.8
+11:03:03 | Confidence: 0.80
+11:03:03 | 
+11:03:03 | ------------------------------------------------------------
+11:03:03 | TOOL: SEARCH
+11:03:03 | Topic: rust cli for startup
+11:03:03 | Context: {'user_profile': 'Developer 2 years developer. Risk tolerance: medium. Timeline: 3 months.'}
+11:03:03 | ------------------------------------------------------------
+11:03:03 | Result from search:
+11:03:03 |   sources: [{'title': 'Understanding rust cli for startup: A Guide for 2024', 'url': 'https://news.ycombinator.com/rust-cli-for-startup-0', 'snippet': 'This simulated guide explores rust cli for startup and its impact on modern software development.', 'domain': 'Hacker News', 'date': '2026-02-10', 'source': 'Simulation'}, {'title': 'Understanding rust cli for startup: A Guide for 2024', 'url': 'https://news.ycombinator.com/rust-cli-for-startup-1', 'snippet': 'This simulated guide explores rust cli for startup and its impact on modern software development.', 'domain': 'Hacker News', 'date': '2026-02-10', 'source': 'Simulation'}, {'title': 'Understanding rust cli for startup: A Guide for 2024', 'url': 'https://medium.com/rust-cli-for-startup-2', 'snippet': 'This simulated guide explores rust cli for startup and its impact on modern software development.', 'domain': 'Medium', 'date': '2026-02-10', 'source': 'Simulation'}]
+11:03:03 |   provider: simulation
+11:03:03 | Confidence: 0.50
+11:03:03 | 
+11:03:03 | ================================================================================
+11:03:03 | EXECUTION SUMMARY
+11:03:03 | ================================================================================
+11:03:03 | 
+11:03:03 | FRESHNESS CHECK:
+11:03:03 |   Outdated: False
+11:03:03 |   Reason: No known major releases post-cutoff
+11:03:03 | 
+11:03:03 | MARKET SIGNAL:
+11:03:03 |   Adoption: medium
+11:03:03 |   Hiring Signal: moderate
+11:03:03 |   Ecosystem: N/A
+11:03:03 | 
+11:03:03 | FRICTION ESTIMATE:
+11:03:03 |   Overall: 0.7
+11:03:03 |   Learning Curve: steep
+11:03:03 |   Infra Cost: low
+11:03:03 |   User Modifier: +0.00
+11:03:03 | 
+11:03:03 | COMBINED:
+11:03:03 |   Watchlist Triggered: False
+11:03:03 |   Combined Confidence: 0.7
+11:03:03 |   Timestamp: 2026-02-10T05:33:03.021470+00:00
+11:03:03 | 
+11:03:03 | ================================================================================
+11:03:03 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260210_110302.log
+11:03:03 | ================================================================================

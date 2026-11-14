@@ -1,109 +1,23 @@
-# =========================
-# Python / Virtual Envs
-# =========================
-
-# Python cache
+# Python environment
+.venv
 __pycache__/
-*.py[cod]
-*.pyo
+*.pyc
 
-# Virtual environments
-axiom/
-venv/
-.env/
-.env*/
-.venv/
-.python-version
-
-# =========================
-# Environment variables
-# =========================
-
-# Ignore all .env files everywhere
-**/.env
-**/.env.*
-!.env.example
-
-# =========================
-# FastAPI / Server
-# =========================
-
-# Uvicorn / Gunicorn logs
-*.log
-
-# =========================
-# Databases & Local State
-# =========================
-
-# SQLite
-*.sqlite
-*.sqlite3
+# Local databases
 *.db
+user_memory.db
+backend/user_memory.db
 
-# Vector stores / embeddings
-faiss_index/
-vector_store/
-embeddings/
+# Test outputs
+test_results/
+backend/eval/baseline/results_*.json
+backend/eval/baseline/results_*.md
 
-# =========================
-# ML / LLM Artifacts
-# =========================
+# Spikes venv
+spikes/embedding_ram/.venv/
 
-# Model downloads
-models/
-checkpoints/
-
-# Experiment outputs
-runs/
-outputs/
-
-# =========================
-# Opik / Observability
-# =========================
-
-# Local observability cache
-.opik/
-.opik_cache/
-
-# =========================
-# Frontend
-# =========================
-
-# Node
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Next.js / Vite
-.next/
-dist/
-build/
-
-# =========================
-# OS / Editor Junk
-# =========================
-
-# macOS
-.DS_Store
-
-# Windows
-Thumbs.db
-Desktop.ini
-
-# VS Code
-.vscode/
-!.vscode/settings.json
-
-# =========================
-# Docs / Misc
-# =========================
-
-# Temporary files
-*.tmp
-*.swp
-
-# Archives
-*.zip
-*.tar
-*.tar.gz
+# Environment files
+.env
+backend/.env
+frontend/.env
+frontend/.env.local

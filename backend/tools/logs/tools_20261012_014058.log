@@ -1,0 +1,96 @@
+01:40:58 | 
+01:40:58 | ================================================================================
+01:40:58 | AXIOM TOOL EXECUTION LOG
+01:40:58 | Session: 20261012_014058
+01:40:58 | Started: 2026-10-11T20:10:58.965187+00:00
+01:40:58 | ================================================================================
+01:40:59 | 
+01:40:59 | ------------------------------------------------------------
+01:40:59 | TOOL: FRESHNESS
+01:40:59 | Topic: FastAPI
+01:40:59 | Context: {'user_profile': 'Backend dev'}
+01:40:59 | ------------------------------------------------------------
+01:40:59 | Result from freshness:
+01:40:59 |   is_model_likely_outdated: False
+01:40:59 |   reason: No known major releases post-cutoff
+01:40:59 |   risk: low
+01:40:59 |   model_cutoff: 2024-04-01T00:00:00+00:00
+01:40:59 |   topic_normalized: fastapi
+01:40:59 |   version_detected: None
+01:40:59 |   version_in_query: None
+01:40:59 | Confidence: 0.70
+01:40:59 | 
+01:40:59 | ------------------------------------------------------------
+01:40:59 | TOOL: MARKET
+01:40:59 | Topic: FastAPI
+01:40:59 | Context: {'user_profile': 'Backend dev'}
+01:40:59 | ------------------------------------------------------------
+01:40:59 | Result from market:
+01:40:59 |   adoption: high
+01:40:59 |   hiring_signal: strong
+01:40:59 |   ecosystem: mature
+01:40:59 |   confidence: 0.8
+01:40:59 |   match_quality: exact
+01:40:59 |   topic_normalized: fastapi
+01:40:59 | Confidence: 0.80
+01:40:59 | 
+01:40:59 | ------------------------------------------------------------
+01:40:59 | TOOL: FRICTION
+01:40:59 | Topic: FastAPI
+01:40:59 | Context: {'user_profile': 'Backend dev'}
+01:40:59 | ------------------------------------------------------------
+01:40:59 | Result from friction:
+01:40:59 |   learning_curve: gentle
+01:40:59 |   infra_cost: low
+01:40:59 |   operational_risk: low
+01:40:59 |   baseline: 0.25
+01:40:59 |   overall_friction: 0.2
+01:40:59 |   user_modifier: -0.05
+01:40:59 |   match_quality: exact
+01:40:59 |   topic_normalized: fastapi
+01:40:59 |   confidence: 0.8
+01:40:59 | Confidence: 0.80
+01:40:59 | 
+01:40:59 | ------------------------------------------------------------
+01:40:59 | TOOL: SEARCH
+01:40:59 | Topic: FastAPI
+01:40:59 | Context: {'user_profile': 'Backend dev'}
+01:40:59 | ------------------------------------------------------------
+01:40:59 | Result from search:
+01:40:59 |   sources: [{'title': 'Understanding FastAPI: A Guide for 2024', 'url': 'https://dev.to/fastapi-0', 'snippet': 'This simulated guide explores FastAPI and its impact on modern software development.', 'domain': 'Dev.to', 'date': '2026-10-11', 'source': 'Simulation'}, {'title': 'Understanding FastAPI: A Guide for 2024', 'url': 'https://infoq.com/fastapi-1', 'snippet': 'This simulated guide explores FastAPI and its impact on modern software development.', 'domain': 'InfoQ', 'date': '2026-10-11', 'source': 'Simulation'}, {'title': 'Understanding FastAPI: A Guide for 2024', 'url': 'https://medium.com/fastapi-2', 'snippet': 'This simulated guide explores FastAPI and its impact on modern software development.', 'domain': 'Medium', 'date': '2026-10-11', 'source': 'Simulation'}]
+01:40:59 |   provider: simulation
+01:40:59 | Confidence: 0.50
+01:40:59 | 
+01:40:59 | ************************************************************
+01:40:59 | DECISION: PURSUE
+01:40:59 | Rule: RULE 3
+01:40:59 | Reason: Low friction + strong market
+01:40:59 | ************************************************************
+01:40:59 | 
+01:40:59 | ================================================================================
+01:40:59 | EXECUTION SUMMARY
+01:40:59 | ================================================================================
+01:40:59 | 
+01:40:59 | FRESHNESS CHECK:
+01:40:59 |   Outdated: False
+01:40:59 |   Reason: No known major releases post-cutoff
+01:40:59 | 
+01:40:59 | MARKET SIGNAL:
+01:40:59 |   Adoption: high
+01:40:59 |   Hiring Signal: strong
+01:40:59 |   Ecosystem: N/A
+01:40:59 | 
+01:40:59 | FRICTION ESTIMATE:
+01:40:59 |   Overall: 0.2
+01:40:59 |   Learning Curve: gentle
+01:40:59 |   Infra Cost: low
+01:40:59 |   User Modifier: -0.05
+01:40:59 | 
+01:40:59 | COMBINED:
+01:40:59 |   Watchlist Triggered: False
+01:40:59 |   Combined Confidence: 0.7
+01:40:59 |   Timestamp: 2026-10-11T20:10:59.367212+00:00
+01:40:59 | 
+01:40:59 | ================================================================================
+01:40:59 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\ml\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20261012_014058.log
+01:40:59 | ================================================================================

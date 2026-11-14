@@ -1,0 +1,89 @@
+19:38:19 | 
+19:38:19 | ================================================================================
+19:38:19 | AXIOM TOOL EXECUTION LOG
+19:38:19 | Session: 20260209_193819
+19:38:19 | Started: 2026-02-09T14:08:19.705416+00:00
+19:38:19 | ================================================================================
+19:38:19 | 
+19:38:19 | ------------------------------------------------------------
+19:38:19 | TOOL: FRESHNESS
+19:38:19 | Topic: AutoGPT autonomous agents
+19:38:19 | Context: {'user_profile': 'AI/ML engineer, building LLM applications'}
+19:38:19 | ------------------------------------------------------------
+19:38:19 | Result from freshness:
+19:38:19 |   is_model_likely_outdated: False
+19:38:19 |   reason: No known major releases post-cutoff
+19:38:19 |   risk: low
+19:38:19 |   model_cutoff: 2024-04-01T00:00:00+00:00
+19:38:19 |   topic_normalized: autogpt autonomous agents
+19:38:19 |   version_detected: None
+19:38:19 |   version_in_query: None
+19:38:19 | Confidence: 0.70
+19:38:19 | 
+19:38:19 | ------------------------------------------------------------
+19:38:19 | TOOL: MARKET
+19:38:19 | Topic: AutoGPT autonomous agents
+19:38:19 | Context: {'user_profile': 'AI/ML engineer, building LLM applications'}
+19:38:19 | ------------------------------------------------------------
+19:38:19 | Result from market:
+19:38:19 |   adoption: low
+19:38:19 |   hiring_signal: weak
+19:38:19 |   ecosystem: immature
+19:38:19 |   confidence: 0.4
+19:38:19 |   match_quality: none
+19:38:19 |   topic_normalized: autogpt autonomous agents
+19:38:19 | Confidence: 0.40
+19:38:19 | 
+19:38:19 | ------------------------------------------------------------
+19:38:19 | TOOL: FRICTION
+19:38:19 | Topic: AutoGPT autonomous agents
+19:38:19 | Context: {'user_profile': 'AI/ML engineer, building LLM applications'}
+19:38:19 | ------------------------------------------------------------
+19:38:19 | Result from friction:
+19:38:19 |   learning_curve: medium
+19:38:19 |   infra_cost: medium
+19:38:19 |   operational_risk: medium
+19:38:19 |   baseline: 0.5
+19:38:19 |   overall_friction: 0.5
+19:38:19 |   user_modifier: 0.0
+19:38:19 |   match_quality: estimated
+19:38:19 |   topic_normalized: autogpt autonomous agents
+19:38:19 |   confidence: 0.5
+19:38:19 | Confidence: 0.50
+19:38:19 | 
+19:38:19 | ------------------------------------------------------------
+19:38:19 | TOOL: SEARCH
+19:38:19 | Topic: AutoGPT autonomous agents
+19:38:19 | Context: {'user_profile': 'AI/ML engineer, building LLM applications'}
+19:38:19 | ------------------------------------------------------------
+19:38:19 | Result from search:
+19:38:19 |   sources: [{'title': 'How AutoGPT autonomous agents is changing the ecosystem of Cloud Computing', 'url': 'https://medium.com/how-autogpt-autonomous-agents-is-changing', 'snippet': 'A critical analysis of AutoGPT autonomous agents reveals that its learning curve might be steeper than initially anticipated.', 'domain': 'Medium', 'date': '2025-10-27', 'relevance': 0.96}, {'title': 'A deep dive into AutoGPT autonomous agents: Is it worth the hype?', 'url': 'https://dev.to/a-deep-dive-into-autogpt-autonomous', 'snippet': 'In this article, we explore how AutoGPT autonomous agents provides a unique approach to solving scalability issues.', 'domain': 'Dev.to', 'date': '2026-01-27', 'relevance': 0.85}, {'title': 'How AutoGPT autonomous agents is changing the ecosystem of Frontend Dev', 'url': 'https://dev.to/how-autogpt-autonomous-agents-is-changing', 'snippet': 'A critical analysis of AutoGPT autonomous agents reveals that its learning curve might be steeper than initially anticipated.', 'domain': 'Dev.to', 'date': '2025-10-04', 'relevance': 0.8}, {'title': 'The hidden risks of AutoGPT autonomous agents that nobody talks about', 'url': 'https://news.ycombinator.com/the-hidden-risks-of-autogpt-autonomous', 'snippet': 'Evidence suggests that the AutoGPT autonomous agents ecosystem is maturing rapidly, with several major enterprise players adopting it this quarter.', 'domain': 'Hacker News', 'date': '2025-08-16', 'relevance': 0.72}]
+19:38:19 | Confidence: 0.90
+19:38:19 | 
+19:38:19 | ================================================================================
+19:38:19 | EXECUTION SUMMARY
+19:38:19 | ================================================================================
+19:38:19 | 
+19:38:19 | FRESHNESS CHECK:
+19:38:19 |   Outdated: False
+19:38:19 |   Reason: No known major releases post-cutoff
+19:38:19 | 
+19:38:19 | MARKET SIGNAL:
+19:38:19 |   Adoption: low
+19:38:19 |   Hiring Signal: weak
+19:38:19 |   Ecosystem: N/A
+19:38:19 | 
+19:38:19 | FRICTION ESTIMATE:
+19:38:19 |   Overall: 0.5
+19:38:19 |   Learning Curve: medium
+19:38:19 |   Infra Cost: medium
+19:38:19 |   User Modifier: +0.00
+19:38:19 | 
+19:38:19 | COMBINED:
+19:38:19 |   Watchlist Triggered: False
+19:38:19 |   Combined Confidence: 0.62
+19:38:19 |   Timestamp: 2026-02-09T14:08:19.724338+00:00
+19:38:19 | 
+19:38:19 | ================================================================================
+19:38:19 | Log saved to: C:\Users\aryan\Desktop\TheFolder\some\campusx\genai\Axiom Signal — Personalized Tech Sensemaking\backend\tools\logs\tools_20260209_193819.log
+19:38:19 | ================================================================================
