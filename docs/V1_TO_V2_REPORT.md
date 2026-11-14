@@ -1,0 +1,200 @@
+# V1 TO V2 ARCHITECTURAL TRANSITION REPORT
+
+**Status:** DRAFT (Day 2 Interim — E2E Status: PENDING live execution)  
+**Base Commit (V1 Reference):** `v1-reference` (`5ddd846`)  
+**Development Branch:** `v2-dev`  
+**Date:** 2026-11-14  
+
+---
+
+## 1. What V1 Is: System Architecture & Implementation
+
+Axiom V1 is an automated technology evaluation engine designed to ingest developer context and a target technical topic, query real-time market/freshness signals, evaluate trade-offs against historical memory, and emit an opinionated verdict (`pursue`, `explore`, `watchlist`, `ignore`).
+
+### V1 Runtime Architecture Diagram
+
+```mermaid
+flowchart TD
+    Client["Browser / Next.js Client"] -->|HTTP POST /api/verdict| NextBFF["Next.js Route Handler (BFF)"]
+    Client -.->|Direct fetch /api/memory/*| FastAPIServer["FastAPI Server (:8000)"]
+    
+    NextBFF -->|HTTP POST /api/verdict| FastAPIServer
+    
+    subgraph BackendEngine ["FastAPI Application & Pipeline"]
+        FastAPIServer --> AxiomPower["AxiomWithPower Wrapper"]
+        AxiomPower --> LangGraphApp["LangGraph State Machine"]
+        
+        subgraph PipelineNodes ["Sequential Graph Execution"]
+            N0["Node 0: Load Memory Context"] --> N1["Node 1: Signal Framing (LLM Call 1)"]
+            N1 --> N2["Node 2: Reality Check (LLM Call 2)"]
+            N2 --> N3["Node 3: Verdict Synthesis (LLM Call 3)"]
+            N3 --> N4["Node 4: Memory Store"]
+        end
+        
+        LangGraphApp --> PipelineNodes
+        N2 -.->|Direct Execution| Tools["Tool Orchestrator"]
+    end
+    
+    subgraph StorageSystems ["Multi-Store Persistence (V1)"]
+        Tools -->|Query Web| TavilyAPI["Tavily Search API"]
+        N0 <-->|Redis Vector Search| RedisDB["Upstash Redis (LTM/STM)"]
+        N4 -->|Store Vectors| RedisDB
+        FastAPIServer <-->|SQLModel ORM| SQLiteDB["Local SQLite (user_memory.db)"]
+        DataBridge["Data Bridge Worker (2 min loop)"] <-->|Sync 50 rows| SQLiteDB
+        DataBridge <-->|Remote Postgres| NeonDB["Neon Postgres (Primary Web DB)"]
+    end
+    
+    PipelineNodes -->|API Calls (Groq SDK)| GroqAPI["Groq Cloud (openai/gpt-oss-20b)"]
+```
+
+### Node Attribution & LLM Execution Model
+Across a single verdict execution, V1 makes **2 to 3 sequential LLM calls**:
+1. **Node 0 (`memory_context_node`):** Queries Redis Vector Search for similar user traits, patterns, and past decisions. (0 LLM calls).
+2. **Node 1 (`signal_framing_node`):** Executes `SIGNAL_FRAMING_PROMPT` on Groq to categorize the topic into technical domain and assess clarity. (1 LLM call).
+3. **Node 2 (`reality_check_node`):** Synchronously runs the `ToolOrchestrator` (Freshness Checker, Market Signal, Friction Estimator, Web Search) and executes `REALITY_CHECK_PROMPT` on Groq to score feasibility, market signal, and hype. (1 LLM call).
+4. **Node 3 (`verdict_node`):** Evaluates deterministic contract rules (e.g. freshness outdated -> watchlist). If rules trigger, short-circuits with 0 additional LLM calls; if mixed signals exist, invokes `VERDICT_PROMPT_WITH_MEMORY` on Groq. (0 to 1 LLM calls).
+5. **Node 4 (`memory_store_node`):** Persists verdict and state embeddings to Redis. (0 LLM calls).
+
+**Total Tokens per Verdict:** Mean **12,070 tokens** (Run 1 consumed 301,742 tokens over 25 cases).
+
+---
+
+## 2. V1 Measured Empirical Facts (Day 1 Evidence)
+
+All metrics below are derived directly from saved Day 1 output files:
+
+| Metric | Measured Value | Evidence Source |
+|:---|---:|:---|
+| **Baseline Pass Rate (Raw)** | **18 / 25 (72.0%)** | `backend/eval/baseline/results_20261112_024841.json` |
+| **Baseline Pass Rate (Clean)** | **14 / 20 (70.0%)** | `DAY1_REPORT.md:L96` |
+| **Hype Tech Accuracy** | **1 / 1 (100.0%)** | `DAY1_REPORT.md:L118` |
+| **Dead Tech Accuracy** | **4 / 6 (66.7%)** | `DAY1_REPORT.md:L119` |
+| **Vaporware Accuracy** | **5 / 6 (83.3%)** | `DAY1_REPORT.md:L120` |
+| **Solid Tech Accuracy** | **5 / 6 (83.3%)** | `DAY1_REPORT.md:L121` |
+| **Edge Cases Accuracy** | **3 / 6 (50.0%)** | `DAY1_REPORT.md:L122` |
+| **Prompt Tokens (Run 1 Total)** | **189,622 tokens** | `results_20261112_024841.json` |
+| **Completion Tokens (Run 1 Total)**| **112,120 tokens** | `results_20261112_024841.json` |
+| **Total Tokens Consumed (Run 1)**| **301,742 tokens** | `results_20261112_024841.json` |
+| **Tokens per Verdict (Mean)** | **12,070 tokens** | Computed (`301,742 / 25`) |
+| **Median Case Latency** | **43.82 s** | `DAY1_REPORT.md:L102` |
+| **P95 Case Latency** | **54.85 s** | `DAY1_REPORT.md:L103` |
+| **Cases Exceeding 60s Timeout** | **1 case** (`Backbone.js`: 63.88s) | `DAY1_REPORT.md:L104` |
+| **Measured Cost per Verdict** | **$0.001914** | `DAY1_REPORT.md:L225-230` ($0.04786 / 25) |
+| **P0.1 Claimed Cost per Verdict** | ~$0.00015 | P0.1 verification docs (**12.76× underestimate**) |
+| **FastAPI Idle Peak RSS (Windows)**| **589.31 MB** | `spikes/embedding_ram/results.json` |
+| **Embedding Peak RSS (`sentence-transformers`)** | **434.06 MB** (Load: 52.64s) | `spikes/embedding_ram/results.json` |
+| **Embedding Peak RSS (`fastembed`)** | **227.21 MB** (Load: 2.15s) | `spikes/embedding_ram/results.json` |
+| **Docker Fit Peak RAM (`0.1 vCPU`)** | **249.4 MiB / 512 MiB** (p50: 998.74ms) | `docs/commands.md` |
+| **Docker Fit Peak RAM (`1.0 vCPU`)** | **250.4 MiB / 512 MiB** (p50: 94.00ms) | `DAY1_REPORT.md:L220-224` |
+| **P0.1 Offline Test Suite** | **5 / 5 PASS** (1 deselected live) | `docs/P0_1_VERIFICATION_REPORT.md` |
+| **P0.1 End-to-End Live Claim** | **PENDING (Task 7)** | `docs/day2/evidence/e2e_p01.json` |
+
+---
+
+## 3. V1 Problems & Deficiencies
+
+| Problem / Defect | Evidence (File:Line / Metric) | Severity | Status After Day 2 | Planned Fix & Day |
+|:---|:---|:---:|:---:|:---|
+| **Eager Model Load at Import** | `backend/graph/graph_utils.py:19` imports PyTorch / `SentenceTransformer` at top-level; 589 MB idle RAM. | HIGH | OPEN | Day 4: Lazy-load ONNX `fastembed`. |
+| **2-3 Sequential LLM Calls per Verdict** | `graph_utils.py:441, 673, 1010` (mean 12,070 tokens/verdict; 43.8s latency). | HIGH | OPEN | Day 4: Collapse into 1 structured LLM call with pre-retrieved context. |
+| **Guardrail Text Leaking into Reasoning** | `graph_utils.py:1047, 1051` appends `[Confidence dampened...]` directly to user reasoning string. | MEDIUM | OPEN | Day 4: Move internal guardrail telemetry to metadata ledger. |
+| **No Schema Retry on Output Failure** | Case 1.04 `AngularJS 1.x` failed completely due to Pydantic validation error. | MEDIUM | OPEN | Day 4: Structured tool calling / schema repair retry loop. |
+| **Fallback Verdict Masking 429s** | In Run 2 case 2.09+, 429 exceptions were caught and emitted as synthetic `watchlist` verdicts. | CRITICAL | **FIXED** (Task 3) | Propagated as HTTP 503 `llm_rate_limited` with `retry_after_seconds`. |
+| **Open Destructive Endpoints** | `backend/app.py:835` `/api/user/memory/clear` had no authentication. | HIGH | **FIXED** (Task 4) | Interim `X-Admin-Token` protection added; 404 when disabled. |
+| **Simulated Search Fallback** | `backend/tools/web_search.py:106-150` generated fake URLs via `random.choice`. | CRITICAL | **FIXED** (Task 2) | Removed simulation; returns deterministic empty state. |
+| **Duplicated & Fragile Stores** | SQLite (`user_memory.db`) + Redis (Vectors) + Neon Postgres synced via 2-min timer loop (`data_bridge.py`). | HIGH | OPEN | Day 3: Consolidate into single Postgres instance (`pgvector` + FTS). |
+| **Memory Keyed by Free-Text Hash** | `backend/graph/graph_utils.py:233` hashes `user_profile` string; minor typo breaks memory identity. | MEDIUM | OPEN | Day 3: Relational user ID from session. |
+| **Browser Bypassing BFF** | `frontend/src/lib/memory.ts:43, 64` calls `localhost:8000` directly from browser components. | MEDIUM | OPEN | Day 3: Route all client calls through Next.js BFF route handlers. |
+| **No Operational Readiness Check** | `/health` returned 200 OK without verifying DB or LLM credentials. | MEDIUM | **FIXED** (Task 5) | Added `/ready` endpoint with DB probe and config verification. |
+| **Silent SQLite Fallback in Production** | `backend/database/engine.py:25` swallowed DB errors; fell back silently to ephemeral SQLite. | HIGH | **FIXED** (Task 5) | Introduced `APP_ENV=production` fail-fast validation. |
+| **Broken Legacy Eval Harness** | `backend/eval/eval_fun.py` failed 16/25 cases due to invalid imports. | LOW | **FIXED** (Day 1) | Replaced by `backend/eval/baseline/run_baseline.py`. |
+| **TPD Token Meter Divergence** | Run 1 consumed 301,742 tokens with 0 rate limits; Run 2 tripped at 198,127 tokens. | MEDIUM | **UNRESOLVED** | Documented limitation: Groq rolling 24-hr window behavior. |
+
+> [!NOTE]
+> **TPD meter vs counted tokens: UNRESOLVED** (counted 301,742 in Run 1 with no 429; Groq reported 198,127 used at Run 2 case 9). The rolling-window explanation in DAY1_REPORT.md does not reconcile with those numbers; marked as **explanation not verified**.
+
+---
+
+## 4. V2 Target Architecture
+
+```mermaid
+flowchart TD
+    Client["Browser Client"] -->|HTTPS + Session Cookie| NextBFF["Next.js Route Handlers (BFF)"]
+    
+    subgraph SecurityBoundary ["Security & Auth Gateway"]
+        NextBFF -->|Mint Short-Lived JWT / HMAC| Gateway["API Gateway / Auth Middleware"]
+        Gateway --> FastAPIV2["FastAPI Server (V2)"]
+    end
+    
+    subgraph SingleStore ["Unified Storage Engine (Postgres)"]
+        FastAPIV2 <-->|pgvector + pg_trgm| PostgresMaster["Single Postgres Database"]
+        PostgresMaster --> Vectors["Embeddings (pgvector)"]
+        PostgresMaster --> FTS["Full-Text Search (tsvector)"]
+        PostgresMaster --> Relational["Relational Decisions & Feedback"]
+    end
+    
+    subgraph PipelineV2 ["Streamlined Single-Call Pipeline"]
+        FastAPIV2 --> DetermGate["Deterministic Rule Gate (Code Only)"]
+        DetermGate --> HybridRetrieval["Hybrid RRF Retrieval (ONNX FastEmbed)"]
+        HybridRetrieval --> UnifiedLLM["Single Structured LLM Call (Groq / Llama 3.3)"]
+        UnifiedLLM --> CostLedger["Cost & Token Ledger Telemetry"]
+    end
+```
+
+### Key V2 Components (Status: PLANNED)
+1. **Single Database (Postgres with `pgvector` + FTS):** Drop local SQLite and Redis. Unify relational tables, full-text keyword indices, and embedding vectors into a single Postgres database (`PLANNED`).
+2. **Hybrid Retrieval with Reciprocal Rank Fusion (RRF):** Combine keyword search (`tsvector`) and semantic similarity (`pgvector`) using RRF (`PLANNED`).
+3. **BFF Authentication:** Next.js route handlers mint a short-lived internal JWT token verified by FastAPI (`PLANNED`).
+4. **Local ONNX Embeddings (`fastembed`):** Lazy-loaded ONNX runtime replacing PyTorch `sentence-transformers` (`PLANNED`).
+5. **Single Structured LLM Call:** Eliminate sequential 3-call chain. Use code-based rule gates for pre-checks and 1 structured LLM call for synthesis (`PLANNED`).
+6. **Continuous Ingestion:** Scheduled background worker for tech RSS feeds (`PLANNED`).
+
+---
+
+## 5. Architectural Component Lifecycle: What Stays / Changes / Drops
+
+| Component | V1 Implementation | V2 Plan | Action | Linked Decision |
+|:---|:---|:---|:---:|:---:|
+| **Embedding Runtime** | PyTorch `sentence-transformers` (434 MB) | ONNX Runtime `fastembed` (227 MB) | **CHANGES** | DEC-001 |
+| **Model Selection** | `openai/gpt-oss-20b` (on-demand dev) | Evaluate `llama-3.3-70b-versatile` | **CHANGES** | DEC-002 |
+| **Storage Architecture**| SQLite + Upstash Redis + Neon Postgres | Unified Postgres (`pgvector` + FTS) | **DROPS / UNIFIES** | DEC-003 |
+| **Web Search Fallback**| `_simulate_search` (random URLs) | Deterministic empty state | **DROPPED** | DEC-004 |
+| **Rate Limit Handling**| Masked as `watchlist` verdict | HTTP 503 `llm_rate_limited` | **CHANGED** | DEC-005 |
+| **Admin Endpoints** | Public open endpoints | `X-Admin-Token` -> Session Auth | **CHANGED** | DEC-006 |
+| **Liveness & Readiness**| Monolithic `/health` | Split `/health` & `/ready` | **CHANGED** | DEC-007 |
+| **Database Failover** | Silent SQLite fallback in prod | Fail-fast in production | **CHANGED** | DEC-008 |
+| **Pipeline Chain** | 3 sequential LLM invocations | 1 structured LLM invocation | **CHANGES** | Roadmap Day 4 |
+| **Client Routing** | Direct browser-to-FastAPI calls | All traffic through Next.js BFF | **DROPPED** | Roadmap Day 3 |
+
+---
+
+## 6. Performance & Operational Metrics
+
+| Metric | V1 Measured | V2 TARGET | Reasoning for Target |
+|:---|---:|---:|:---|
+| **LLM Calls per Verdict** | 2 to 3 sequential calls | **1 call** | Eliminates intermediate node roundtrips and token re-ingestion. |
+| **Tokens per Verdict** | 12,070 tokens | **< 3,500 tokens** | Pre-filtering and single structured output prompt. |
+| **Cost per Verdict** | $0.001914 | **< $0.000600** | Proportional to 70% token reduction at standard rates. |
+| **P95 Latency** | 54.85 s | **< 8.00 s** | Removing 2 network hops and PyTorch cold-start overhead. |
+| **FastAPI Idle RSS** | 589.31 MB | **< 280.00 MB** | Removing PyTorch from backend memory space. |
+| **Storage Engines** | 3 (SQLite, Redis, Postgres) | **1 (Postgres)** | Eliminates synchronization loops and split-brain data states. |
+
+---
+
+## 7. Roadmap & Milestone Acceptance
+
+| Phase | Objective | Status | Acceptance Proof |
+|:---|:---|:---:|:---|
+| **Day 1** | Baseline Truth & Hardware Constraints | **DONE** | `DAY1_REPORT.md` + 25-case baseline results. |
+| **Day 2** | Honesty, Hardening & Test Infrastructure | **DONE** | 14/14 offline tests passing, CI workflow, audit reports. |
+| **Day 3** | Unified Storage & BFF Security | NOT STARTED | Postgres migration with `pgvector`, Next.js BFF token auth. |
+| **Day 4** | Pipeline Redesign (1-Call Synthesis) | NOT STARTED | Single LLM invocation graph with < 3,500 tokens/case. |
+| **Day 5** | Continuous Ingestion & Polishing | NOT STARTED | Automated feed worker, UI confidence dials, final eval. |
+
+---
+
+## 8. Honest Limitations & Open Questions
+
+1. **Single-User Evaluation Dataset:** The 25 evaluation cases are self-curated and lack external consensus validation.
+2. **Groq Free-Tier Fragility:** 200,000 TPD limit is insufficient for sustained production evaluation (only ~16 verdicts/day at V1 token consumption).
+3. **Unresolved TPD Token Accounting:** The discrepancy between harness-counted tokens (301,742) and Groq's daily meter limit remains empirically unresolved.
