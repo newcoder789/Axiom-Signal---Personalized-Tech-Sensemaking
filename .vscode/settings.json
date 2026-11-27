@@ -1,8 +1,0 @@
-{
-    "livePreview.defaultPreviewPath": "/Insight_into_Axiom_REPORTPAGE.html",
-    "python.analysis.extraPaths": [
-        "./backend"
-    ],
-    "python-envs.defaultEnvManager": "ms-python.python:conda",
-    "python-envs.defaultPackageManager": "ms-python.python:conda"
-}

@@ -1,20 +1,19 @@
-# Day 3 Pre-Tasks HANDOFF
+# Day 3A HANDOFF
 
 **Branch:** `v2-dev`  
-**Last commit:** `0133860` (plus `docs/story/` commit)
+**Last commit:** Part 1 closeout commit (pending)
 
 ## Done
 
-- Pre-Tasks A–F completed (`743b68a`, `ebeca45`, `0133860`): `JournalListItem` narrowed (`tsc --noEmit` exit 0), 24-case cost recomputed ($0.001994/verdict, 12,573 tokens), `MODEL_BENCHMARK_REVIEW.md` & `ROUTE_INVENTORY.md` updated, `task_handlers.py` / `pytest.ini` diff vs `v1-reference` confirmed empty.
-- Story documentation created under `docs/story/` (`README.md`, `DAY_01_02_STORY.md`, `STORY_LOG.md`).
+- Part 1 closed: untracked 164 files in `backend/tools/logs` & `.vscode`; ran secrets scan across 163 log files + 598 `v2-dev` blobs (`docs/day3/evidence/secrets_scan_tool_logs.txt`); created & verified `..\axiom-backup-20261128.bundle`; ran `pytest` (21 passed, 1 deselected) & `tsc --noEmit` (0 errors).
 
-## Remaining (Day 3)
+## Remaining (Day 3A)
 
-- Enforce NextAuth session + per-user rate limit on Next.js `/api/verdict` and replace shared guest UUID fallback in `ensureUser()`.
-- Install/configure Vitest for frontend route tests (currently blocked).
-- Verify 120B vs 20B org-specific Groq rate limits and run E2E with Redis + Postgres active.
+- Task 0: Check Neon `DATABASE_URL` reachability (5s timeout) or `axiom-pg` on 5433; check env var names.
+- Task 1: Real GitHub OAuth login (`user_identities` / `accounts`), remove guest fallback, `claim_demo_account` script.
+- Task 2: Vitest suite + CI update.
+- Task 3: `MANUAL_AUTH_TEST.md`, `DECISION_LOG.md`, `V1_TO_V2_REPORT.md`.
 
-## Open questions
+## Exact next command
 
-- Official Groq `models` vs `rate-limits` pages disagree on TPM (250K vs 8K) for both 20B and 120B; which table applies to this org is UNVERIFIED.
-- Token meter mismatch (25 verdicts completed despite naive daily math) remains UNRESOLVED.
+`git commit` Part 1, then run Task 0 preconditions.
