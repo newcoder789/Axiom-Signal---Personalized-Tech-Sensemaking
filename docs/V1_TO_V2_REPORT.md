@@ -187,7 +187,7 @@ flowchart TD
 |:---|:---|:---:|:---|
 | **Day 1** | Baseline Truth & Hardware Constraints | **DONE** | `DAY1_REPORT.md` + 25-case baseline results. |
 | **Day 2** | Honesty, Hardening & Test Infrastructure | **DONE** | 21/21 offline tests passing, CI workflow, audit reports. |
-| **Day 3** | Unified Storage & BFF Security | NOT STARTED | Postgres migration with `pgvector`, Next.js BFF token auth, require NextAuth session + per-user rate limit on `/api/verdict`. |
+| **Day 3** | Unified Storage & BFF Security | **IN PROGRESS** | Day 3A: GitHub OAuth added, guest UUID fallback removed, all API routes protected (code-level). Browser test PENDING (GITHUB_ID/SECRET not yet in dev env). Day 3B: Postgres migration + pgvector TBD. |
 | **Day 4** | Pipeline Redesign (1-Call Synthesis) | NOT STARTED | Single LLM invocation graph with < 3,500 tokens/case. |
 | **Day 5** | Continuous Ingestion & Polishing | NOT STARTED | Automated feed worker, UI confidence dials, final eval. |
 
@@ -230,3 +230,22 @@ On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with 
 4. **Groq Free-Tier Fragility:** 200,000 TPD would be about 16 verdicts/day if Groq's meter matched our counted tokens; Run 1 completed 25 verdicts without a 429, so this is unresolved.
 5. **Unresolved TPD Token Accounting:** The discrepancy between harness-counted tokens (301,742) and Groq's daily meter limit remains empirically unresolved.
 6. **Next.js Verdict Public Route:** The Next.js `/api/verdict` route is currently public (no session verification or per-user rate limit). Hardening this with a required NextAuth session and per-user rate limiting is scheduled for Day 3.
+
+---
+
+## 10. Day 3A Security Changes (2026-11-28)
+
+**Security findings that were OPEN at end of Day 2 (all three are now ADDRESSED at the code level; browser-verified results are PENDING):**
+
+| Finding | V1 / Day 2 State | Day 3A Action | Status |
+|:---|:---|:---|:---:|
+| **Demo Login accepts any email** | `CredentialsProvider` created a user for any typed email, no password check. Anyone could log in as anyone by typing their email. | GitHub OAuth added (`DEC-011`). Demo Login now only registered when `DEMO_LOGIN_ENABLED=true` AND `NODE_ENV !== "production"` (`DEC-013`). | **CODE DONE** — browser test PENDING |
+| **Shared guest UUID fallback** | `ensureUser()` fell back to `00000000-0000-0000-0000-000000000001` for all unauthenticated requests. All users shared one account. | `ensureUser()` now throws `AuthError(401)`. API routes return `{"error":"unauthenticated"}`. Guest UUID removed from `actions.ts` and `actions/feedback.ts`. (`DEC-012`) | **CODE DONE** — Vitest confirmed |
+| **No session check on API routes** | `/api/journals`, `/api/thoughts`, `/api/decide/analyze`, `/api/decide/save`, `/api/verdict`, `/api/feedback`, and others had no authentication at the route level. | All API routes now call `requireApiUserId()` or `handleApiAuthError()`. Returns HTTP 401 with `{"error":"unauthenticated"}` when session is absent. | **CODE DONE** — Vitest confirmed |
+
+**Still OPEN after Day 3A:**
+- Browser end-to-end sign-in test (PENDING — `GITHUB_ID` / `GITHUB_SECRET` not yet set in dev env)
+- Neon DB migration `0001_nullable_user_email.sql` not yet applied (DB unreachable)
+- Guest UUID row count: UNMEASURED (Neon unreachable, Docker not running)
+- `/api/verdict` per-user rate limiting: not yet implemented
+

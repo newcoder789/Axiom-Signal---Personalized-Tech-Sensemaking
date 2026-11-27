@@ -28,3 +28,28 @@
 5. **Offline test & typecheck baseline:**
    - Command: `python -m pytest -p no:opik backend/tests -q` -> `21 passed, 1 deselected, 17 warnings in 62.43s`
    - Command: `npx tsc --noEmit` (in `frontend/`) -> exit code `0` (0 errors).
+
+---
+
+## Part 2: Day 3A — Real Login, No Guest Fallback
+
+### Task 0: Preconditions
+- **Neon DB:** `DATABASE_URL` present in `frontend/.env.local` and `frontend/.env`, but Neon host unreachable (`OperationalError: could not translate host name`). Docker daemon not running (`axiom-pg` unavailable).
+- **Env var names present:** `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `DATABASE_URL`.
+- **Env var names MISSING:** `GITHUB_ID`, `GITHUB_SECRET`, `BACKEND_JWT_SECRET`, `TEST_DATABASE_URL`.
+- **Guest UUID row count:** `UNMEASURED` (Neon unreachable, Docker not running).
+
+### Task 1: Real Login & Guest Fallback Removal
+- **Typecheck:** `cd frontend; npx tsc --noEmit` -> exit code `0` (0 errors).
+- **Demo/Guest grep:** `Select-String -Path (git ls-files src) -Pattern "isDemo|getDemoVerdict|DEMO_MODE|00000000-0000-0000-0000-000000000001"` -> `0` guest UUID hits; `isDemo` path in `api/verdict/route.ts` performs no DB reads/writes.
+- **Commit:** `db301f4` (`feat(auth): add GitHub OAuth, identity-by-provider-account-id, remove guest fallback, protect all API routes (Day3A Task 1)`).
+
+### Task 2: Vitest Unit Tests & CI
+- **Run Vitest:** `cd frontend; npx vitest run --reporter=verbose` -> `12 passed (12)` across 2 test files (`src/__tests__/auth.test.ts`, `src/__tests__/auth-build-options.test.ts`).
+- **Save evidence:** `cd frontend; npx vitest run --reporter=verbose 2>&1 | Out-File -FilePath "..\docs\day3\evidence\vitest_day3a.txt" -Encoding utf8`
+- **CI updated:** `.github/workflows/ci.yml` (`frontend-check` job now runs `npx vitest run`).
+
+### Task 3: Documentation
+- Created `docs/day3/MANUAL_AUTH_TEST.md` (browser + curl verification steps; all results PENDING until `GITHUB_ID`/`GITHUB_SECRET` are added).
+- Updated `docs/DECISION_LOG.md` (`DEC-011` through `DEC-014`).
+- Updated `docs/V1_TO_V2_REPORT.md` (Day 3 status `IN PROGRESS`, Section 10 Day 3A Security Changes).
