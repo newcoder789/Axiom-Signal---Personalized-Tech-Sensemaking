@@ -44,18 +44,18 @@
 | Method | Route Path | File Location | Line | Calls FastAPI? | Auth? | Decision | Rationale |
 |:---|:---|:---|:---:|:---:|:---:|:---:|:---|
 | `POST` | `/api/auth/[...nextauth]` | `frontend/src/app/api/auth/[...nextauth]/route.ts` | 1 | No | NextAuth handler | **KEEP** | NextAuth session handler. |
-| `POST` | `/api/decide/analyze` | `frontend/src/app/api/decide/analyze/route.ts` | 6 | Yes (`BACKEND_URL/api/verdict`) | NextAuth session | **KEEP** | UI decide analyze BFF route. |
-| `POST` | `/api/decide/save` | `frontend/src/app/api/decide/save/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Saves decision to Postgres. |
-| `POST` | `/api/feedback` | `frontend/src/app/api/feedback/route.ts` | 5 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Stores feedback. |
+| `POST` | `/api/decide/analyze` | `frontend/src/app/api/decide/analyze/route.ts` | 3 | No (hardcoded demo JSON; grep found no `BACKEND_URL` call in this file) | none in route (no `getServerSession`; does not call `ensureUser`) | **KEEP** | UI decide analyze BFF route. |
+| `POST` | `/api/decide/save` | `frontend/src/app/api/decide/save/route.ts` | 4 | No (Direct Neon/Drizzle DB) | none in route; actions.ts ensureUser() falls back to guest user (`route.ts:2,28` -> `actions.ts:182` / `ensureUser` `actions.ts:21-32`) | **KEEP** | Saves decision to Postgres. |
+| `POST` | `/api/feedback` | `frontend/src/app/api/feedback/route.ts` | 18 | No (in-memory `feedbackStore`, not Drizzle) | none in route; `x-user-id` header or `"demo-user"` (`route.ts:21,54`) — does not call `ensureUser` | **KEEP** | Stores feedback. |
 | `GET` | `/api/health` | `frontend/src/app/api/health/route.ts` | 4 | No | None | **KEEP** | Frontend liveness check. |
-| `GET`, `POST` | `/api/journal` | `frontend/src/app/api/journal/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Journal CRUD. |
-| `GET` | `/api/journals` | `frontend/src/app/api/journals/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Journal listings. |
-| `GET`, `POST` | `/api/thoughts` | `frontend/src/app/api/thoughts/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Thought capture. |
-| `POST` | `/api/thoughts/analyze` | `frontend/src/app/api/thoughts/analyze/route.ts` | 6 | Yes (`BACKEND_URL/api/agent/task`) | NextAuth session | **KEEP** | Proxies task analysis. |
-| `GET` | `/api/thoughts/recent` | `frontend/src/app/api/thoughts/recent/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Fetches recent thoughts. |
-| `GET`, `PUT`, `DELETE`| `/api/thoughts/[id]` | `frontend/src/app/api/thoughts/[id]/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Individual thought CRUD. |
-| `POST` | `/api/thoughts/[id]/feedback` | `frontend/src/app/api/thoughts/[id]/feedback/route.ts` | 6 | No (Direct Neon/Drizzle DB) | NextAuth session | **KEEP** | Thought feedback. |
-| `POST` | `/api/verdict` | `frontend/src/app/api/verdict/route.ts` | 7 | Yes (`effectiveBackendUrl/api/verdict`) | Optional demo header | **KEEP** | Primary verdict BFF proxy route. |
+| `GET`, `POST` | `/api/journal` | `frontend/src/app/api/journal/route.ts` | 5,23 | No (Direct Neon/Drizzle DB) | none in route; actions.ts ensureUser() falls back to guest user (`route.ts:2,7,34` -> `getJournals` `actions.ts:110` / `createJournal` `actions.ts:62` / `ensureUser` `actions.ts:21-32`) | **KEEP** | Journal CRUD. |
+| `GET` | `/api/journals` | `frontend/src/app/api/journals/route.ts` | 8 | No (Direct Neon/Drizzle DB) | none in route; actions.ts ensureUser() falls back to guest user (`route.ts:2,10,35` -> `actions.ts:110,62` / `ensureUser` `actions.ts:21-32`) | **KEEP** | Journal listings. |
+| `GET`, `POST` | `/api/thoughts` | `frontend/src/app/api/thoughts/route.ts` | 26 | No (Direct Neon/Drizzle DB) | none in route; actions.ts ensureUser() falls back to guest user (`route.ts:2,31` -> `createThought` `actions.ts:182` / `ensureUser` `actions.ts:21-32`). File implements POST only (no GET handler). | **KEEP** | Thought capture. |
+| `POST` | `/api/thoughts/analyze` | `frontend/src/app/api/thoughts/analyze/route.ts` | 20 | Yes (`BACKEND_URL/api/verdict`, `route.ts:31`) | none in route (no session check; no `ensureUser`) | **KEEP** | Proxies analysis. |
+| `GET` | `/api/thoughts/recent` | `frontend/src/app/api/thoughts/recent/route.ts` | 8 | No (Direct Neon/Drizzle DB) | none in route; actions.ts ensureUser() falls back to guest user (`route.ts:2,13` -> `getRecentThoughts` `actions.ts:451` / `ensureUser` `actions.ts:21-32`) | **KEEP** | Fetches recent thoughts. |
+| `GET`, `PUT`, `DELETE`| `/api/thoughts/[id]` | `frontend/src/app/api/thoughts/[id]/route.ts` | 6 | No (Direct Neon/Drizzle DB) | none in route (PATCH updates by id with no session and no `ensureUser`; `route.ts:14-26`) | **KEEP** | Individual thought CRUD. |
+| `POST` | `/api/thoughts/[id]/feedback` | `frontend/src/app/api/thoughts/[id]/feedback/route.ts` | 23 | No (Direct Neon/Drizzle DB) | none in route; `lib/actions/feedback.ts` `ensureUser()` falls back to guest user (`route.ts:2,59` `submitFeedback` -> `feedback.ts:12-18,22`) | **KEEP** | Thought feedback. |
+| `POST` | `/api/verdict` | `frontend/src/app/api/verdict/route.ts` | 7 | Yes (`effectiveBackendUrl/api/verdict`) | none in route (optional demo header `x-axiom-demo-mode`; no session check) | **KEEP** | Primary verdict BFF proxy route. |
 
 ---
 

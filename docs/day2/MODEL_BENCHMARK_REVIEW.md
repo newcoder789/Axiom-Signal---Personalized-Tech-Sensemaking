@@ -61,8 +61,11 @@ The benchmark recorded evaluations across two models and five synthetic evaluati
 - The 120B model produced longer reasoning strings (mean 371 characters vs 219 characters for 20B) and more action items (average 3.6 vs 2.6), but whether this corresponds to higher sensemaking quality was never evaluated.
 
 ### (c) Is `gpt-oss-20b` actually justified by this data versus `llama-3.3-70b-versatile`?
-**FINDING: UNJUSTIFIED AND INCOMPLETE.**
-1. **Llama 3.3 70B was not tested at all:** The benchmark evaluated only `gpt-oss-20b` and `gpt-oss-120b`. No data for `llama-3.3-70b-versatile` exists in this dataset.
-2. **Missing 25-Case Baseline Evaluation:** The model was selected based on 5 non-standardized queries rather than the 25 baseline ground-truth test cases.
-3. **Verdict Calibration Discrepancies:** On PostgreSQL 17, 20B triggered `watchlist` due to freshness rule overrides, whereas 120B evaluated it as `explore`. No ablation was performed to determine which model was better calibrated to user intent.
-4. **Economic Justification:** The data supports only that 20B is ~2.4× cheaper and ~12.6% faster than 120B on these 5 tasks. It does not provide any empirical foundation for selecting 20B over Llama 3.3 70B.
+**FINDING: quality is unvalidated (no ground truth, llama-3.3-70b untested); rate-limit headroom is a plausible but unverified reason for choosing 20B.**
+
+- Quality: no ground-truth labels; `llama-3.3-70b-versatile` was never run in this benchmark. The file only records speed, tokens, estimated cost, and structural fields. Verdict calibration on PostgreSQL 17 (`watchlist` vs `explore`) was not ablated.
+- Rate-limit headroom (plausible, unverified): a third-party source lists 8,000 tokens per minute for `gpt-oss-120b`, and the Groq docs fetched on Day 1 listed 250K TPM for `gpt-oss-20b`. One V1 verdict uses about 12.6k tokens over 2–3 calls, which could exceed 8K TPM on 120B, while the benchmark's ~660-token prompts could not.
+- Official Groq docs re-fetched **2026-11-15** (this pre-task):
+  - `https://console.groq.com/docs/models` — Developer Plan table lists **both** `openai/gpt-oss-120b` and `openai/gpt-oss-20b` at **250K TPM / 1K RPM**.
+  - `https://console.groq.com/docs/rate-limits` — table lists **both** `openai/gpt-oss-120b` and `openai/gpt-oss-20b` at **8K TPM / 200K TPD / 30 RPM / 1K RPD**.
+  - The two official pages contradict each other. They do **not** currently show 120B at 8K TPM and 20B at 250K TPM on the same page. Which table applies to this project's Groq tier is **UNVERIFIED** (org-specific limits are on the account Limits page, not fetched). Economic data in this file still only shows 20B ~2.4× cheaper and ~12.6% faster than 120B on 5 short tasks.

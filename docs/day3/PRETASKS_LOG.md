@@ -47,3 +47,28 @@ Prior commit: `743b68a`. No additional A commit unless `npx tsc --noEmit` fails.
 - **Files written:** `docs/day1/scripts/per_verdict_cost.py`, `.out.txt`, `.out.json`
 - **Docs updated:** `DAY1_REPORT.md`, `docs/V1_TO_V2_REPORT.md`, `docs/DECISION_LOG.md` (old 12,070 / $0.001914 / 12.76× / 6.8k–8.8k / ~4.5k replaced; ~16 verdicts rewritten as conditional; E2E 13.87 s labeled single sample / tokens UNMEASURED / not comparable to 43.82 s)
 - **Status:** VERIFIED
+- **Commit:** `ebeca45` docs: recompute per-verdict cost on 24 measured cases
+
+---
+
+## Pre-Task D
+
+- **Timestamp:** 2026-11-15T02:25:00+05:30
+- **Command:** WebFetch `https://console.groq.com/docs/models` and `https://console.groq.com/docs/rate-limits`
+- **Working directory:** n/a (HTTP)
+- **Exit code:** 0 (fetch succeeded)
+- **Key output:** models page Developer Plan: both 20B and 120B = 250K TPM / 1K RPM. rate-limits page: both 20B and 120B = 8K TPM / 200K TPD / 30 RPM / 1K RPD. Pages contradict. Org-specific Limits page UNVERIFIED.
+- **Files changed:** `docs/day2/MODEL_BENCHMARK_REVIEW.md` (replaced UNJUSTIFIED wording)
+- **Status:** VERIFIED (fetch date 2026-11-15)
+
+---
+
+## Pre-Task F
+
+- **Timestamp:** 2026-11-15T02:24:00+05:30
+- **Command:** `git diff v1-reference -- backend/logic/task_handlers.py pytest.ini`
+- **Working directory:** repo root
+- **Exit code:** 0
+- **Key output:** empty (no diff). Files on `v2-dev` match `v1-reference` (`5ddd846`).
+- **task_handlers temporary-edit why:** Day 2 log (`docs/day2/DAY2_EXECUTION_LOG.md`) has **zero** hits for `task_handlers`. Day 1 log records it as uncommitted P0.1 working-tree work later committed in `5ddd846`. Reason it was "temporarily edited" on Day 2: **UNKNOWN**. Not touched.
+- **Status:** VERIFIED
