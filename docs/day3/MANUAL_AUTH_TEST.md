@@ -3,14 +3,14 @@
 **Branch:** `v2-dev`  
 **Purpose:** Verify GitHub OAuth login works end-to-end, identity isolation holds, and unauthenticated API calls return 401.
 
-> **Prerequisite:** Add your real GitHub OAuth app credentials to `frontend/.env.local`:
+> **Prerequisite:** Configure GitHub OAuth app credentials and Postgres in `frontend/.env.local`:
 > ```
 > GITHUB_ID=<your GitHub App Client ID>
 > GITHUB_SECRET=<your GitHub App Client Secret>
 > NEXTAUTH_SECRET=<any random 32+ char string>
 > NEXTAUTH_URL=http://localhost:3000
 > ```
-> **Status (Day 3A):** `GITHUB_ID` and `GITHUB_SECRET` are MISSING from the dev environment. These tests CANNOT be run until they are added. Mark results PENDING until then.
+> **Status (Day 3A Verification):** `GITHUB_ID`, `GITHUB_SECRET`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, and `DATABASE_URL` are all set in `frontend/.env.local`. Automated endpoint checks (`401` responses, `/api/auth/providers`, `/journal` & `/focus` sign-in redirects) **PASSED**. Interactive browser OAuth click-through steps remain **PENDING** manual execution.
 
 ---
 
@@ -68,17 +68,22 @@ Run these curl commands while signed out (no session cookie):
 ```bash
 # Should return: {"error":"unauthenticated"} with HTTP 401
 curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/api/journals
-curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/api/thoughts
+curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
+  -d '{"title":"t","content":"c"}' http://localhost:3000/api/thoughts
 curl -s -o /dev/null -w "%{http_code}" "http://localhost:3000/api/thoughts/recent"
 curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
   -d '{"title":"t"}' http://localhost:3000/api/journals
 curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
   -d '{}' http://localhost:3000/api/decide/analyze
 curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
+  -d '{}' http://localhost:3000/api/decide/save
+curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
   -d '{}' "http://localhost:3000/api/thoughts/analyze"
 curl -s -o /dev/null -w "%{http_code}" -X GET http://localhost:3000/api/feedback
 curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
   -d '{}' http://localhost:3000/api/feedback
+curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
+  -d '{"topic":"t"}' http://localhost:3000/api/verdict
 ```
 
 **Expected:** Each returns `401`.
@@ -110,11 +115,13 @@ If you deploy to production (NODE_ENV=production), verify:
 
 | Test | Expected | Status |
 |------|----------|--------|
-| GitHub sign-in flow | Redirect → dashboard | PENDING (GITHUB_ID/SECRET missing) |
-| Journal create after sign-in | 200 response | PENDING |
-| Sign-out → redirect to signin | Redirect to /api/auth/signin | PENDING |
-| API without session → 401 | `{"error":"unauthenticated"}` | PENDING |
-| Zero data crossover | Account 2 data invisible to Account 1 | PENDING |
-| Demo Login absent in production | Button not shown | PENDING |
+| `/api/auth/providers` | Returns `github` only (no Demo Login) | **PASS** (verified against live Next.js dev server) |
+| API without session → 401 | `{"error":"unauthenticated"}` | **PASS** (10/10 protected endpoints verified) |
+| Protected pages unauthenticated | Redirects to `/api/auth/signin` | **PASS** (`/journal` and `/focus` HTML redirect verified; `/` stays 200) |
+| GitHub sign-in flow | Redirect → dashboard | PENDING (requires manual browser OAuth click-through) |
+| Journal create after sign-in | 200 response | PENDING (requires manual browser session) |
+| Sign-out → redirect to signin | Redirect to `/api/auth/signin` | PENDING (requires manual browser session) |
+| Zero data crossover | Account 2 data invisible to Account 1 | PENDING (requires manual browser session) |
+| Demo Login absent in production | Button not shown | **PASS** (unit-tested in Vitest + absent in `/api/auth/providers`) |
 
-> All results are PENDING because `GITHUB_ID` and `GITHUB_SECRET` are not set in the dev environment as of Day 3A. Run these tests after adding credentials.
+> Automated endpoint checks passed after configuring `GITHUB_ID`, `GITHUB_SECRET`, and Neon Postgres in `frontend/.env.local`. Run the interactive browser OAuth steps (Sections 2–4, 6) manually in a browser to complete end-to-end verification.

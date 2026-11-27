@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createThought } from '@/lib/actions';
-import { handleApiAuthError } from '@/lib/api-auth';
+import { handleApiAuthError, requireApiUserId } from '@/lib/api-auth';
 
 export async function POST(request: NextRequest) {
     try {
+        await requireApiUserId();
         const body = await request.json();
         const {
             journalId,

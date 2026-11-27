@@ -239,13 +239,13 @@ On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with 
 
 | Finding | V1 / Day 2 State | Day 3A Action | Status |
 |:---|:---|:---|:---:|
-| **Demo Login accepts any email** | `CredentialsProvider` created a user for any typed email, no password check. Anyone could log in as anyone by typing their email. | GitHub OAuth added (`DEC-011`). Demo Login now only registered when `DEMO_LOGIN_ENABLED=true` AND `NODE_ENV !== "production"` (`DEC-013`). | **CODE DONE** — browser test PENDING |
+| **Demo Login accepts any email** | `CredentialsProvider` created a user for any typed email, no password check. Anyone could log in as anyone by typing their email. | GitHub OAuth added (`DEC-011`). Demo Login now only registered when `DEMO_LOGIN_ENABLED=true` AND `NODE_ENV !== "production"` (`DEC-013`). | **CODE DONE** — `/api/auth/providers` verified (`github` only); browser click-through PENDING |
 | **Shared guest UUID fallback** | `ensureUser()` fell back to `00000000-0000-0000-0000-000000000001` for all unauthenticated requests. All users shared one account. | `ensureUser()` now throws `AuthError(401)`. API routes return `{"error":"unauthenticated"}`. Guest UUID removed from `actions.ts` and `actions/feedback.ts`. (`DEC-012`) | **CODE DONE** — Vitest confirmed |
 | **No session check on API routes** | `/api/journals`, `/api/thoughts`, `/api/decide/analyze`, `/api/decide/save`, `/api/verdict`, `/api/feedback`, and others had no authentication at the route level. | All API routes now call `requireApiUserId()` or `handleApiAuthError()`. Returns HTTP 401 with `{"error":"unauthenticated"}` when session is absent. | **CODE DONE** — Vitest confirmed |
 
 **Still OPEN after Day 3A:**
-- Browser end-to-end sign-in test (PENDING — `GITHUB_ID` / `GITHUB_SECRET` not yet set in dev env)
-- Neon DB migration `0001_nullable_user_email.sql` not yet applied (DB unreachable)
-- Guest UUID row count: UNMEASURED (Neon unreachable, Docker not running)
+- Interactive browser GitHub OAuth sign-in test (PENDING manual browser click-through; `/api/auth/providers` and all `401` API checks **PASSED**)
+- Neon DB schema & `0001_nullable_user_email.sql`: **APPLIED & VERIFIED** (17 tables synced via `drizzle-kit push:pg`; `users.email` verified `is_nullable=YES` with no unique constraint)
+- Guest UUID row count: **0 rows** (measured across `users` and all 7 `user_id` tables on fresh Neon DB)
 - `/api/verdict` per-user rate limiting: not yet implemented
 

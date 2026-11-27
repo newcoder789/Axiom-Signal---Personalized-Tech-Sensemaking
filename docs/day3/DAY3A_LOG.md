@@ -53,3 +53,37 @@
 - Created `docs/day3/MANUAL_AUTH_TEST.md` (browser + curl verification steps; all results PENDING until `GITHUB_ID`/`GITHUB_SECRET` are added).
 - Updated `docs/DECISION_LOG.md` (`DEC-011` through `DEC-014`).
 - Updated `docs/V1_TO_V2_REPORT.md` (Day 3 status `IN PROGRESS`, Section 10 Day 3A Security Changes).
+
+---
+
+## Day 3A Verification Follow-up (Neon DB + Auth Endpoint Probe)
+
+### 1. Env Var Check (names only)
+- Command: `cd frontend; Get-Content .env.local | ForEach-Object { if ($_ -match '^([A-Za-z0-9_]+)=(.*)$') { "$($matches[1])=SET(len=$($matches[2].Trim().Length))" } }`
+- Output: `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `GITHUB_ID`, `GITHUB_SECRET` all present in `frontend/.env.local`.
+
+### 2. Neon Postgres Schema Push, Migration & Guest UUID Row Count
+- Command (with `DATABASE_URL` loaded from `.env.local` in memory): `cd frontend; npx drizzle-kit push:pg`
+- Output: `[✓] Changes applied` (17 tables created on fresh Neon database: `account`, `beliefs`, `feedback`, `feedback_adjustments`, `focus_habits`, `focus_metrics`, `focus_sessions`, `journals`, `reasoning_edges`, `reasoning_nodes`, `session`, `tags`, `thought_tags`, `thoughts`, `tool_execution_traces`, `users`, `verificationToken`).
+- Migration `frontend/drizzle/0001_nullable_user_email.sql` applied via `psycopg2`: `MIGRATION_0001_APPLIED: OK`.
+- Verified `users.email`: `is_nullable = YES`, `data_type = character varying`; `users` constraints: `users_id_not_null`, `users_pkey` (no unique constraint on `email`).
+- Guest UUID (`00000000-0000-0000-0000-000000000001`) row counts: `0` across `users` and all 7 `user_id` tables (`feedback`, `feedback_adjustments`, `focus_habits`, `focus_metrics`, `focus_sessions`, `journals`, `tags`).
+
+### 3. Auth & Protected Endpoint Verification
+- Fixed `frontend/src/app/api/decide/save/route.ts` to call `await requireApiUserId()` before body validation so unauthenticated requests with empty/invalid bodies return `401` rather than `400`.
+- Re-ran Vitest: `cd frontend; npx vitest run` -> `2 passed (2)`, `12 passed (12)`.
+- Probed live Next.js dev server (`npx next dev --webpack -p 3000`):
+  - `GET /api/auth/providers` -> `200`, keys: `['github']` (no Demo Login).
+  - `GET /api/journals` -> `401 {"error":"unauthenticated"}`
+  - `POST /api/journals` -> `401 {"error":"unauthenticated"}`
+  - `POST /api/thoughts` -> `401 {"error":"unauthenticated"}` (`GET /api/thoughts` -> `405` Method Not Allowed)
+  - `GET /api/thoughts/recent` -> `401 {"error":"unauthenticated"}`
+  - `POST /api/decide/analyze` -> `401 {"error":"unauthenticated"}`
+  - `POST /api/decide/save` -> `401 {"error":"unauthenticated"}`
+  - `POST /api/thoughts/analyze` -> `401 {"error":"unauthenticated"}`
+  - `GET /api/feedback` -> `401 {"error":"unauthenticated"}`
+  - `POST /api/feedback` -> `401 {"error":"unauthenticated"}`
+  - `POST /api/verdict` -> `401 {"error":"unauthenticated"}`
+  - `GET /` -> `200` (public landing page)
+  - `GET /journal` -> `200` with `hasSigninRedirect=true` (`/api/auth/signin` redirect in Next.js SSR HTML)
+  - `GET /focus` -> `200` with `hasSigninRedirect=true` (`/api/auth/signin` redirect in Next.js SSR HTML)
