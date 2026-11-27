@@ -5,18 +5,7 @@ import { feedback, thoughts, feedbackAdjustments } from '@/lib/schema';
 import { eq, and, desc, sql, inArray } from 'drizzle-orm';
 import { FeedbackRequest } from '@/lib/types/feedback';
 import { revalidatePath } from 'next/cache';
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-
-// Helper to ensure user is authenticated
-async function ensureUser() {
-    const session = await getServerSession(authOptions);
-    if (!session?.user?.id) {
-        // Fallback to demo user for hackathon if needed, matching actions.ts behavior
-        return '00000000-0000-0000-0000-000000000001';
-    }
-    return session.user.id;
-}
+import { ensureUser } from '@/lib/actions';
 
 export async function submitFeedback(feedbackData: FeedbackRequest) {
     const userId = await ensureUser();

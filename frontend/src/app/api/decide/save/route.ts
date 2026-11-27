@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createThought } from '@/lib/actions';
+import { handleApiAuthError } from '@/lib/api-auth';
 
 export async function POST(request: NextRequest) {
     try {
@@ -46,6 +47,8 @@ export async function POST(request: NextRequest) {
             thought
         });
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         console.error('Failed to save decision:', error);
         return NextResponse.json(
             { error: 'Failed to save decision' },

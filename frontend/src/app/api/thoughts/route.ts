@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createThought } from '@/lib/actions';
+import { handleApiAuthError } from '@/lib/api-auth';
 import { z } from 'zod';
 
 const createThoughtSchema = z.object({
@@ -47,6 +48,8 @@ export async function POST(request: NextRequest) {
             thought,
         });
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         console.error('POST /api/thoughts error:', error);
 
         if (error instanceof z.ZodError) {

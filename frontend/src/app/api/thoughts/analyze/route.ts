@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { requireApiUserId, handleApiAuthError } from '@/lib/api-auth';
 
 const analyzeRequestSchema = z.object({
     topic: z.string().min(1),
@@ -19,6 +20,7 @@ const analyzeRequestSchema = z.object({
  */
 export async function POST(request: NextRequest) {
     try {
+        await requireApiUserId();
         const body = await request.json();
         const validatedData = analyzeRequestSchema.parse(body);
 
@@ -88,6 +90,8 @@ export async function POST(request: NextRequest) {
         }
 
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         console.error('POST /api/thoughts/analyze error:', error);
 
         if (error instanceof z.ZodError) {

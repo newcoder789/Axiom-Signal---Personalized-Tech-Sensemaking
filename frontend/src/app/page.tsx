@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import { getActiveDecisions, getDashboardStats, getJournals } from "@/lib/actions";
 import { QuickCapture } from "./components/dashboard/QuickCapture";
 import { getActiveFocusSession } from "@/lib/actions/focus";
@@ -23,12 +25,20 @@ function formatTimeAgo(date: Date | string | null) {
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
-  const [stats, decisions, journals, activeSession] = await Promise.all([
-    getDashboardStats(),
-    getActiveDecisions(),
-    getJournals(),
-    getActiveFocusSession()
-  ]);
+  const session = await getServerSession(authOptions);
+  const [stats, decisions, journals, activeSession] = session?.user?.id
+    ? await Promise.all([
+        getDashboardStats(),
+        getActiveDecisions(),
+        getJournals(),
+        getActiveFocusSession()
+      ])
+    : [
+        { totalDecisions: 0, verdictCounts: {} as Record<string, number>, recentActivity: [] },
+        [],
+        [],
+        null
+      ];
 
   return (
     <div style={{ display: "flex", height: "calc(100vh - 56px)", overflow: "hidden" }}>

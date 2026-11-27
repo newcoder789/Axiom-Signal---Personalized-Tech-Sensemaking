@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getJournals } from '@/lib/actions';
+import { handleApiAuthError } from '@/lib/api-auth';
 
 /**
  * GET /api/journals
@@ -14,6 +15,8 @@ export async function GET() {
             journals,
         });
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         console.error('GET /api/journals error:', error);
         return NextResponse.json(
             {
@@ -46,6 +49,8 @@ export async function POST(request: NextRequest) {
             journal,
         });
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         console.error('POST /api/journals error:', error);
         return NextResponse.json(
             {

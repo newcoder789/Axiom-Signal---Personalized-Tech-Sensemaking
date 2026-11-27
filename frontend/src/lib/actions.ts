@@ -9,6 +9,7 @@ import { revalidatePath } from 'next/cache';
 import { ThoughtSchema } from './validation';
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { AuthError } from "@/lib/auth-error";
 
 // ============================================================================
 // USER ACTIONS
@@ -18,35 +19,12 @@ export async function getCurrentUserId(): Promise<string> {
     return ensureUser();
 }
 
-export async function ensureUser() {
+export async function ensureUser(): Promise<string> {
     const session = await getServerSession(authOptions);
-
-    // If authenticated, use that user
-    if (session?.user?.id) {
-        return session.user.id;
+    if (!session?.user?.id) {
+        throw new AuthError("unauthenticated");
     }
-
-    // ⚠️ Fallback to Demo User if not logged in
-    // This allows "Guest Mode" for the hackathon
-    // Must be a valid UUID format for PostgreSQL
-    let userId = '00000000-0000-0000-0000-000000000001';
-
-    const existingUser = await db
-        .select()
-        .from(users)
-        .where(eq(users.id, userId))
-        .limit(1);
-
-    if (existingUser.length === 0) {
-        await db.insert(users).values({
-            id: userId,
-            email: `guest@axiom.local`,
-            name: 'Guest User',
-            emailVerified: new Date(),
-        });
-    }
-
-    return userId;
+    return session.user.id;
 }
 
 // ============================================================================

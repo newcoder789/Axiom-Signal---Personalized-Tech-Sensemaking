@@ -3,9 +3,10 @@ import type { AdapterAccount } from '@auth/core/adapters';
 import { sql } from 'drizzle-orm';
 
 // Users table (NextAuth compatible)
+// email is nullable & non-unique: GitHub may omit email, and identity is keyed by (provider, providerAccountId) rather than email.
 export const users = pgTable('users', {
     id: uuid('id').defaultRandom().primaryKey(),
-    email: varchar('email', { length: 255 }).notNull().unique(),
+    email: varchar('email', { length: 255 }),
     name: varchar('name', { length: 255 }),
     emailVerified: timestamp("emailVerified", { mode: "date" }),
     image: text("image"),

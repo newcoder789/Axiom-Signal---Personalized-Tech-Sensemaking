@@ -1,10 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiUserId, handleApiAuthError } from "@/lib/api-auth";
 
 // Backend API URL - prioritize LOCAL_BACKEND_URL for local development, fall back to BACKEND_URL
 const effectiveBackendUrl = process.env.LOCAL_BACKEND_URL || process.env.BACKEND_URL;
 const DEMO_MODE = !effectiveBackendUrl || effectiveBackendUrl === "demo";
 
 export async function POST(request: NextRequest) {
+    const requestedDemo = request.headers.get("x-axiom-demo-mode") === "true";
+    if (!requestedDemo) {
+        try {
+            await requireApiUserId();
+        } catch (error) {
+            const authRes = handleApiAuthError(error);
+            if (authRes) return authRes;
+            throw error;
+        }
+    }
+
     const body = await request.json();
     const {
         topic,
@@ -23,7 +35,6 @@ export async function POST(request: NextRequest) {
     }
 
     // Check for explicit demo mode request via header or configuration
-    const requestedDemo = request.headers.get("x-axiom-demo-mode") === "true";
     if (DEMO_MODE || requestedDemo) {
         console.log('🎭 Explicit demo mode active - returning labeled mock verdict');
         const verdict = getDemoVerdict(topic, user_profile, risk_tolerance);

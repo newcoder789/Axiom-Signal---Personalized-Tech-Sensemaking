@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getJournals, createJournal } from '@/lib/actions';
+import { handleApiAuthError } from '@/lib/api-auth';
 
 // GET - Fetch all journals from database
 export async function GET(request: NextRequest) {
@@ -11,6 +12,8 @@ export async function GET(request: NextRequest) {
             count: journals.length,
         });
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         console.error('Failed to fetch journals:', error);
         return NextResponse.json(
             { error: 'Failed to fetch journals' },
@@ -40,6 +43,8 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({ journal }, { status: 201 });
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         console.error('Failed to create journal:', error);
         return NextResponse.json(
             { error: 'Failed to create journal' },

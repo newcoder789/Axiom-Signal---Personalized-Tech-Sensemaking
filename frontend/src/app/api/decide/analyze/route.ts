@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireApiUserId, handleApiAuthError } from '@/lib/api-auth';
 
 export async function POST(request: NextRequest) {
     try {
+        await requireApiUserId();
         const body = await request.json();
         const {
             topic,
@@ -145,6 +147,8 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json(data);
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         console.error('Failed to analyze topic:', error);
         return NextResponse.json(
             { error: 'Internal server error' },

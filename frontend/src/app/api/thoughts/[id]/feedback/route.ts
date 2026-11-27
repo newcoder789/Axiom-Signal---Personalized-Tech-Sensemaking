@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { submitFeedback } from '../../../../../lib/actions/feedback';
+import { handleApiAuthError } from '@/lib/api-auth';
 import { z } from 'zod';
 
 // Feedback validation schema
@@ -94,6 +95,9 @@ export async function POST(
         }
 
         // Handle not found
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
+
         if (error instanceof Error && error.message === 'Thought not found') {
             return NextResponse.json(
                 {
