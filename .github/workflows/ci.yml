@@ -57,3 +57,12 @@ jobs:
         run: |
           cd frontend
           npx tsc --noEmit
+
+      - name: Run Vitest unit tests
+        run: |
+          cd frontend
+          npx vitest run
+        env:
+          NEXTAUTH_SECRET: dummy-secret-for-ci
+          NEXTAUTH_URL: http://localhost:3000
+          DATABASE_URL: postgresql://dummy:dummy@localhost:5432/dummy
