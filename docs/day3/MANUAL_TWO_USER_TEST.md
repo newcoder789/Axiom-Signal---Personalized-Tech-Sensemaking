@@ -34,15 +34,15 @@ curl -i -X POST http://localhost:8000/api/verdict \
 ```
 **Expected:** Both return `HTTP/1.1 401 Unauthorized`.
 
----
+--- 
 
 ## 2. Token for User A Asking for User B's Data (Expect `400` or `404`)
 
 Mint a short-lived HS256 token for `USER_A` (`11111111-1111-4111-8111-111111111111`) using `BACKEND_JWT_SECRET`, then pass `USER_B` (`22222222-2222-4222-8222-222222222222`) in the query or body:
 ```bash
 # Query user_id mismatch -> expect HTTP 400
-curl -i -H "Authorization: Bearer <TOKEN_FOR_USER_A>" \
-  "http://localhost:8000/api/thoughts/latest?user_id=22222222-2222-4222-8222-222222222222"
+  curl -i -H "Authorization: Bearer <TOKEN_FOR_USER_A>" \
+    "http://localhost:8000/api/thoughts/latest?user_id=22222222-2222-4222-8222-222222222222"
 
 # Body user_id mismatch -> expect HTTP 400
 curl -i -X POST http://localhost:8000/api/journal \

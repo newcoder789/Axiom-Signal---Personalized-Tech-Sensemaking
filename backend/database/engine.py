@@ -38,18 +38,20 @@ def check_db_connection(timeout_seconds: float = 2.0) -> bool:
         logger.error(f"[DB PROBE FAILED] {e}")
         return False
 
-def create_db_and_tables():
-    from .models import UserMemory, AgentInteraction, DetectedPattern
+def create_db_and_tables() -> bool:
+    from .models import UserMemory, AgentInteraction, DetectedPattern, UserPreference
     try:
         # In production, verify connection first
         if APP_ENV == "production" and not check_db_connection():
             raise RuntimeError("Database connectivity check failed on startup")
         SQLModel.metadata.create_all(engine)
+        return True
     except Exception as e:
         if APP_ENV == "production":
             logger.critical(f"FATAL: Database initialization failed in production: {e}")
             raise
         logger.warning(f"[WARN] Database initialization fallback (development mode): {e}")
+        return False
 
 def get_session():
     with Session(engine) as session:

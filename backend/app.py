@@ -16,13 +16,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, Dict, Any, List
 import os
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ImportError:  # pragma: no cover
+    load_dotenv = None
+
+if load_dotenv is not None:
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    load_dotenv(os.path.join(current_dir, ".env"), override=False)
+    load_dotenv(override=False)
 
 from auth import get_current_user, verify_backend_token, assert_matching_user_id
 import repository
 
-# Import existing Axiom infrastructure
-from axiom_with_power import AxiomWithPower, run_axiom_power
 # Import existing Axiom infrastructure
 from axiom_with_power import AxiomWithPower, run_axiom_power
 try:
@@ -39,10 +45,6 @@ except (ImportError, ModuleNotFoundError) as e:
     ws_manager = WSManager()
 from logic.conversation_manager import conversation_manager
 from logic.agent_evolution import agent_evolution
-
-current_dir = os.path.dirname(os.path.abspath(__file__))
-load_dotenv(os.path.join(current_dir, ".env"))
-load_dotenv()
 
 from logic.data_bridge import data_bridge
 import asyncio
@@ -105,9 +107,11 @@ async def startup_event():
     from database.engine import create_db_and_tables
     from integration.app_connector import setup_event_handlers
     
-    print("[RUNNING] Initializing SQLite DB and Event System on startup...")
-    create_db_and_tables()
-    print("[OK] SQLite Tables Created")
+    print("[RUNNING] Initializing Database and Event System on startup...")
+    if create_db_and_tables():
+        print("[OK] Database Tables Ready")
+    else:
+        print("[WARN] Database table initialization failed; check connection/logs")
     
     print("[EVENT] Wiring Event Bus...")
     await setup_event_handlers()

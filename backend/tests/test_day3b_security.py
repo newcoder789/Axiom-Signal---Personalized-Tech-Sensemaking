@@ -130,6 +130,27 @@ def test_token_user_a_with_body_user_b_returns_400():
     assert res.status_code == 400
 
 
+def test_token_without_optional_claims_passes_auth(monkeypatch):
+    monkeypatch.setattr(backend_app.repository, "get_recent_memories", lambda user_id, limit=1: [])
+    token = jwt.encode({"sub": USER_A}, TEST_SECRET, algorithm="HS256")
+    res = client.get("/api/thoughts/latest", headers={"Authorization": f"Bearer {token}"})
+    assert res.status_code in (200, 404)
+
+
+def test_token_with_user_id_claim_and_mismatch_returns_400(monkeypatch):
+    monkeypatch.setattr(backend_app.repository, "get_recent_memories", lambda user_id, limit=1: [])
+    now = int(time.time())
+    token = jwt.encode({"user_id": USER_A, "exp": now + 60}, TEST_SECRET, algorithm="HS256")
+    ok_res = client.get("/api/thoughts/latest", headers={"Authorization": f"Bearer {token}"})
+    assert ok_res.status_code in (200, 404)
+    mismatch_res = client.get(
+        f"/api/thoughts/latest?user_id={USER_B}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert mismatch_res.status_code == 400
+    assert mismatch_res.json()["detail"] == "Supplied user_id does not match authenticated token"
+
+
 # ─── 2. Two-User Repository Isolation (In-Memory SQLite) ──────────────────────
 
 @pytest.fixture
