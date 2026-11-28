@@ -249,3 +249,17 @@ On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with 
 - Two-account browser isolation check (tracked in `docs/day3/MANUAL_TWO_USER_TEST.md`)
 - BFF HS256 JWT (`frontend/src/lib/backendToken.ts` + `backend/auth.py`), IDOR ownership audit, `backend/repository.py`, and `/api/verdict` per-user rate limiting.
 
+---
+
+## 11. Day 3B Security Changes (2026-11-28)
+
+| Finding | V1 / Day 3A State | Day 3B Action | Status |
+|:---|:---|:---|:---:|
+| **Direct browser-to-FastAPI calls** | `memory.ts`, `axiom.ts`, and `config.ts` called `NEXT_PUBLIC_API_URL` / `localhost:8000` directly from the browser without auth. | Removed client `NEXT_PUBLIC_API_URL` / `API_BASE_URL` calls; routed `/api/memory/search`, `/api/memory/patterns`, and `/api/verdict` through Next.js BFF routes (`DEC-015`). | **FIXED (TESTED)** — `day3b-bff-and-idor.test.ts` + `tsc --noEmit` |
+| **Unauthenticated FastAPI routes & permissive CORS** | FastAPI routes had no user auth and CORS allowed hardcoded origins. | Added `backend/auth.py` (`Depends(get_current_user)` verifying 60s HS256 BFF JWT via `PyJWT`) + `assert_matching_user_id`; defaulted `CORS_ALLOWED_ORIGINS` to empty. | **FIXED (TESTED)** — `test_day3b_security.py` (token matrix + parametrized 401 over all protected routes) |
+| **Unauthenticated WebSockets (`/ws`, `/ws/notifications`)** | WS endpoints accepted any connection without auth. | Reject connections without a valid BFF JWT using close code `1008` (`DEC-018`). | **FIXED (TESTED)** — `test_websocket_without_token_closes_1008` |
+| **IDOR gaps in Drizzle actions & Next.js API routes** | `getThoughtById`, `updateThought`, `getThoughtsByJournal`, `searchThoughts`, `submitFeedback`, and `/api/thoughts/[id]` did not verify `journals.userId` ownership. | Audited in `docs/day3/OWNERSHIP_AUDIT.md`; added owner-scoped joins/checks returning `404` on non-owned resources (`DEC-017`). | **FIXED (TESTED)** — `day3b-bff-and-idor.test.ts` |
+| **Scattered FastAPI per-user DB queries** | `app.py` queried per-user memory/models directly. | Consolidated per-user persistence into `backend/repository.py` requiring `user_id` (`DEC-016`). | **FIXED (TESTED)** — `test_repository_two_user_isolation` + static `app.py` check |
+| **Unauthenticated protected Next.js pages** | Protected pages lacked edge/middleware redirect. | Added `frontend/src/middleware.ts` returning HTTP `307` to `/api/auth/signin` for 7 protected pages while keeping `/` and `/api/auth/*` public. | **FIXED (TESTED)** — `middleware.test.ts` |
+| **Two-user browser isolation** | Single GitHub account tested in Day 3A. | Documented manual two-account browser & curl verification steps in `docs/day3/MANUAL_TWO_USER_TEST.md`. | **MANUAL PENDING** — awaiting user run |
+
