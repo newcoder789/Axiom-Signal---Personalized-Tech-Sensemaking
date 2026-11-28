@@ -22,13 +22,14 @@ const USER_A = '11111111-1111-4111-8111-111111111111';
 const USER_B = '22222222-2222-4222-8222-222222222222';
 
 function makeGlobalOk(count: number) {
-    return { rows: [{ verdict_count: count }] };
+    return { rows: [{ verdict_count: count }], command: 'INSERT', rowCount: 1, oid: 0, fields: [] } as any;
 }
 function makeUserOk(count: number) {
-    return { rows: [{ verdict_count: count }] };
+    return { rows: [{ verdict_count: count }], command: 'INSERT', rowCount: 1, oid: 0, fields: [] } as any;
 }
-const globalExhausted = { rows: [] };
-const userExhausted = { rows: [] };
+const globalExhausted = { rows: [], command: 'INSERT', rowCount: 0, oid: 0, fields: [] } as any;
+const userExhausted = { rows: [], command: 'INSERT', rowCount: 0, oid: 0, fields: [] } as any;
+const emptyUpdate = { rows: [], command: 'UPDATE', rowCount: 1, oid: 0, fields: [] } as any;
 
 describe('reserveQuota & releaseQuota', () => {
     beforeEach(() => {
@@ -48,7 +49,7 @@ describe('reserveQuota & releaseQuota', () => {
         vi.mocked(db.execute)
             .mockResolvedValueOnce(makeGlobalOk(VERDICT_DAILY_LIMIT))
             .mockResolvedValueOnce(userExhausted)
-            .mockResolvedValueOnce({ rows: [] });
+            .mockResolvedValueOnce(emptyUpdate);
         const result = await reserveQuota(USER_A);
         expect(result.ok).toBe(false);
         if (!result.ok) {
@@ -73,7 +74,7 @@ describe('reserveQuota & releaseQuota', () => {
         vi.mocked(db.execute)
             .mockResolvedValueOnce(makeGlobalOk(VERDICT_DAILY_LIMIT))
             .mockResolvedValueOnce(userExhausted)
-            .mockResolvedValueOnce({ rows: [] })
+            .mockResolvedValueOnce(emptyUpdate)
             .mockResolvedValueOnce(makeGlobalOk(VERDICT_DAILY_LIMIT))
             .mockResolvedValueOnce(makeUserOk(1));
 
@@ -85,8 +86,8 @@ describe('reserveQuota & releaseQuota', () => {
 
     it('(c) releaseQuota decrements both counters (mocked backend 503/500 path)', async () => {
         vi.mocked(db.execute)
-            .mockResolvedValueOnce({ rows: [] })
-            .mockResolvedValueOnce({ rows: [] });
+            .mockResolvedValueOnce(emptyUpdate)
+            .mockResolvedValueOnce(emptyUpdate);
         await releaseQuota(USER_A);
         expect(vi.mocked(db.execute)).toHaveBeenCalledTimes(2);
         const calls = vi.mocked(db.execute).mock.calls;
