@@ -263,3 +263,12 @@ On Day 2 (Task 7), this claim was verified live using `scripts/e2e_p01.py` with 
 | **Unauthenticated protected Next.js pages** | Protected pages lacked edge/middleware redirect. | Added `frontend/src/middleware.ts` returning HTTP `307` to `/api/auth/signin` for 7 protected pages while keeping `/` and `/api/auth/*` public. | **FIXED (TESTED)** — `middleware.test.ts` |
 | **Two-user browser isolation** | Single GitHub account tested in Day 3A. | Documented manual two-account browser & curl verification steps in `docs/day3/MANUAL_TWO_USER_TEST.md`. | **MANUAL PENDING** — awaiting user run |
 
+---
+
+## 12. Day 3C Quota & Closeout Changes (2026-11-28)
+
+| Finding | V1 / Day 3B State | Day 3C Action | Status |
+|:---|:---|:---|:---:|
+| **Public / unthrottled verdict routes** | `/api/verdict`, `/api/decide/analyze`, and `/api/thoughts/analyze` had no per-user or global daily rate limit against the shared Groq budget. | Added atomic Postgres `usage_quota` and `usage_quota_global` tables (`0002_quota_tables.sql`) + `reserveQuota()`/`releaseQuota()` (`DEC-020`). Default limits `VERDICT_DAILY_LIMIT=10` and `GLOBAL_DAILY_VERDICT_CAP=40` are **TARGET** assumptions, not measured limits. Returns `429 daily_quota_exceeded` / `503 service_budget_exhausted` and releases slot on backend `500`/`503`. | **FIXED (MOCKED)** — 8 new Vitest tests pass (`49/49` total); concurrent `Promise.all(15)` **UNMEASURED** |
+| **Direct model/MemoryService audit** | `backend/app.py` retained 5 non-repository calls. | Documented in `docs/day3/DIRECT_ACCESS_AUDIT.md` (4 assistant Redis profile calls + 1 admin-only clear). | **AUDITED** |
+

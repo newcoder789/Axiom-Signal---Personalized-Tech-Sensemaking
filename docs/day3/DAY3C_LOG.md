@@ -73,3 +73,22 @@ SELECT id, "journalId", content, created_at FROM thoughts ORDER BY created_at DE
 - `POST /api/memory/search` — **NOT COUNTED** (read-only, no LLM call)
 - `POST /api/memory/patterns` — **NOT COUNTED** (read-only, no LLM call)
 - `/api/assistant/*` — **NOT COUNTED** (proxied through BFF but do not trigger the main verdict pipeline in this implementation; LLM calls come from the backend assistant endpoints directly, not the quota-counted routes)
+
+### Tests, UI & CI
+- Vitest (`frontend/src/__tests__/day3c-quota.test.ts` + `day3c-quota-route.test.ts`): `cd frontend; npx vitest run` -> `49 passed` (7 test files), `VITEST_EXIT=0`, saved to `docs/day3/evidence/vitest_day3c.txt`.
+- Concurrent `Promise.all(15)` test: **UNMEASURED** (mocked `db.execute` cannot reproduce Postgres row-level locks; requires real Postgres test DB).
+- UI 429/503 notices added in `frontend/src/app/decide/page.tsx` and `frontend/src/app/journal/[id]/write/JournalWriteClient.tsx`.
+- CI updated in `.github/workflows/ci.yml` (`VERDICT_DAILY_LIMIT`, `GLOBAL_DAILY_VERDICT_CAP`).
+
+---
+
+## Task 2: Story Documents
+- `docs/story/README.md`: updated index + expanded glossary (19 terms including `401`, `404`, `JWT`, `BFF`, `IDOR`, `Repository layer`, `Atomic upsert`).
+- `docs/story/DAY_01_02_STORY.md`: 2,475 words (under 2,500-word limit).
+- `docs/story/DAY_03_STORY.md`: 1,809 words (under 2,000-word limit), grounded in `v1-reference` and `HEAD` snippets, including Mistakes & Corrections, Still UNRESOLVED, and 10 interview questions.
+
+---
+
+## Task 3: Docs & Final Verification
+- Updated `docs/DECISION_LOG.md` (`DEC-020`), `docs/V1_TO_V2_REPORT.md` (Section 12), `docs/day2/ROUTE_INVENTORY.md` (`Quota (Day 3C)` column), and `docs/day3/HANDOFF.md`.
+- Note: `0002_quota_tables.sql` was generated via `drizzle-kit generate:pg`; `npx drizzle-kit migrate` against Neon is pending network/user execution.

@@ -41,23 +41,23 @@
 
 ## 2. Next.js Route Inventory (`frontend/src/app/api`)
 
-| Method | Route Path | File Location | Line | Calls FastAPI? | Auth Today? | v2 Auth (Day 3B) | Decision | Rationale |
-|:---|:---|:---|:---:|:---:|:---:|:---|:---:|:---|
-| `POST` | `/api/auth/[...nextauth]` | `frontend/src/app/api/auth/[...nextauth]/route.ts` | 1 | No | NextAuth handler | **Public (NextAuth)** | **KEEP** | NextAuth session handler. |
-| `POST` | `/api/decide/analyze` | `frontend/src/app/api/decide/analyze/route.ts` | 3 | No (hardcoded demo JSON; grep found no `BACKEND_URL` call in this file) | none in route | **`requireApiUserId()` (401)** | **KEEP** | UI decide analyze BFF route. |
-| `POST` | `/api/decide/save` | `frontend/src/app/api/decide/save/route.ts` | 4 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401) + ownership (404)** | **KEEP** | Saves decision to Postgres. |
-| `POST` | `/api/feedback` | `frontend/src/app/api/feedback/route.ts` | 18 | No (in-memory `feedbackStore`, not Drizzle) | none in route | **`requireApiUserId()` (401)** | **KEEP** | Stores feedback. |
-| `GET` | `/api/health` | `frontend/src/app/api/health/route.ts` | 4 | No | None | **Public** | **KEEP** | Frontend liveness check. |
-| `GET`, `POST` | `/api/journal` | `frontend/src/app/api/journal/route.ts` | 5,23 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401)** | **KEEP** | Journal CRUD. |
-| `GET` | `/api/journals` | `frontend/src/app/api/journals/route.ts` | 8 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401)** | **KEEP** | Journal listings. |
-| `POST` | `/api/memory/search` | `frontend/src/app/api/memory/search/route.ts` | 1 | Yes (`BACKEND_URL/api/memory/search`) | (Added Day 3B) | **`requireApiUserId()` (401) + BFF JWT** | **KEEP** | Proxies memory search from browser. |
-| `POST` | `/api/memory/patterns` | `frontend/src/app/api/memory/patterns/route.ts` | 1 | Yes (`BACKEND_URL/api/memory/patterns`) | (Added Day 3B) | **`requireApiUserId()` (401) + BFF JWT** | **KEEP** | Proxies pattern extraction from browser. |
-| `POST` | `/api/thoughts` | `frontend/src/app/api/thoughts/route.ts` | 26 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401) + ownership (404)** | **KEEP** | Thought capture. |
-| `POST` | `/api/thoughts/analyze` | `frontend/src/app/api/thoughts/analyze/route.ts` | 20 | Yes (`BACKEND_URL/api/verdict`, `route.ts:31`) | none in route | **`requireApiUserId()` (401) + BFF JWT** | **KEEP** | Proxies analysis. |
-| `GET` | `/api/thoughts/recent` | `frontend/src/app/api/thoughts/recent/route.ts` | 8 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401)** | **KEEP** | Fetches recent thoughts. |
-| `GET`, `PATCH`, `DELETE`| `/api/thoughts/[id]` | `frontend/src/app/api/thoughts/[id]/route.ts` | 6 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401) + ownership (404)** | **KEEP** | Individual thought CRUD. |
-| `POST` | `/api/thoughts/[id]/feedback` | `frontend/src/app/api/thoughts/[id]/feedback/route.ts` | 23 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401) + ownership (404)** | **KEEP** | Thought feedback. |
-| `POST` | `/api/verdict` | `frontend/src/app/api/verdict/route.ts` | 7 | Yes (`effectiveBackendUrl/api/verdict`) | none in route | **`requireApiUserId()` (401) + BFF JWT** | **KEEP** | Primary verdict BFF proxy route. |
+| Method | Route Path | File Location | Line | Calls FastAPI? | Auth Today? | v2 Auth (Day 3B) | Quota (Day 3C) | Decision | Rationale |
+|:---|:---|:---|:---:|:---:|:---:|:---|:---|:---:|:---|
+| `POST` | `/api/auth/[...nextauth]` | `frontend/src/app/api/auth/[...nextauth]/route.ts` | 1 | No | NextAuth handler | **Public (NextAuth)** | None | **KEEP** | NextAuth session handler. |
+| `POST` | `/api/decide/analyze` | `frontend/src/app/api/decide/analyze/route.ts` | 3 | Yes (non-demo path) | none in route | **`requireApiUserId()` (401)** | **COUNTED** (non-demo path) | **KEEP** | UI decide analyze BFF route. |
+| `POST` | `/api/decide/save` | `frontend/src/app/api/decide/save/route.ts` | 4 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401) + ownership (404)** | None (DB write) | **KEEP** | Saves decision to Postgres. |
+| `POST` | `/api/feedback` | `frontend/src/app/api/feedback/route.ts` | 18 | No (in-memory `feedbackStore`, not Drizzle) | none in route | **`requireApiUserId()` (401)** | None | **KEEP** | Stores feedback. |
+| `GET` | `/api/health` | `frontend/src/app/api/health/route.ts` | 4 | No | None | **Public** | None | **KEEP** | Frontend liveness check. |
+| `GET`, `POST` | `/api/journal` | `frontend/src/app/api/journal/route.ts` | 5,23 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401)** | None (DB CRUD) | **KEEP** | Journal CRUD. |
+| `GET` | `/api/journals` | `frontend/src/app/api/journals/route.ts` | 8 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401)** | None (DB read) | **KEEP** | Journal listings. |
+| `POST` | `/api/memory/search` | `frontend/src/app/api/memory/search/route.ts` | 1 | Yes (`BACKEND_URL/api/memory/search`) | (Added Day 3B) | **`requireApiUserId()` (401) + BFF JWT** | Not counted (read-only) | **KEEP** | Proxies memory search from browser. |
+| `POST` | `/api/memory/patterns` | `frontend/src/app/api/memory/patterns/route.ts` | 1 | Yes (`BACKEND_URL/api/memory/patterns`) | (Added Day 3B) | **`requireApiUserId()` (401) + BFF JWT** | Not counted (read-only) | **KEEP** | Proxies pattern extraction from browser. |
+| `POST` | `/api/thoughts` | `frontend/src/app/api/thoughts/route.ts` | 26 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401) + ownership (404)** | None (DB write) | **KEEP** | Thought capture. |
+| `POST` | `/api/thoughts/analyze` | `frontend/src/app/api/thoughts/analyze/route.ts` | 20 | Yes (`BACKEND_URL/api/verdict`, `route.ts:31`) | none in route | **`requireApiUserId()` (401) + BFF JWT** | **COUNTED** | **KEEP** | Proxies analysis. |
+| `GET` | `/api/thoughts/recent` | `frontend/src/app/api/thoughts/recent/route.ts` | 8 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401)** | None (DB read) | **KEEP** | Fetches recent thoughts. |
+| `GET`, `PATCH`, `DELETE`| `/api/thoughts/[id]` | `frontend/src/app/api/thoughts/[id]/route.ts` | 6 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401) + ownership (404)** | None (DB CRUD) | **KEEP** | Individual thought CRUD. |
+| `POST` | `/api/thoughts/[id]/feedback` | `frontend/src/app/api/thoughts/[id]/feedback/route.ts` | 23 | No (Direct Neon/Drizzle DB) | none in route | **`requireApiUserId()` (401) + ownership (404)** | None (DB write) | **KEEP** | Thought feedback. |
+| `POST` | `/api/verdict` | `frontend/src/app/api/verdict/route.ts` | 7 | Yes (`effectiveBackendUrl/api/verdict`) | none in route | **`requireApiUserId()` (401) + BFF JWT** | **COUNTED** (non-demo) | **KEEP** | Primary verdict BFF proxy route. |
 
 ---
 
