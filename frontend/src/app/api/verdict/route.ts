@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireApiUserId, handleApiAuthError } from "@/lib/api-auth";
 import { mintBackendToken } from "@/lib/backendToken";
+import { reserveQuota, releaseQuota, VERDICT_DAILY_LIMIT } from "@/lib/quota";
 
 // Backend API URL - prioritize LOCAL_BACKEND_URL for local development, fall back to BACKEND_URL
 const effectiveBackendUrl = process.env.LOCAL_BACKEND_URL || process.env.BACKEND_URL;
@@ -43,6 +44,36 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ ...verdict, isDemo: true });
     }
 
+    // --- Quota enforcement (before backend call) ---
+    const quotaResult = await reserveQuota(userId!);
+    if (!quotaResult.ok) {
+        if (quotaResult.reason === 'daily_quota_exceeded') {
+            return NextResponse.json(
+                {
+                    error: 'daily_quota_exceeded',
+                    limit: quotaResult.limit,
+                    resets_at: quotaResult.resets_at,
+                    message: `You've reached your daily limit of ${quotaResult.limit} verdicts. Your quota resets at midnight UTC.`,
+                },
+                {
+                    status: 429,
+                    headers: {
+                        'Retry-After': String(Math.ceil((new Date(quotaResult.resets_at).getTime() - Date.now()) / 1000)),
+                    },
+                }
+            );
+        }
+        // service_budget_exhausted
+        return NextResponse.json(
+            {
+                error: 'service_budget_exhausted',
+                resets_at: quotaResult.resets_at,
+                message: "The service's daily analysis budget has been reached. Please try again after midnight UTC.",
+            },
+            { status: 503 }
+        );
+    }
+
     try {
         // Call Python backend /api/verdict endpoint
         console.log(`🔗 Calling real backend: ${effectiveBackendUrl}/api/verdict`);
@@ -79,6 +110,11 @@ export async function POST(request: NextRequest) {
                 parsedErr = JSON.parse(errBody);
             } catch (_) {}
 
+            // Release quota if the backend failed (500/503) so the failed run costs no quota.
+            if (response.status >= 500) {
+                await releaseQuota(userId!).catch(() => {});
+            }
+
             return NextResponse.json(
                 {
                     error: parsedErr?.error || `Backend returned ${response.status}`,
@@ -105,6 +141,8 @@ export async function POST(request: NextRequest) {
         });
     } catch (error: any) {
         console.error("❌ Real backend call failed:", error);
+        // Release quota on network/timeout errors (failed run costs no quota)
+        await releaseQuota(userId!).catch(() => {});
         // Explicitly return a failure status rather than silently disguising errors as mock successes
         return NextResponse.json(
             {

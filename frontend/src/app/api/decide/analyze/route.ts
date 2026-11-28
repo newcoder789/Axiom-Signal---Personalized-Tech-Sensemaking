@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireApiUserId, handleApiAuthError } from '@/lib/api-auth';
+import { reserveQuota, releaseQuota, VERDICT_DAILY_LIMIT } from '@/lib/quota';
 
 export async function POST(request: NextRequest) {
     try {
-        await requireApiUserId();
+        const userId = await requireApiUserId();
         const body = await request.json();
         const {
             topic,
@@ -125,7 +126,23 @@ export async function POST(request: NextRequest) {
             });
         }
 
-        // Call backend Python API for everything else
+        // Call backend Python API for everything else — quota counted before backend call
+        const quotaResult = await reserveQuota(userId);
+        if (!quotaResult.ok) {
+            if (quotaResult.reason === 'daily_quota_exceeded') {
+                return NextResponse.json(
+                    { error: 'daily_quota_exceeded', limit: quotaResult.limit, resets_at: quotaResult.resets_at,
+                      message: `You've reached your daily limit of ${quotaResult.limit} verdicts. Your quota resets at midnight UTC.` },
+                    { status: 429, headers: { 'Retry-After': String(Math.ceil((new Date(quotaResult.resets_at).getTime() - Date.now()) / 1000)) } }
+                );
+            }
+            return NextResponse.json(
+                { error: 'service_budget_exhausted', resets_at: quotaResult.resets_at,
+                  message: "The service's daily analysis budget has been reached. Please try again after midnight UTC." },
+                { status: 503 }
+            );
+        }
+
         const pythonBackendUrl = process.env.BACKEND_URL || 'http://localhost:8000';
         const response = await fetch(`${pythonBackendUrl}/api/verdict`, {
             method: 'POST',
@@ -137,6 +154,7 @@ export async function POST(request: NextRequest) {
 
         if (!response.ok) {
             console.error('Backend API error:', await response.text());
+            if (response.status >= 500) await releaseQuota(userId).catch(() => {});
             return NextResponse.json(
                 { error: 'Analysis failed' },
                 { status: response.status }

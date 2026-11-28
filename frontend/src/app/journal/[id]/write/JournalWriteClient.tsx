@@ -104,6 +104,18 @@ export default function JournalWriteClient({ journal, initialThoughts }: Props) 
             if (response.ok) {
                 const data = await response.json();
                 setVerdictData(data);
+            } else {
+                const errData = await response.json().catch(() => null);
+                if (response.status === 429 || response.status === 503) {
+                    errorToast(
+                        errData?.message ||
+                        (response.status === 429
+                            ? 'Daily verdict limit reached. Your quota resets at midnight UTC.'
+                            : 'Analysis service unavailable or daily budget exhausted. Please try again later.')
+                    );
+                } else {
+                    errorToast(errData?.error || 'Analysis failed. Please try again.');
+                }
             }
         } catch (error) {
             console.error('Analysis failed:', error);

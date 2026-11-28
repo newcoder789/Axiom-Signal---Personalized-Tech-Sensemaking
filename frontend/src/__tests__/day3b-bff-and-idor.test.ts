@@ -42,6 +42,13 @@ vi.mock("next/cache", () => ({
     revalidatePath: vi.fn(),
 }));
 
+vi.mock("@/lib/quota", () => ({
+    VERDICT_DAILY_LIMIT: 10,
+    GLOBAL_DAILY_VERDICT_CAP: 40,
+    reserveQuota: vi.fn().mockResolvedValue({ ok: true, count: 1 }),
+    releaseQuota: vi.fn().mockResolvedValue(undefined),
+}));
+
 const { mockSchema } = vi.hoisted(() => ({
     mockSchema: {
         users: { __t: "users", id: "users.id" },
