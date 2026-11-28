@@ -1,7 +1,7 @@
 'use server';
 
 import { db } from '@/lib/db';
-import { feedback, thoughts, feedbackAdjustments } from '@/lib/schema';
+import { feedback, thoughts, journals, feedbackAdjustments } from '@/lib/schema';
 import { eq, and, desc, sql, inArray } from 'drizzle-orm';
 import { FeedbackRequest } from '@/lib/types/feedback';
 import { revalidatePath } from 'next/cache';
@@ -12,6 +12,18 @@ export async function submitFeedback(feedbackData: FeedbackRequest) {
 
     // Start transaction
     const result = await db.transaction(async (tx) => {
+        // 0. Enforce ownership through the parent journal
+        const ownedThought = await tx
+            .select({ id: thoughts.id })
+            .from(thoughts)
+            .innerJoin(journals, eq(thoughts.journalId, journals.id))
+            .where(and(eq(thoughts.id, feedbackData.thoughtId), eq(journals.userId, userId)))
+            .limit(1);
+
+        if (ownedThought.length === 0) {
+            throw new Error('Thought not found');
+        }
+
         // 1. Save feedback
         const [newFeedback] = await tx.insert(feedback).values({
             thoughtId: feedbackData.thoughtId,

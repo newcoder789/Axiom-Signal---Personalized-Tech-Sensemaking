@@ -50,6 +50,9 @@ export async function POST(request: NextRequest) {
     } catch (error) {
         const authRes = handleApiAuthError(error);
         if (authRes) return authRes;
+        if (error instanceof Error && error.message === 'Journal not found') {
+            return NextResponse.json({ error: 'Journal not found' }, { status: 404 });
+        }
         console.error('Failed to save decision:', error);
         return NextResponse.json(
             { error: 'Failed to save decision' },
