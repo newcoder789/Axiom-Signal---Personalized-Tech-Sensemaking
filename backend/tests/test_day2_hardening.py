@@ -11,9 +11,17 @@ from dotenv import load_dotenv
 load_dotenv(os.path.join(backend_dir, ".env"))
 
 from app import app
+from auth import get_current_user
 from tools.web_search import WebSearchTool
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _override_auth():
+    app.dependency_overrides[get_current_user] = lambda: "00000000-0000-4000-8000-000000000001"
+    yield
+    app.dependency_overrides.pop(get_current_user, None)
 
 def test_liveness_health():
     """Verify /health returns 200 without touching DB."""
@@ -195,17 +203,20 @@ def test_assistant_sync_protected_with_admin_token():
 
 def test_memory_search_no_longer_hardcoded_similarity():
     """Verify /api/memory/search returns similarity as actual float or null, not hardcoded 0.85/0.9."""
-    mock_axiom = MagicMock()
-    mock_context = MagicMock()
-    mock_context.similar_decisions = [
-        {"id": "dec_1", "topic": "PostgreSQL", "verdict": "adopt", "confidence": 0.9} # no similarity field
-    ]
-    mock_context.topic_patterns = [
-        {"pattern": "cautious_stack", "description": "Prefers robust SQL", "confidence": 0.8} # no similarity field
-    ]
-    mock_axiom.memory_manager.create_memory_context.return_value = mock_context
+    mock_mem_1 = MagicMock(
+        id=1,
+        content_type="decision",
+        content="PostgreSQL",
+        metadata_={"verdict": "adopt", "confidence": 0.9},
+    )
+    mock_mem_2 = MagicMock(
+        id=2,
+        content_type="pattern",
+        content="Prefers robust SQL",
+        metadata_={"confidence": 0.8},
+    )
 
-    with patch("app.get_axiom", return_value=mock_axiom):
+    with patch("repository.search_memories", return_value=[mock_mem_1, mock_mem_2]):
         resp = client.post("/api/memory/search", json={"query": "PostgreSQL", "user_profile": "dev intermediate"})
         assert resp.status_code == 200
         matches = resp.json()["matches"]

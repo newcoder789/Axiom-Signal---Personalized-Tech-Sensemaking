@@ -22,8 +22,16 @@ from unittest.mock import MagicMock, patch
 from fastapi.testclient import TestClient
 
 from app import app
+from auth import get_current_user
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _override_auth():
+    app.dependency_overrides[get_current_user] = lambda: "00000000-0000-4000-8000-000000000001"
+    yield
+    app.dependency_overrides.pop(get_current_user, None)
 
 # -----------------------------------------------------------------------------
 # 1. Backend Health Check

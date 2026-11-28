@@ -31,8 +31,9 @@ jobs:
         env:
           GROQ_API_KEY: "dummy_mock_key_for_ci_offline_suite"
           APP_ENV: "development"
+          BACKEND_JWT_SECRET: "dummy-ci-jwt-secret-at-least-32-chars-long"
         run: |
-          python -m pytest backend/tests/test_p0_integration.py backend/tests/test_day2_hardening.py -v
+          python -m pytest backend/tests/test_p0_integration.py backend/tests/test_day2_hardening.py backend/tests/test_day3b_security.py -v
 
   frontend-check:
     name: Frontend Typecheck
@@ -66,3 +67,4 @@ jobs:
           NEXTAUTH_SECRET: dummy-secret-for-ci
           NEXTAUTH_URL: http://localhost:3000
           DATABASE_URL: postgresql://dummy:dummy@localhost:5432/dummy
+          BACKEND_JWT_SECRET: dummy-ci-jwt-secret-at-least-32-chars-long
