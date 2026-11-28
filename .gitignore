@@ -25,3 +25,5 @@ frontend/.env.local
 # Tool execution dumps and editor settings (keep on disk, do not track)
 backend/tools/logs/
 .vscode/
+
+build/

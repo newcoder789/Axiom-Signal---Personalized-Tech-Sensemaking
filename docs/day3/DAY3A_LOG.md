@@ -87,3 +87,9 @@
   - `GET /` -> `200` (public landing page)
   - `GET /journal` -> `200` with `hasSigninRedirect=true` (`/api/auth/signin` redirect in Next.js SSR HTML)
   - `GET /focus` -> `200` with `hasSigninRedirect=true` (`/api/auth/signin` redirect in Next.js SSR HTML)
+
+### 4. Manual Browser Verification & Day 3A Closeout
+- User confirmed: GitHub OAuth sign-in succeeded and registered account in Neon Postgres (`users` and `account` tables verified).
+- User confirmed: Created a journal, signed out, and verified `/journal` redirects unauthenticated users to sign-in.
+- User confirmed: Created offline backup bundle (`../axiom-backup.bundle`, verified `is okay`).
+- **Day 3A Status:** **COMPLETE** (two-account multi-user isolation test tracked in Day 3B `MANUAL_TWO_USER_TEST.md`).

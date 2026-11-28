@@ -117,11 +117,11 @@ If you deploy to production (NODE_ENV=production), verify:
 |------|----------|--------|
 | `/api/auth/providers` | Returns `github` only (no Demo Login) | **PASS** (verified against live Next.js dev server) |
 | API without session → 401 | `{"error":"unauthenticated"}` | **PASS** (10/10 protected endpoints verified) |
-| Protected pages unauthenticated | Redirects to `/api/auth/signin` | **PASS** (`/journal` and `/focus` HTML redirect verified; `/` stays 200) |
-| GitHub sign-in flow | Redirect → dashboard | PENDING (requires manual browser OAuth click-through) |
-| Journal create after sign-in | 200 response | PENDING (requires manual browser session) |
-| Sign-out → redirect to signin | Redirect to `/api/auth/signin` | PENDING (requires manual browser session) |
-| Zero data crossover | Account 2 data invisible to Account 1 | PENDING (requires manual browser session) |
+| Protected pages unauthenticated | Redirects to `/api/auth/signin` | **PASS** (`/journal` and `/focus` verified) |
+| GitHub sign-in flow | Redirect → dashboard | **PASS** (user confirmed GitHub OAuth sign-in & Neon `users`/`account` rows) |
+| Journal create after sign-in | 200 response | **PASS** (user confirmed journal created) |
+| Sign-out → redirect to signin | Redirect to `/api/auth/signin` | **PASS** (user confirmed sign-out & `/journal` redirect) |
+| Zero data crossover | Account 2 data invisible to Account 1 | PENDING (deferred to Day 3B `MANUAL_TWO_USER_TEST.md`) |
 | Demo Login absent in production | Button not shown | **PASS** (unit-tested in Vitest + absent in `/api/auth/providers`) |
 
-> Automated endpoint checks passed after configuring `GITHUB_ID`, `GITHUB_SECRET`, and Neon Postgres in `frontend/.env.local`. Run the interactive browser OAuth steps (Sections 2–4, 6) manually in a browser to complete end-to-end verification.
+> Day 3A interactive GitHub OAuth sign-in, journal creation, and sign-out redirect are **COMPLETE**. Multi-user two-account isolation is tracked in `docs/day3/MANUAL_TWO_USER_TEST.md` (Day 3B).
