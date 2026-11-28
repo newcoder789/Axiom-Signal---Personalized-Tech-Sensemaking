@@ -1,18 +1,18 @@
 /**
- * Central configuration for Axiom Signal Frontend
+ * Central configuration for Axiom Signal Frontend.
+ * All client requests route through same-origin Next.js BFF (/api/*) endpoints;
+ * backend URLs are server-only env vars (LOCAL_BACKEND_URL / BACKEND_URL).
  */
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-
-// WebSocket URL derived from API URL
-export const WS_BASE_URL = API_BASE_URL.replace(/^http/, 'ws');
+export const API_BASE_URL = "";
+export const WS_BASE_URL = "";
 
 export const CONFIG = {
     API_BASE_URL,
     WS_BASE_URL,
     ENDPOINTS: {
-        TASKS: `${API_BASE_URL}/api/agent/task`,
-        VERDICT: `${API_BASE_URL}/api/verdict`,
-        NOTIFICATIONS: `${WS_BASE_URL}/ws/notifications`,
-    }
+        TASKS: `/api/agent/task`,
+        VERDICT: `/api/verdict`,
+        NOTIFICATIONS: `/ws/notifications`,
+    },
 };

@@ -1,8 +1,4 @@
-// import { ActionItem } from "./types";
-
-import { API_BASE_URL } from './config';
-
-const BACKEND_URL = API_BASE_URL;
+// Client memory service — routes all requests through Next.js BFF (/api/memory/*)
 
 export interface MemoryMatch {
     id: string;
@@ -40,7 +36,7 @@ export const memoryService = {
         if (!query || query.length < 3) return [];
 
         try {
-            const response = await fetch(`${BACKEND_URL}/api/memory/search`, {
+            const response = await fetch(`/api/memory/search`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ query, user_profile: userProfile }),
@@ -61,7 +57,7 @@ export const memoryService = {
      */
     async getPatterns(userProfile: string = "Developer"): Promise<DecisionPatterns | null> {
         try {
-            const response = await fetch(`${BACKEND_URL}/api/memory/patterns`, {
+            const response = await fetch(`/api/memory/patterns`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ user_profile: userProfile }),

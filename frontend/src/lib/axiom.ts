@@ -2,11 +2,6 @@ import { db } from './db';
 import { thoughts } from './schema';
 import { eq, and, or, like, desc } from 'drizzle-orm';
 
-import { API_BASE_URL } from './config';
-
-// Backend URL from environment
-const BACKEND_URL = API_BASE_URL;
-
 export interface AxiomAnalysis {
     verdict: 'pursue' | 'explore' | 'watchlist' | 'ignore' | 'archive';
     confidence: number;
@@ -45,8 +40,8 @@ export async function analyzeWithAxiom(data: {
         const similarThoughts = await findSimilarThoughts(data.topic, data.content);
         const memoryRelevance = calculateMemoryRelevance(similarThoughts);
 
-        // Call Python Axiom backend
-        const response = await fetch(`${BACKEND_URL}/api/verdict`, {
+        // Call Next.js BFF /api/verdict endpoint
+        const response = await fetch(`/api/verdict`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

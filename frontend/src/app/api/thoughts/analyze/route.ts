@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { requireApiUserId, handleApiAuthError } from '@/lib/api-auth';
+import { mintBackendToken } from '@/lib/backendToken';
 
 const analyzeRequestSchema = z.object({
     topic: z.string().min(1),
@@ -20,20 +21,22 @@ const analyzeRequestSchema = z.object({
  */
 export async function POST(request: NextRequest) {
     try {
-        await requireApiUserId();
+        const userId = await requireApiUserId();
         const body = await request.json();
         const validatedData = analyzeRequestSchema.parse(body);
 
-        const backendUrl = process.env.BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = process.env.LOCAL_BACKEND_URL || process.env.BACKEND_URL || 'http://localhost:8000';
 
         console.log('🔍 Analyzing thought:', validatedData.topic);
         console.log('📋 Context:', validatedData.context);
 
         try {
+            const bearerToken = await mintBackendToken(userId);
             const response = await fetch(`${backendUrl}/api/verdict`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    Authorization: `Bearer ${bearerToken}`,
                 },
                 body: JSON.stringify({
                     topic: validatedData.topic,

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireApiUserId, handleApiAuthError } from "@/lib/api-auth";
+import { mintBackendToken } from "@/lib/backendToken";
 
 // Backend API URL - prioritize LOCAL_BACKEND_URL for local development, fall back to BACKEND_URL
 const effectiveBackendUrl = process.env.LOCAL_BACKEND_URL || process.env.BACKEND_URL;
@@ -7,9 +8,10 @@ const DEMO_MODE = !effectiveBackendUrl || effectiveBackendUrl === "demo";
 
 export async function POST(request: NextRequest) {
     const requestedDemo = request.headers.get("x-axiom-demo-mode") === "true";
+    let userId: string | null = null;
     if (!requestedDemo) {
         try {
-            await requireApiUserId();
+            userId = await requireApiUserId();
         } catch (error) {
             const authRes = handleApiAuthError(error);
             if (authRes) return authRes;
@@ -47,10 +49,14 @@ export async function POST(request: NextRequest) {
 
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout
+        const bearerToken = await mintBackendToken(userId!);
 
         const response = await fetch(`${effectiveBackendUrl}/api/verdict`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${bearerToken}`,
+            },
             body: JSON.stringify({
                 topic: topic.trim(),
                 content: additional_notes || "",

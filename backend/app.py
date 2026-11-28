@@ -11,12 +11,15 @@ FastAPI wrapper for Axiom with Power (Tools + Memory)
 Uses the existing backend infrastructure properly.
 """
 
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, Request
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, Request, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, Dict, Any, List
 import os
 from dotenv import load_dotenv
+
+from auth import get_current_user, verify_backend_token, assert_matching_user_id
+import repository
 
 # Import existing Axiom infrastructure
 from axiom_with_power import AxiomWithPower, run_axiom_power
@@ -49,19 +52,14 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Axiom Signal Engine API", version="2.0")
 
-# CORS for frontend
-frontend_url = os.getenv("FRONTEND_URL", "*")
-origins = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-]
-if frontend_url != "*":
-    origins.append(frontend_url)
+# CORS for frontend: empty by default; explicit opt-in via CORS_ALLOWED_ORIGINS (comma-separated)
+cors_raw = os.getenv("CORS_ALLOWED_ORIGINS", "")
+allowed_origins = [o.strip() for o in cors_raw.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins if frontend_url != "*" else ["*"],
-    allow_credentials=frontend_url != "*", # Credentials NOT allowed with wildcard origin
+    allow_origins=allowed_origins,
+    allow_credentials=bool(allowed_origins),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -73,6 +71,18 @@ app.add_middleware(
 @app.websocket("/ws")
 @app.websocket("/ws/notifications")
 async def websocket_endpoint(websocket: WebSocket):
+    # Require valid BFF JWT via ?token=... or Authorization: Bearer ...
+    token = websocket.query_params.get("token")
+    if not token:
+        auth_header = websocket.headers.get("authorization", "")
+        if auth_header.startswith("Bearer "):
+            token = auth_header[len("Bearer "):].strip()
+    try:
+        verify_backend_token(token or "")
+    except HTTPException:
+        await websocket.close(code=1008)
+        return
+
     await ws_manager.connect(websocket)
     try:
         while True:
@@ -123,8 +133,10 @@ async def sync_worker_loop():
 
 class VerdictRequest(BaseModel):
     topic: str
-    content: str
+    content: str = ""
     context: Optional[Dict[str, Any]] = None
+    user_id: Optional[str] = None
+    userId: Optional[str] = None
 
 class ActionItem(BaseModel):
     text: str
@@ -235,17 +247,11 @@ async def readiness_check():
     }
 
 @app.post("/api/verdict")
-async def get_verdict(request: VerdictRequest):
+async def get_verdict(request: VerdictRequest, current_user: str = Depends(get_current_user)):
     """
     Get AI-powered verdict using Axiom with Power.
-    
-    This uses:
-    - Memory system (Redis vector DB with LTM + STM)
-    - SQL Memory (SQLite for structured history & patterns)
-    - Tool evidence (freshness checker, market signal, friction estimator)
-    - LangGraph workflow with deterministic rules
-    - LLM fallback for mixed signals
     """
+    assert_matching_user_id(current_user, request.user_id or request.userId)
     try:
         axiom = get_axiom()
         
@@ -389,84 +395,65 @@ async def get_verdict(request: VerdictRequest):
 class MemorySearchRequest(BaseModel):
     query: str
     user_profile: Optional[str] = "Developer"
+    user_id: Optional[str] = None
+    userId: Optional[str] = None
 
 class PatternRequest(BaseModel):
-    user_profile: str
+    user_profile: Optional[str] = "Developer"
+    user_id: Optional[str] = None
+    userId: Optional[str] = None
 
 @app.post("/api/memory/search")
-async def search_memory(request: MemorySearchRequest):
+async def search_memory(request: MemorySearchRequest, current_user: str = Depends(get_current_user)):
     """
     Live Memory Search: Findings similar thoughts/decisions as user types.
     """
+    assert_matching_user_id(current_user, request.user_id or request.userId)
     try:
-        axiom = get_axiom()
-        if not axiom.memory_manager:
-            return {"matches": [], "status": "memory_disabled"}
-            
-        # Create context (which includes performing the search)
-        # We used "query" as the topic to trigger the search
-        context = axiom.memory_manager.create_memory_context(
-            user_profile=request.user_profile,
-            topic=request.query,  # Treat query as topic for semantic search
-            current_query=request.query
-        )
-        
-        # Format results for frontend
-        matches = []
-        
-        # 1. Past Decisions
-        if hasattr(context, "similar_decisions"):
-            for d in context.similar_decisions:
-                matches.append({
-                    "id": d.get("id", "unknown"),
-                    "type": "decision",
-                    "text": d.get("topic", ""),
-                    "verdict": d.get("verdict", ""),
-                    "confidence": d.get("confidence", 0),
-                    "relative_time": "previously", # Could calculate this
-                    "similarity": d.get("similarity", None) # Return actual similarity or null (no mock)
-                })
-
-        # 2. Topic Patterns
-        if hasattr(context, "topic_patterns"):
-            for p in context.topic_patterns:
-                matches.append({
-                    "id": f"pattern_{p.get('pattern', 'unknown')}",
-                    "type": "pattern",
-                    "text": p.get("description", ""),
-                    "verdict": "pattern",
-                    "confidence": p.get("confidence", 0),
-                    "similarity": p.get("similarity", None)
-                })
-
+        memories = repository.search_memories(current_user, request.query, limit=5)
+        matches = [
+            {
+                "id": str(m.id),
+                "type": m.content_type or "decision",
+                "text": m.content,
+                "verdict": (m.metadata_ or {}).get("verdict", ""),
+                "confidence": (m.metadata_ or {}).get("confidence", 0),
+                "relative_time": "previously",
+                "similarity": None,
+            }
+            for m in memories
+        ]
         return {
             "query": request.query,
-            "matches": matches[:5], # Limit to top 5
-            "status": "success"
+            "matches": matches,
+            "status": "success",
         }
-
     except Exception as e:
         print(f"❌ Error in /api/memory/search: {e}")
         return {"matches": [], "error": str(e)}
 
 @app.post("/api/memory/patterns")
-async def get_patterns(request: PatternRequest):
+async def get_patterns(request: PatternRequest, current_user: str = Depends(get_current_user)):
     """
     Get user decision patterns and insights.
     """
+    assert_matching_user_id(current_user, request.user_id or request.userId)
     try:
-        axiom = get_axiom()
-        if not axiom.memory_manager:
-            return {"status": "memory_disabled"}
-            
-        # Get full profile summary
-        summary = axiom.memory_manager.get_user_profile_summary(request.user_profile)
-        
+        recent = repository.get_recent_memories(current_user, limit=50)
+        verdict_dist: Dict[str, int] = {}
+        for m in recent:
+            v = (m.metadata_ or {}).get("verdict")
+            if v:
+                verdict_dist[v] = verdict_dist.get(v, 0) + 1
         return {
             "status": "success",
-            "data": summary
+            "data": {
+                "user_id": current_user,
+                "traits": [],
+                "verdict_distribution": verdict_dist,
+                "total_decisions": len(recent),
+            },
         }
-
     except Exception as e:
         print(f"❌ Error in /api/memory/patterns: {e}")
         return {"status": "error", "message": str(e)}
@@ -486,7 +473,7 @@ class AssistantTaskRequest(BaseModel):
     context_type: Optional[str] = "latest"
 
 @app.post("/api/assistant/summarize")
-async def assistant_summarize(request: AssistantTaskRequest):
+async def assistant_summarize(request: AssistantTaskRequest, current_user: str = Depends(get_current_user)):
     """Summarize recent activity or specific topic context."""
     try:
         axiom = get_axiom()
@@ -539,7 +526,7 @@ async def assistant_summarize(request: AssistantTaskRequest):
         return {"summary": f"Could not generate summary: {str(e)}"}
 
 @app.post("/api/assistant/extract-actions")
-async def assistant_extract_actions(request: AssistantTaskRequest):
+async def assistant_extract_actions(request: AssistantTaskRequest, current_user: str = Depends(get_current_user)):
     """Extract action items from latest thoughts or specific topic."""
     try:
         content = request.content or ""
@@ -606,7 +593,7 @@ async def assistant_extract_actions(request: AssistantTaskRequest):
         return {"actions": ["Error extracting actions."]}
 
 @app.post("/api/assistant/contradictions")
-async def assistant_find_contradictions(request: AssistantTaskRequest):
+async def assistant_find_contradictions(request: AssistantTaskRequest, current_user: str = Depends(get_current_user)):
     """Find logical or strategic contradictions in user's technical history."""
     try:
         axiom = get_axiom()
@@ -662,83 +649,77 @@ async def assistant_find_contradictions(request: AssistantTaskRequest):
         return {"contradictions": [f"Error finding contradictions: {e}"]}
 
 @app.get("/api/assistant/memory/search")
-async def search_memories_endpoint(query: str, user_id: str = "default", journal_id: Optional[str] = None):
-    """Live search for related technical memories, scoped to journal journey if provided."""
-    from memory.memory_service import MemoryService
-    service = MemoryService()
-    
+async def search_memories_endpoint(
+    query: str,
+    user_id: Optional[str] = Query(default=None),
+    journal_id: Optional[str] = None,
+    current_user: str = Depends(get_current_user),
+):
+    """Live search for related technical memories, scoped to authenticated user."""
+    assert_matching_user_id(current_user, user_id)
+
     if journal_id:
-        memories = service.get_memories_by_journal(user_id, journal_id, limit=10)
-        # Filter further if query is provided (simple keyword in memories)
+        memories = repository.get_memories_by_journal(current_user, journal_id, limit=10)
         if query:
             memories = [m for m in memories if query.lower() in m.content.lower()]
     else:
-        memories = service.search_memories(user_id, query)
-    
-    # Format for frontend
+        memories = repository.search_memories(current_user, query)
+
     snippets = [f"[{m.content_type}] {m.content[:200]}..." for m in memories]
     return {"snippets": snippets}
 
 
 @app.post("/api/journal")
-async def create_journal_entry(data: Dict[str, Any]):
+async def create_journal_entry(data: Dict[str, Any], current_user: str = Depends(get_current_user)):
     """Create a new journal entry and trigger event."""
-    from memory.memory_service import MemoryService
     from events.event_manager import AgentEventManager
-    
-    user_id = data.get("user_id", "default")
+
+    assert_matching_user_id(current_user, data.get("user_id") or data.get("userId"))
     content = data.get("content", "")
     metadata = data.get("metadata", {})
-    
+
     if not content:
         raise HTTPException(status_code=400, detail="Content is required")
-    
-    service = MemoryService()
-    memory_id = service.store_memory(
-        user_id=user_id,
+
+    memory_id = repository.store_memory(
+        user_id=current_user,
         content_type="journal",
         content=content,
-        metadata=metadata
+        metadata=metadata,
     )
-    
-    # Trigger event
+
     event_manager = AgentEventManager.get_instance()
     await event_manager.emit("JOURNAL_CREATED", {
-        "user_id": user_id,
+        "user_id": current_user,
         "content": content,
-        "metadata": {**metadata, "memory_id": memory_id}
+        "metadata": {**metadata, "memory_id": memory_id},
     })
-    
+
     return {"success": True, "memory_id": memory_id}
 
 @app.patch("/api/thoughts/{memory_id}")
-async def update_thought_endpoint(memory_id: int, data: Dict[str, Any]):
-    """Update an existing thought/journal entry."""
-    from memory.memory_service import MemoryService
-    
-    content = data.get("content")
-    metadata = data.get("metadata")
-    tags = data.get("tags")
-    
-    service = MemoryService()
-    updated = service.update_memory(
+async def update_thought_endpoint(memory_id: int, data: Dict[str, Any], current_user: str = Depends(get_current_user)):
+    """Update an existing thought/journal entry owned by current_user."""
+    assert_matching_user_id(current_user, data.get("user_id") or data.get("userId"))
+    updated = repository.update_memory(
+        user_id=current_user,
         memory_id=memory_id,
-        content=content,
-        metadata=metadata,
-        tags=tags
+        content=data.get("content"),
+        metadata=data.get("metadata"),
+        tags=data.get("tags"),
     )
-    
     if updated:
         return {"success": True, "memory_id": memory_id}
     raise HTTPException(status_code=404, detail="Memory not found")
 
 @app.get("/api/thoughts/latest")
-async def get_latest_thought(user_id: str = "default"):
-    """Get the most recent journal or verdict entry."""
-    from memory.memory_service import MemoryService
-    service = MemoryService()
-    recent = service.get_recent_memories(user_id, limit=1)
-    
+async def get_latest_thought(
+    user_id: Optional[str] = Query(default=None),
+    current_user: str = Depends(get_current_user),
+):
+    """Get the most recent journal or verdict entry for current_user."""
+    assert_matching_user_id(current_user, user_id)
+    recent = repository.get_recent_memories(current_user, limit=1)
     if recent:
         return recent[0]
     raise HTTPException(status_code=404, detail="No thoughts found")
@@ -754,12 +735,9 @@ async def trigger_data_sync(request: Request):
     raise HTTPException(status_code=500, detail=result.get("error", "Sync failed"))
 
 @app.get("/api/thoughts/{memory_id}")
-async def get_thought_by_id(memory_id: int):
-    """Get a specific thought by ID."""
-    from memory.memory_service import MemoryService
-    service = MemoryService()
-    memory = service.get_memory(memory_id)
-    
+async def get_thought_by_id(memory_id: int, current_user: str = Depends(get_current_user)):
+    """Get a specific thought by ID owned by current_user."""
+    memory = repository.get_memory_by_id(current_user, memory_id)
     if memory:
         return memory
     raise HTTPException(status_code=404, detail="Memory not found")
@@ -769,63 +747,68 @@ async def get_thought_by_id(memory_id: int):
 # ============================================================================
 
 @app.post("/api/agent/analyze")
-async def manual_pattern_analysis(request: Request):
-    """Trigger manual pattern analysis for the user."""
+async def manual_pattern_analysis(
+    user_id: Optional[str] = Query(default=None),
+    current_user: str = Depends(get_current_user),
+):
+    """Trigger manual pattern analysis for the authenticated user."""
+    assert_matching_user_id(current_user, user_id)
     from logic.pattern_detector import PatternDetector
-    user_id = "default" 
     detector = PatternDetector()
-    patterns = await detector.analyze_patterns(user_id, trigger="manual")
+    patterns = await detector.analyze_patterns(current_user, trigger="manual")
     return {"success": True, "patterns_found": len(patterns), "patterns": patterns}
 
 @app.get("/api/user/preferences")
-async def get_user_preferences_endpoint(user_id: str = "default"):
-    from memory.memory_service import MemoryService
-    service = MemoryService()
-    prefs = service.get_user_preferences(user_id)
-    return prefs
+async def get_user_preferences_endpoint(
+    user_id: Optional[str] = Query(default=None),
+    current_user: str = Depends(get_current_user),
+):
+    assert_matching_user_id(current_user, user_id)
+    return repository.get_user_preferences(current_user)
 
 @app.post("/api/user/preferences")
-async def update_user_preferences_endpoint(settings: Dict[str, Any], user_id: str = "default"):
-    from memory.memory_service import MemoryService
-    service = MemoryService()
-    updated = service.update_user_preferences(user_id, settings)
-    return updated
+async def update_user_preferences_endpoint(
+    settings: Dict[str, Any],
+    user_id: Optional[str] = Query(default=None),
+    current_user: str = Depends(get_current_user),
+):
+    assert_matching_user_id(current_user, user_id)
+    return repository.update_user_preferences(current_user, settings)
 
 @app.post("/api/agent/interaction/feedback")
-async def record_interaction_feedback(data: Dict[str, Any]):
-    from memory.memory_service import MemoryService
+async def record_interaction_feedback(data: Dict[str, Any], current_user: str = Depends(get_current_user)):
     from events.event_manager import AgentEventManager
-    
+
+    assert_matching_user_id(current_user, data.get("user_id") or data.get("userId"))
     interaction_id = data.get("interaction_id")
-    user_response = data.get("user_response") # 'acted', 'dismissed'
-    user_id = data.get("user_id", "default")
+    user_response = data.get("user_response")
     related_memory_ids = data.get("related_memory_ids", [])
-    
-    service = MemoryService()
-    success = service.update_interaction(interaction_id, user_response)
-    
-    if success:
-        event_manager = AgentEventManager.get_instance()
-        await event_manager.emit("USER_INTERACTION", {
-            "user_id": user_id,
-            "interaction_id": interaction_id,
-            "user_response": user_response,
-            "related_memory_ids": related_memory_ids
-        })
-        
-        # Update conversation context based on feedback
-        conversation_manager.add_message("user", f"Provided feedback: {user_response}")
-        
-        return {"success": True}
-    return {"success": False, "error": "Interaction not found"}
+
+    repository.record_interaction_feedback(
+        user_id=current_user,
+        interaction_type="feedback",
+        content=str(user_response or ""),
+        user_response=user_response,
+        related_memory_ids=related_memory_ids,
+    )
+    event_manager = AgentEventManager.get_instance()
+    await event_manager.emit("USER_INTERACTION", {
+        "user_id": current_user,
+        "interaction_id": interaction_id,
+        "user_response": user_response,
+        "related_memory_ids": related_memory_ids,
+    })
+    conversation_manager.add_message("user", f"Provided feedback: {user_response}")
+    return {"success": True}
 
 @app.post("/api/agent/task")
-async def execute_agent_task(data: Dict[str, Any]):
+async def execute_agent_task(data: Dict[str, Any], current_user: str = Depends(get_current_user)):
     """Execute a task using the agent codebase."""
     from logic.task_handlers import AxiomSignalHandlers
-    
+
+    assert_matching_user_id(current_user, data.get("userId") or data.get("user_id"))
     task_id = data.get("taskId")
-    user_id = data.get("userId", "default")
+    user_id = current_user
     context = data.get("context", {})
     
     if not task_id:
