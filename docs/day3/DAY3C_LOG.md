@@ -91,4 +91,7 @@ SELECT id, "journalId", content, created_at FROM thoughts ORDER BY created_at DE
 
 ## Task 3: Docs & Final Verification
 - Updated `docs/DECISION_LOG.md` (`DEC-020`), `docs/V1_TO_V2_REPORT.md` (Section 12), `docs/day2/ROUTE_INVENTORY.md` (`Quota (Day 3C)` column), and `docs/day3/HANDOFF.md`.
-- Note: `0002_quota_tables.sql` was generated via `drizzle-kit generate:pg`; `npx drizzle-kit migrate` against Neon is pending network/user execution.
+- Neon quota migration (`0002_quota_tables.sql` -> `usage_quota` and `usage_quota_global`): **APPLIED** and verified with a live `/api/verdict` increment (`verdict_count = 1`).
+- Manual two-user verification (`docs/day3/MANUAL_TWO_USER_TEST.md`): **COMPLETE** (two-account browser isolation, `401` unauthenticated, `400` `user_id` mismatch, `404` cross-user `PATCH`, and same-origin `/api/...` BFF routing verified).
+- CI & Push: `v2-dev` pushed to `origin` with GitHub Actions passing green (including commit `8c9af27` for Node 22 + `npm ci --legacy-peer-deps` and `frontend/.npmrc`).
+- Deferred to Day 7 as planned: 15-request concurrent `Promise.all(15)` Postgres load test (alongside Day 7 token ledger).
