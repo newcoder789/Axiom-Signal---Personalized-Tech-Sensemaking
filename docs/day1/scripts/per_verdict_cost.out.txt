@@ -1,0 +1,16 @@
+Run 1 per-verdict cost (MEASURED cases only)
+source: C:\Users\aryan\Desktop\TheFolder\some\ml\genai\Axiom Signal — Personalized Tech Sensemaking\backend\eval\baseline\results_20261112_024841.json
+n_run1_cases: 25
+n_measured: 24
+excluded: AngularJS 1.x (tokens unavailable)
+sum_prompt_tokens: 189622
+sum_completion_tokens: 112120
+sum_total_tokens: 301742
+tokens_per_verdict: 12572.583333  -> 12,573
+prompt_avg: 7900.916667  -> 7,901
+completion_avg: 4671.666667  -> 4,672
+list_price: $0.075 / $0.30 per 1M (prompt/completion)
+cost_total_usd: 0.0478576500
+cost_per_verdict_usd: 0.0019940687  -> $0.001994
+ratio_vs_p0_1_claim ($0.00015): 13.293792  -> 13.3x the P0.1 claim
+ratio_vs_benchmark_20b_avg ($0.000133): 14.992998  -> about 15x the benchmark's own 20B average

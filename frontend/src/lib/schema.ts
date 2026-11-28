@@ -3,9 +3,10 @@ import type { AdapterAccount } from '@auth/core/adapters';
 import { sql } from 'drizzle-orm';
 
 // Users table (NextAuth compatible)
+// email is nullable & non-unique: GitHub may omit email, and identity is keyed by (provider, providerAccountId) rather than email.
 export const users = pgTable('users', {
     id: uuid('id').defaultRandom().primaryKey(),
-    email: varchar('email', { length: 255 }).notNull().unique(),
+    email: varchar('email', { length: 255 }),
     name: varchar('name', { length: 255 }),
     emailVerified: timestamp("emailVerified", { mode: "date" }),
     image: text("image"),
@@ -394,3 +395,37 @@ export type NewFeedback = typeof feedback.$inferInsert;
 export type ToolExecutionTrace = typeof toolExecutionTraces.$inferSelect;
 export type ReasoningNode = typeof reasoningNodes.$inferSelect;
 export type ReasoningEdge = typeof reasoningEdges.$inferSelect;
+
+// ============================================================================
+// Quota Tables (Day 3C)
+// ============================================================================
+// VERDICT_DAILY_LIMIT (default 10) and GLOBAL_DAILY_VERDICT_CAP (default 40)
+// are TARGET assumptions, not empirically measured values.
+// They guard the shared Groq free-tier budget on a best-effort basis.
+// A proper token-ledger with accurate cost accounting is deferred to Day 7.
+
+import { date } from 'drizzle-orm/pg-core';
+
+// Per-user per-day verdict quota
+export const usageQuota = pgTable(
+    'usage_quota',
+    {
+        userId: uuid('user_id')
+            .notNull()
+            .references(() => users.id, { onDelete: 'cascade' }),
+        day: date('day').notNull(),
+        verdictCount: integer('verdict_count').notNull().default(0),
+    },
+    (t) => ({
+        pk: primaryKey({ columns: [t.userId, t.day] }),
+    })
+);
+
+// Global per-day verdict quota (single row per UTC day across all users)
+export const usageQuotaGlobal = pgTable('usage_quota_global', {
+    day: date('day').primaryKey(),
+    verdictCount: integer('verdict_count').notNull().default(0),
+});
+
+export type UsageQuota = typeof usageQuota.$inferSelect;
+export type UsageQuotaGlobal = typeof usageQuotaGlobal.$inferSelect;

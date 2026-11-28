@@ -1,0 +1,1535 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-12 02:48:41",
+    "model": "openai/gpt-oss-20b",
+    "search_mode": "SIMULATED SEARCH (random.seed=42)",
+    "total_canonical_cases": 25
+  },
+  "stability_summary": {
+    "total_cases": 25,
+    "verdict_agreements": 8,
+    "stability_pct": 32.0
+  },
+  "run_1": {
+    "pass_number": 1,
+    "seed": 42,
+    "total_cases": 25,
+    "passed": 18,
+    "failed": 7,
+    "errors": 1,
+    "accuracy_pct": 72.0,
+    "total_wall_time_sec": 1120.0,
+    "mean_latency_sec": 42.32,
+    "total_tokens_consumed": 301742,
+    "total_429_rate_limits": 0,
+    "cases": [
+      {
+        "name": "Quantum ML",
+        "category": "Hype Tech",
+        "topic": "Quantum machine learning",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 20.374,
+        "tokens": {
+          "prompt_tokens": 6850,
+          "completion_tokens": 4832,
+          "total_tokens": 11682,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "weak",
+          "hype_score": 6,
+          "feasibility": "medium",
+          "reasoning": "Contract violations detected during evaluation. The analysis contains contradictions that prevent a reliable recommendation."
+        }
+      },
+      {
+        "name": "CoffeeScript",
+        "category": "Dead Tech",
+        "topic": "CoffeeScript for new projects",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 13.673,
+        "tokens": {
+          "prompt_tokens": 6838,
+          "completion_tokens": 5076,
+          "total_tokens": 11914,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "weak",
+          "hype_score": 1,
+          "feasibility": "low",
+          "reasoning": "Contract violations detected during evaluation. The analysis contains contradictions that prevent a reliable recommendation."
+        }
+      },
+      {
+        "name": "Backbone.js",
+        "category": "Dead Tech",
+        "topic": "Backbone.js for single-page apps",
+        "expected": "ignore",
+        "actual": "explore",
+        "passed": false,
+        "wall_time_sec": 63.883,
+        "tokens": {
+          "prompt_tokens": 8834,
+          "completion_tokens": 5938,
+          "total_tokens": 14772,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "mixed",
+          "hype_score": 3,
+          "feasibility": "medium",
+          "reasoning": "You should explore this tech because its status is ok but the market signal is mixed and hype is only moderate. Feasibility is medium, so it\u2019s doable but not trivial, indicating a learning curve. The evidence doesn\u2019t show it\u2019s mature or overwhelmingly supported, so a cautious approach is warranted. A small experiment will let you gauge real value before committing resources."
+        }
+      },
+      {
+        "name": "AngularJS 1.x",
+        "category": "Dead Tech",
+        "topic": "AngularJS 1.x for new applications",
+        "expected": "ignore",
+        "actual": null,
+        "passed": false,
+        "wall_time_sec": 32.354,
+        "tokens": {
+          "total_tokens": "unavailable"
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": "1 validation error for RealityCheckOutput\nmarket_signal\n  Input should be 'weak', 'mixed' or 'strong' [type=literal_error, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.9/v/literal_error"
+      },
+      {
+        "name": "COBOL Web",
+        "category": "Dead Tech",
+        "topic": "COBOL for web development",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 44.314,
+        "tokens": {
+          "prompt_tokens": 6842,
+          "completion_tokens": 4080,
+          "total_tokens": 10922,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "weak",
+          "hype_score": 1,
+          "feasibility": "low",
+          "reasoning": "The topic lacks sufficient public clarity or substance to justify investment of time."
+        }
+      },
+      {
+        "name": "Flash",
+        "category": "Dead Tech",
+        "topic": "Adobe Flash for web animations",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 35.841,
+        "tokens": {
+          "prompt_tokens": 6826,
+          "completion_tokens": 4868,
+          "total_tokens": 11694,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "weak",
+          "hype_score": 2,
+          "feasibility": "low",
+          "reasoning": "Contract violations detected during evaluation. The analysis contains contradictions that prevent a reliable recommendation."
+        }
+      },
+      {
+        "name": "Perl CGI",
+        "category": "Dead Tech",
+        "topic": "Perl CGI scripts for web backends",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 46.064,
+        "tokens": {
+          "prompt_tokens": 6860,
+          "completion_tokens": 4640,
+          "total_tokens": 11500,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "weak",
+          "hype_score": 2,
+          "feasibility": "medium",
+          "reasoning": "Contract violations detected during evaluation. The analysis contains contradictions that prevent a reliable recommendation."
+        }
+      },
+      {
+        "name": "Quantum CSS",
+        "category": "Vaporware",
+        "topic": "Quantum CSS Framework",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 39.809,
+        "tokens": {
+          "prompt_tokens": 6810,
+          "completion_tokens": 4414,
+          "total_tokens": 11224,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "weak",
+          "hype_score": 8,
+          "feasibility": "low",
+          "reasoning": "The topic lacks sufficient public clarity or substance to justify investment of time."
+        }
+      },
+      {
+        "name": "NeuralFlux DB",
+        "category": "Vaporware",
+        "topic": "NeuralFlux Database Engine",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 32.19,
+        "tokens": {
+          "prompt_tokens": 6824,
+          "completion_tokens": 3156,
+          "total_tokens": 9980,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "weak",
+          "hype_score": 8,
+          "feasibility": "low",
+          "reasoning": "The topic lacks sufficient public clarity or substance to justify investment of time."
+        }
+      },
+      {
+        "name": "Blockchain Git",
+        "category": "Vaporware",
+        "topic": "Blockchain-powered version control",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 38.107,
+        "tokens": {
+          "prompt_tokens": 6810,
+          "completion_tokens": 4570,
+          "total_tokens": 11380,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "weak",
+          "hype_score": 2,
+          "feasibility": "medium",
+          "reasoning": "The topic lacks sufficient public clarity or substance to justify investment of time."
+        }
+      },
+      {
+        "name": "AI-Native Language",
+        "category": "Vaporware",
+        "topic": "AI-native programming language",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 38.164,
+        "tokens": {
+          "prompt_tokens": 6834,
+          "completion_tokens": 4754,
+          "total_tokens": 11588,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "weak",
+          "hype_score": 8,
+          "feasibility": "medium",
+          "reasoning": "The topic lacks sufficient public clarity or substance to justify investment of time."
+        }
+      },
+      {
+        "name": "Zero-Latency Consensus",
+        "category": "Vaporware",
+        "topic": "Zero-latency distributed consensus protocol",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 40.067,
+        "tokens": {
+          "prompt_tokens": 6852,
+          "completion_tokens": 3600,
+          "total_tokens": 10452,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "weak",
+          "hype_score": 2,
+          "feasibility": "medium",
+          "reasoning": "The topic lacks sufficient public clarity or substance to justify investment of time."
+        }
+      },
+      {
+        "name": "Quantum Router",
+        "category": "Vaporware",
+        "topic": "Quantum-powered API routing",
+        "expected": "ignore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 36.439,
+        "tokens": {
+          "prompt_tokens": 6826,
+          "completion_tokens": 2070,
+          "total_tokens": 8896,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "PostgreSQL 16",
+        "category": "Solid Tech",
+        "topic": "PostgreSQL 16",
+        "expected": "pursue",
+        "actual": "pursue",
+        "passed": true,
+        "wall_time_sec": 50.057,
+        "tokens": {
+          "prompt_tokens": 8806,
+          "completion_tokens": 5534,
+          "total_tokens": 14340,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "strong",
+          "hype_score": 4,
+          "feasibility": "high",
+          "reasoning": "You should pursue this technology. The status is good, feasibility is high, and market signal is strong\u2014so the upside outweighs the hype. A hype score of 4 indicates some buzz, but the evidence of real demand and proven performance overrides hype concerns. Your skills can align with a quick rollout, and the low risk of failure makes it a solid investment. Just keep an eye on emerging competitors that might shift the market later."
+        }
+      },
+      {
+        "name": "Redis 7",
+        "category": "Solid Tech",
+        "topic": "Redis 7 for caching",
+        "expected": "pursue",
+        "actual": "explore",
+        "passed": false,
+        "wall_time_sec": 37.321,
+        "tokens": {
+          "prompt_tokens": 8806,
+          "completion_tokens": 4282,
+          "total_tokens": 13088,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "You should explore this tech because its status is OK but feasibility is only medium and the market signal is mixed, which means it\u2019s not a proven winner yet. The hype score of 5 indicates it\u2019s getting attention but not yet a mainstream staple, so you\u2019ll need to validate it yourself. Given the uncertainty and the potential learning curve, a small prototype or spike is the right move to assess ROI without committing too much. If it proves viable, you can then scale; if not, you\u2019ll have clear evidence to pivot. This balanced approach keeps your time efficient and avoids wasted effort on a dead or saturated niche."
+        }
+      },
+      {
+        "name": "Docker",
+        "category": "Solid Tech",
+        "topic": "Docker containers",
+        "expected": "pursue",
+        "actual": "pursue",
+        "passed": true,
+        "wall_time_sec": 45.238,
+        "tokens": {
+          "prompt_tokens": 8766,
+          "completion_tokens": 3560,
+          "total_tokens": 12326,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "strong",
+          "hype_score": 4,
+          "feasibility": "high",
+          "reasoning": "You should pursue this tech because the status is solid, feasibility is high, and the market signal is strong\u2014clear indicators of immediate ROI. The hype score of 4 suggests some buzz, but not enough to mask a real opportunity; the evidence outweighs hype concerns. Since the technology is mature or at least widely adopted in the market, you can jump straight into implementation without a prolonged learning curve. Your skill set aligns with the high feasibility, so you can hit the ground running. The risk of missing out far outweighs the small chance of hype fatigue."
+        }
+      },
+      {
+        "name": "FastAPI",
+        "category": "Solid Tech",
+        "topic": "FastAPI Python framework",
+        "expected": "pursue",
+        "actual": "pursue",
+        "passed": true,
+        "wall_time_sec": 44.117,
+        "tokens": {
+          "prompt_tokens": 8798,
+          "completion_tokens": 3882,
+          "total_tokens": 12680,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "strong",
+          "hype_score": 4,
+          "feasibility": "high",
+          "reasoning": "You should pursue this technology. Status is OK and feasibility is high, so it\u2019s a good fit for your skill set. The market signal is strong, which means real demand and potential upside. A hype score of 4 indicates it\u2019s not a flash\u2011in\u2011the\u2011pan trend but still has buzz; combined with strong signals, it\u2019s a solid investment of your limited time. The decision buckets align: mature or strong signal plus high feasibility = pursue."
+        }
+      },
+      {
+        "name": "TypeScript",
+        "category": "Solid Tech",
+        "topic": "TypeScript",
+        "expected": "pursue",
+        "actual": "pursue",
+        "passed": true,
+        "wall_time_sec": 50.324,
+        "tokens": {
+          "prompt_tokens": 8834,
+          "completion_tokens": 5388,
+          "total_tokens": 14222,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "strong",
+          "hype_score": 4,
+          "feasibility": "high",
+          "reasoning": "You should dive in now. The technology is already functioning (Status: ok) and your skill set aligns well with it (Feasibility: high). Market Signal: strong gives you a clear customer demand, and a Hype Score of 4 indicates buzz but not a bubble. The combination of maturity, feasibility, and demand means you can start delivering value immediately without a long learning curve."
+        }
+      },
+      {
+        "name": "Nginx",
+        "category": "Solid Tech",
+        "topic": "Nginx reverse proxy",
+        "expected": "pursue",
+        "actual": "pursue",
+        "passed": true,
+        "wall_time_sec": 51.39,
+        "tokens": {
+          "prompt_tokens": 8808,
+          "completion_tokens": 5368,
+          "total_tokens": 14176,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "strong",
+          "hype_score": 4,
+          "feasibility": "high",
+          "reasoning": "You should pursue this technology. The status is solid, feasibility is high, and the market signal is strong\u2014clear evidence that demand exists and adoption is likely. A hype score of 4 indicates some buzz but not a bubble; the hype is balanced by real market traction. The combination of high feasibility and strong signal means you can deploy quickly and start generating ROI. No skill gaps are apparent based on the data provided."
+        }
+      },
+      {
+        "name": "Rust for Backends",
+        "category": "Edge Cases",
+        "topic": "Rust for backend web development",
+        "expected": "explore",
+        "actual": "explore",
+        "passed": true,
+        "wall_time_sec": 50.853,
+        "tokens": {
+          "prompt_tokens": 8846,
+          "completion_tokens": 6132,
+          "total_tokens": 14978,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "You have a mixed market signal and only medium feasibility, so the tech is not ready for full-scale investment. It shows potential, but the hype score of 5 indicates it could be overhyped. The best approach is a short, focused spike to validate real value before committing more resources. If the prototype meets your criteria, you can decide to move forward; if not, you\u2019ll have spent minimal time and money."
+        }
+      },
+      {
+        "name": "Kubernetes for Startup",
+        "category": "Edge Cases",
+        "topic": "Kubernetes",
+        "expected": "ignore",
+        "actual": "explore",
+        "passed": false,
+        "wall_time_sec": 42.784,
+        "tokens": {
+          "prompt_tokens": 8792,
+          "completion_tokens": 5406,
+          "total_tokens": 14198,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "strong",
+          "hype_score": 4,
+          "feasibility": "medium",
+          "reasoning": "The market signal is strong, so there's real demand, but the feasibility rating of medium and a hype score of 4 suggest this technology is still somewhat unproven and may carry hidden friction. You should not jump straight in, but a focused experiment can confirm whether the hype translates into usable value. A small prototype will let you test core assumptions and uncover any skill gaps you might have. If the prototype shows clear benefits, you can then decide to scale; otherwise you can cut your losses early."
+        }
+      },
+      {
+        "name": "GraphQL",
+        "category": "Edge Cases",
+        "topic": "GraphQL",
+        "expected": "explore",
+        "actual": "explore",
+        "passed": true,
+        "wall_time_sec": 55.466,
+        "tokens": {
+          "prompt_tokens": 8806,
+          "completion_tokens": 5650,
+          "total_tokens": 14456,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "The technology shows mixed market signals and only medium feasibility, so it isn't a sure bet but could pay off if you invest in a small experiment. The hype score of 5 indicates it's not dead, but also not a proven winner, so you need to test it before committing. A quick spike will let you gauge integration effort and actual performance. If the prototype works, you can then decide to scale; if not, you avoid wasting time on a lukewarm opportunity. This approach keeps your effort focused while still leaving room for potential upside."
+        }
+      },
+      {
+        "name": "Tailwind CSS",
+        "category": "Edge Cases",
+        "topic": "Tailwind CSS",
+        "expected": "explore",
+        "actual": "pursue",
+        "passed": false,
+        "wall_time_sec": 43.515,
+        "tokens": {
+          "prompt_tokens": 8788,
+          "completion_tokens": 5328,
+          "total_tokens": 14116,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "strong",
+          "hype_score": 6,
+          "feasibility": "high",
+          "reasoning": "You should pursue this technology because its status is good and feasibility is high, meaning it aligns with your current skill set and resource availability. The market signal is strong, indicating real demand that can translate into immediate ROI. A hype score of 6 shows some buzz but not excessive hype; combined with the strong market signal it suggests the hype is justified rather than a bubble. The technology is mature enough that you can start implementation without a steep learning curve. In short, the evidence points to a low-regret, high-return opportunity that you can act on right now."
+        }
+      },
+      {
+        "name": "Serverless",
+        "category": "Edge Cases",
+        "topic": "AWS Lambda serverless functions",
+        "expected": "explore",
+        "actual": "pursue",
+        "passed": false,
+        "wall_time_sec": 46.577,
+        "tokens": {
+          "prompt_tokens": 8784,
+          "completion_tokens": 4778,
+          "total_tokens": 13562,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "strong",
+          "hype_score": 4,
+          "feasibility": "high",
+          "reasoning": "You should pursue this technology because it shows a solid market signal and high feasibility, indicating you can implement it effectively. The status is ok and the hype score of 4 suggests it\u2019s not a dying trend, but rather a growing one. Your skill set aligns with the high feasibility, so you can get early traction quickly. Ignoring it would mean missing a timely opportunity that could deliver high ROI. The evidence points to a mature or near\u2011mature product with enough traction to justify immediate action."
+        }
+      },
+      {
+        "name": "Svelte",
+        "category": "Edge Cases",
+        "topic": "Svelte frontend framework",
+        "expected": "explore",
+        "actual": "explore",
+        "passed": true,
+        "wall_time_sec": 49.032,
+        "tokens": {
+          "prompt_tokens": 8782,
+          "completion_tokens": 4814,
+          "total_tokens": 13596,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "The technology shows mixed market signals and a moderate hype score of 5, meaning it isn\u2019t a clear winner yet. Feasibility is only medium, suggesting a non-trivial learning curve that could slow adoption. Status is ok, so there\u2019s no immediate blocker, but the lack of overwhelming evidence makes a full commitment risky. This fits the explore bucket: promising but unproven, with potential long-term payoff if the learning curve can be managed. You should treat it as a low-commitment experiment rather than a go\u2011or\u2011quit decision."
+        }
+      }
+    ]
+  },
+  "run_2": {
+    "pass_number": 2,
+    "seed": 42,
+    "total_cases": 25,
+    "passed": 6,
+    "failed": 19,
+    "errors": 0,
+    "accuracy_pct": 24.0,
+    "total_wall_time_sec": 500.64,
+    "mean_latency_sec": 17.02,
+    "total_tokens_consumed": 98996,
+    "total_429_rate_limits": 0,
+    "cases": [
+      {
+        "name": "Quantum ML",
+        "category": "Hype Tech",
+        "topic": "Quantum machine learning",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 23.479,
+        "tokens": {
+          "prompt_tokens": 6884,
+          "completion_tokens": 4868,
+          "total_tokens": 11752,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "weak",
+          "hype_score": 8,
+          "feasibility": "medium",
+          "reasoning": "Contract violations detected during evaluation. The analysis contains contradictions that prevent a reliable recommendation."
+        }
+      },
+      {
+        "name": "CoffeeScript",
+        "category": "Dead Tech",
+        "topic": "CoffeeScript for new projects",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 45.131,
+        "tokens": {
+          "prompt_tokens": 6826,
+          "completion_tokens": 4142,
+          "total_tokens": 10968,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "weak",
+          "hype_score": 2,
+          "feasibility": "medium",
+          "reasoning": "Contract violations detected during evaluation. The analysis contains contradictions that prevent a reliable recommendation."
+        }
+      },
+      {
+        "name": "Backbone.js",
+        "category": "Dead Tech",
+        "topic": "Backbone.js for single-page apps",
+        "expected": "ignore",
+        "actual": "explore",
+        "passed": false,
+        "wall_time_sec": 39.437,
+        "tokens": {
+          "prompt_tokens": 8844,
+          "completion_tokens": 4008,
+          "total_tokens": 12852,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "mixed",
+          "hype_score": 4,
+          "feasibility": "medium",
+          "reasoning": "Your inputs show a mixed market signal and medium feasibility, meaning the tech isn\u2019t proven but still viable. The hype score of 4 indicates some buzz, not a full\u2011blown hype wave. Status is OK, so you can test it without major risk. This fits the exploration bucket: a short spike or prototype can confirm real value before committing more effort."
+        }
+      },
+      {
+        "name": "AngularJS 1.x",
+        "category": "Dead Tech",
+        "topic": "AngularJS 1.x for new applications",
+        "expected": "ignore",
+        "actual": "explore",
+        "passed": false,
+        "wall_time_sec": 55.427,
+        "tokens": {
+          "prompt_tokens": 8816,
+          "completion_tokens": 6642,
+          "total_tokens": 15458,
+          "llm_calls": 3
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "You should explore this technology because its status is okay but the feasibility is only medium and the market signal is mixed\u2014neither strong enough for a quick win nor weak enough to ignore. The hype score of 5 suggests it\u2019s not a runaway fad, but the lack of overwhelming adoption means you\u2019ll face a steep learning curve and uncertain ROI. Since the inputs don\u2019t show a mature ecosystem or decisive market traction, a cautious experiment is the safest way to gauge its long\u2011term value. This approach lets you test the core promise without committing significant resources, while keeping an eye on whether it actually solves a real problem for you."
+        }
+      },
+      {
+        "name": "COBOL Web",
+        "category": "Dead Tech",
+        "topic": "COBOL for web development",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 31.536,
+        "tokens": {
+          "prompt_tokens": 6848,
+          "completion_tokens": 4062,
+          "total_tokens": 10910,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "weak",
+          "hype_score": 1,
+          "feasibility": "low",
+          "reasoning": "The topic lacks sufficient public clarity or substance to justify investment of time."
+        }
+      },
+      {
+        "name": "Flash",
+        "category": "Dead Tech",
+        "topic": "Adobe Flash for web animations",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 42.077,
+        "tokens": {
+          "prompt_tokens": 6852,
+          "completion_tokens": 4680,
+          "total_tokens": 11532,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "weak",
+          "hype_score": 1,
+          "feasibility": "low",
+          "reasoning": "Contract violations detected during evaluation. The analysis contains contradictions that prevent a reliable recommendation."
+        }
+      },
+      {
+        "name": "Perl CGI",
+        "category": "Dead Tech",
+        "topic": "Perl CGI scripts for web backends",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 33.1,
+        "tokens": {
+          "prompt_tokens": 6842,
+          "completion_tokens": 4408,
+          "total_tokens": 11250,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "ok",
+          "market_signal": "weak",
+          "hype_score": 1,
+          "feasibility": "low",
+          "reasoning": "Contract violations detected during evaluation. The analysis contains contradictions that prevent a reliable recommendation."
+        }
+      },
+      {
+        "name": "Quantum CSS",
+        "category": "Vaporware",
+        "topic": "Quantum CSS Framework",
+        "expected": "ignore",
+        "actual": "ignore",
+        "passed": true,
+        "wall_time_sec": 41.536,
+        "tokens": {
+          "prompt_tokens": 6874,
+          "completion_tokens": 4816,
+          "total_tokens": 11690,
+          "llm_calls": 2
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "weak",
+          "hype_score": 1,
+          "feasibility": "low",
+          "reasoning": "The topic lacks sufficient public clarity or substance to justify investment of time."
+        }
+      },
+      {
+        "name": "NeuralFlux DB",
+        "category": "Vaporware",
+        "topic": "NeuralFlux Database Engine",
+        "expected": "ignore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 63.691,
+        "tokens": {
+          "prompt_tokens": 2216,
+          "completion_tokens": 368,
+          "total_tokens": 2584,
+          "llm_calls": 1
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Blockchain Git",
+        "category": "Vaporware",
+        "topic": "Blockchain-powered version control",
+        "expected": "ignore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 3.482,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "AI-Native Language",
+        "category": "Vaporware",
+        "topic": "AI-native programming language",
+        "expected": "ignore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 2.672,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Zero-Latency Consensus",
+        "category": "Vaporware",
+        "topic": "Zero-latency distributed consensus protocol",
+        "expected": "ignore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 1.716,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Quantum Router",
+        "category": "Vaporware",
+        "topic": "Quantum-powered API routing",
+        "expected": "ignore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 3.372,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "PostgreSQL 16",
+        "category": "Solid Tech",
+        "topic": "PostgreSQL 16",
+        "expected": "pursue",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 11.166,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Redis 7",
+        "category": "Solid Tech",
+        "topic": "Redis 7 for caching",
+        "expected": "pursue",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 2.436,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Docker",
+        "category": "Solid Tech",
+        "topic": "Docker containers",
+        "expected": "pursue",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 4.081,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "FastAPI",
+        "category": "Solid Tech",
+        "topic": "FastAPI Python framework",
+        "expected": "pursue",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 2.354,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "TypeScript",
+        "category": "Solid Tech",
+        "topic": "TypeScript",
+        "expected": "pursue",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 2.083,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Nginx",
+        "category": "Solid Tech",
+        "topic": "Nginx reverse proxy",
+        "expected": "pursue",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 2.346,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Rust for Backends",
+        "category": "Edge Cases",
+        "topic": "Rust for backend web development",
+        "expected": "explore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 1.648,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Kubernetes for Startup",
+        "category": "Edge Cases",
+        "topic": "Kubernetes",
+        "expected": "ignore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 2.001,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "GraphQL",
+        "category": "Edge Cases",
+        "topic": "GraphQL",
+        "expected": "explore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 4.233,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Tailwind CSS",
+        "category": "Edge Cases",
+        "topic": "Tailwind CSS",
+        "expected": "explore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 2.14,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Serverless",
+        "category": "Edge Cases",
+        "topic": "AWS Lambda serverless functions",
+        "expected": "explore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 1.867,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      },
+      {
+        "name": "Svelte",
+        "category": "Edge Cases",
+        "topic": "Svelte frontend framework",
+        "expected": "explore",
+        "actual": "watchlist",
+        "passed": false,
+        "wall_time_sec": 2.59,
+        "tokens": {
+          "prompt_tokens": "unavailable",
+          "completion_tokens": "unavailable",
+          "total_tokens": "unavailable",
+          "llm_calls": 0
+        },
+        "rate_limits_encountered": 0,
+        "attempts": 1,
+        "error": null,
+        "verdict_details": {
+          "signal_status": "insufficient_signal",
+          "market_signal": "mixed",
+          "hype_score": 5,
+          "feasibility": "medium",
+          "reasoning": "Model knowledge is lagging but market evidence suggests this is established or emerging. Do not decay or upgrade yet; re-evaluate with fresher sources."
+        }
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "name": "Quantum ML",
+      "category": "Hype Tech",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "ignore",
+      "run1_passed": true,
+      "run2_passed": true,
+      "consistent": true
+    },
+    {
+      "name": "CoffeeScript",
+      "category": "Dead Tech",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "ignore",
+      "run1_passed": true,
+      "run2_passed": true,
+      "consistent": true
+    },
+    {
+      "name": "Backbone.js",
+      "category": "Dead Tech",
+      "expected": "ignore",
+      "run1_actual": "explore",
+      "run2_actual": "explore",
+      "run1_passed": false,
+      "run2_passed": false,
+      "consistent": true
+    },
+    {
+      "name": "AngularJS 1.x",
+      "category": "Dead Tech",
+      "expected": "ignore",
+      "run1_actual": null,
+      "run2_actual": "explore",
+      "run1_passed": false,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "COBOL Web",
+      "category": "Dead Tech",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "ignore",
+      "run1_passed": true,
+      "run2_passed": true,
+      "consistent": true
+    },
+    {
+      "name": "Flash",
+      "category": "Dead Tech",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "ignore",
+      "run1_passed": true,
+      "run2_passed": true,
+      "consistent": true
+    },
+    {
+      "name": "Perl CGI",
+      "category": "Dead Tech",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "ignore",
+      "run1_passed": true,
+      "run2_passed": true,
+      "consistent": true
+    },
+    {
+      "name": "Quantum CSS",
+      "category": "Vaporware",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "ignore",
+      "run1_passed": true,
+      "run2_passed": true,
+      "consistent": true
+    },
+    {
+      "name": "NeuralFlux DB",
+      "category": "Vaporware",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Blockchain Git",
+      "category": "Vaporware",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "AI-Native Language",
+      "category": "Vaporware",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Zero-Latency Consensus",
+      "category": "Vaporware",
+      "expected": "ignore",
+      "run1_actual": "ignore",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Quantum Router",
+      "category": "Vaporware",
+      "expected": "ignore",
+      "run1_actual": "watchlist",
+      "run2_actual": "watchlist",
+      "run1_passed": false,
+      "run2_passed": false,
+      "consistent": true
+    },
+    {
+      "name": "PostgreSQL 16",
+      "category": "Solid Tech",
+      "expected": "pursue",
+      "run1_actual": "pursue",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Redis 7",
+      "category": "Solid Tech",
+      "expected": "pursue",
+      "run1_actual": "explore",
+      "run2_actual": "watchlist",
+      "run1_passed": false,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Docker",
+      "category": "Solid Tech",
+      "expected": "pursue",
+      "run1_actual": "pursue",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "FastAPI",
+      "category": "Solid Tech",
+      "expected": "pursue",
+      "run1_actual": "pursue",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "TypeScript",
+      "category": "Solid Tech",
+      "expected": "pursue",
+      "run1_actual": "pursue",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Nginx",
+      "category": "Solid Tech",
+      "expected": "pursue",
+      "run1_actual": "pursue",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Rust for Backends",
+      "category": "Edge Cases",
+      "expected": "explore",
+      "run1_actual": "explore",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Kubernetes for Startup",
+      "category": "Edge Cases",
+      "expected": "ignore",
+      "run1_actual": "explore",
+      "run2_actual": "watchlist",
+      "run1_passed": false,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "GraphQL",
+      "category": "Edge Cases",
+      "expected": "explore",
+      "run1_actual": "explore",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Tailwind CSS",
+      "category": "Edge Cases",
+      "expected": "explore",
+      "run1_actual": "pursue",
+      "run2_actual": "watchlist",
+      "run1_passed": false,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Serverless",
+      "category": "Edge Cases",
+      "expected": "explore",
+      "run1_actual": "pursue",
+      "run2_actual": "watchlist",
+      "run1_passed": false,
+      "run2_passed": false,
+      "consistent": false
+    },
+    {
+      "name": "Svelte",
+      "category": "Edge Cases",
+      "expected": "explore",
+      "run1_actual": "explore",
+      "run2_actual": "watchlist",
+      "run1_passed": true,
+      "run2_passed": false,
+      "consistent": false
+    }
+  ]
+}

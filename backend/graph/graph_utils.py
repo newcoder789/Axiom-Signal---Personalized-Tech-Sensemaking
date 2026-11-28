@@ -1,3 +1,11 @@
+import sys
+try:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    if hasattr(sys.stderr, 'reconfigure'):
+        sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 """
 Axiom v0 - LangGraph Pipeline with Memory Integration
 5-node decision pipeline: Memory Context → Signal Framing → Reality Check → Verdict Synthesis → Memory Store
@@ -6,7 +14,7 @@ Memory integration status: Full LTM/STM cycle implemented
 """
 
 from langgraph.graph import StateGraph, END
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, SecretStr
 from typing import Optional, Literal, Any, Dict, List
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
@@ -19,14 +27,17 @@ from opik.integrations.langchain import OpikTracer
 from opik import opik_context
 import hashlib
 try:
-    from redis.commands.search.query import Query
+    from redis.commands.search.query import Query as _RedisQuery
 except (ImportError, ModuleNotFoundError):
-    class Query:
+    class _RedisQuery:
         def __init__(self, *args, **kwargs): pass
         def sort_by(self, *args, **kwargs): return self
         def limit_fields(self, *args, **kwargs): return self
         def paging(self, *args, **kwargs): return self
         def dialect(self, *args, **kwargs): return self
+
+class Query(_RedisQuery):
+    pass
 from tools.orchestrator import ToolOrchestrator
 from pathlib import Path
 from langsmith.run_trees import RunTree
@@ -191,10 +202,10 @@ class AxiomState(BaseModel):
 # ============================================================================
 # LLM SETUP
 # ============================================================================
-
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    api_key=os.getenv("GROQ_API_KEY"),
+    model=GROQ_MODEL,
+    api_key=SecretStr(os.environ["GROQ_API_KEY"]) if "GROQ_API_KEY" in os.environ else None,
     temperature=0.7,
 )
 
@@ -432,7 +443,7 @@ def signal_framing_node(state: AxiomState) -> AxiomState:
     # Escape braces in format_instructions to avoid accidental template parsing
     fi = parser.get_format_instructions().replace("{", "{{").replace("}", "}}")
 
-    # FIXED: Add comprehensive error handling for LLM invocation
+    # Error handling for LLM invocation - Fail Fast on Rate Limits / LLM Errors
     try:
         result = chain.invoke(
             {
@@ -443,18 +454,12 @@ def signal_framing_node(state: AxiomState) -> AxiomState:
             }
         )
     except Exception as e:
+        err_msg = str(e).lower()
+        if "rate limit" in err_msg or "429" in err_msg or "ratelimit" in err_msg:
+            print(f"🚨 Rate limit detected in signal_framing: {e}")
+            raise
         print(f"⚠️  Error in signal_framing LLM invocation: {e}")
-        import traceback
-        traceback.print_exc()
-        # FIXED: Provide safe fallback result on error
-        result = {
-            "status": "insufficient_signal",
-            "signal_summary": None,
-            "domain": None,
-            "time_horizon": None,
-            "confidence_level": "low",
-            "user_context_summary": f"Error during signal analysis: {str(e)[:100]}",
-        }
+        raise
 
     # FIXED: Validate and set defaults before creating SignalFramingOutput
     result.setdefault("status", "insufficient_signal")
@@ -699,18 +704,12 @@ def reality_check_node(state: AxiomState) -> AxiomState:
             missing = set(ledger_fields) - set(found_fields)
             print(f"DEBUG: Ledger fields MISSING from LLM result: {missing}")
     except Exception as e:
+        err_msg = str(e).lower()
+        if "rate limit" in err_msg or "429" in err_msg or "ratelimit" in err_msg:
+            print(f"🚨 Rate limit detected in reality_check: {e}")
+            raise
         print(f"⚠️  Error in reality_check LLM invocation: {e}")
-        import traceback
-        traceback.print_exc()
-        # Fallback handling for missing fields
-        result = {
-            "feasibility": "medium",
-            "market_signal": "mixed",
-            "hype_score": 5,
-            "risk_factors": [],
-            "known_unknowns": [],
-            "evidence_summary": "Assessment based on general ecosystem patterns and industry knowledge, not direct evidence",
-        }
+        raise
 
     # Fallback handling for missing fields
     result.setdefault("feasibility", "medium")
@@ -998,7 +997,7 @@ def verdict_node(state: AxiomState) -> AxiomState:
     # Create normal verdict with memory-enhanced prompt
     chain = VERDICT_PROMPT_WITH_MEMORY | llm | parser
 
-    # FIXED: Add comprehensive error handling for LLM invocation
+    # Error handling for LLM invocation - Fail Fast on Rate Limits / LLM Errors
     try:
         result = chain.invoke(
             {
@@ -1011,20 +1010,12 @@ def verdict_node(state: AxiomState) -> AxiomState:
             }
         )
     except Exception as e:
+        err_msg = str(e).lower()
+        if "rate limit" in err_msg or "429" in err_msg or "ratelimit" in err_msg:
+            print(f"🚨 Rate limit detected in verdict: {e}")
+            raise
         print(f"⚠️  Error in verdict LLM invocation: {e}")
-        import traceback
-        traceback.print_exc()
-        # FIXED: Provide safe fallback result on error
-        result = {
-            "verdict": "ignore",
-            "reasoning": f"Error during verdict analysis: {str(e)[:200]}",
-            "action_items": [
-                "Re-evaluate when system is available",
-                "Check system logs for details"
-            ],
-            "timeline": "wait 6+ months",
-            "confidence": "low",
-        }
+        raise
     
     # Validate and fix result to ensure action_items meets schema requirements
     result = validate_and_fix_verdict_result(result, result.get("verdict"))

@@ -1,0 +1,13 @@
+{
+  "version": "5",
+  "dialect": "pg",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1795868985614,
+      "tag": "0000_goofy_old_lace",
+      "breakpoints": true
+    }
+  ]
+}

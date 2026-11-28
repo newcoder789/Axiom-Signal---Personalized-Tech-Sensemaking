@@ -1,0 +1,205 @@
+{
+  "st": {
+    "config": "sentence-transformers (all-MiniLM-L6-v2)",
+    "dim": 384,
+    "load_time_sec": 52.6395,
+    "rss_before_mb": 35.75,
+    "rss_loaded_mb": 372.84,
+    "peak_rss_mb": 434.06,
+    "rss_increase_mb": 398.31,
+    "median_single_ms": 12.51,
+    "batch_32_ms": 161.65,
+    "similarities": [
+      {
+        "pair": [
+          "The feline rested comfortably on the rug.",
+          "A pet cat was lounging across the carpet."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.6401
+      },
+      {
+        "pair": [
+          "Automobile speed limits enhance roadway safety.",
+          "Restricting how fast motorists travel reduces traffic accidents."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.7402
+      },
+      {
+        "pair": [
+          "The corporate leader resigned after severe fiscal losses.",
+          "Due to catastrophic financial debt, the chief executive stepped down."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.6473
+      },
+      {
+        "pair": [
+          "High temperatures triggered widespread drought conditions across the continent.",
+          "Scorching heat caused acute water shortages in multiple regions."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.5091
+      },
+      {
+        "pair": [
+          "Physicians advise regular exercise to preserve cardiovascular wellness.",
+          "Doctors recommend daily physical activity to keep one's heart healthy."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.7879
+      },
+      {
+        "pair": [
+          "Quantum computing leverages superposition and entanglement.",
+          "The chef prepared a delicate strawberry souffl\u00e9 for dessert."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.0929
+      },
+      {
+        "pair": [
+          "Modern compilers optimize abstract syntax trees for performance.",
+          "The soccer tournament concluded with a sudden penalty shootout."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.0583
+      },
+      {
+        "pair": [
+          "PostgreSQL supports robust multi-version concurrency control.",
+          "Tropical cyclones frequently develop over warm ocean currents."
+        ],
+        "label": "unrelated",
+        "cosine_sim": -0.0314
+      },
+      {
+        "pair": [
+          "Ancient architects erected monolithic limestone pyramids.",
+          "Deep convolutional neural networks process image feature hierarchies."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.1299
+      },
+      {
+        "pair": [
+          "Macroeconomic inflation eroded household consumer purchasing power.",
+          "Cellular mitosis involves precise chromatic separation phases."
+        ],
+        "label": "unrelated",
+        "cosine_sim": -0.0919
+      }
+    ]
+  },
+  "fe": {
+    "config": "fastembed (BAAI/bge-small-en-v1.5)",
+    "dim": 384,
+    "load_time_sec": 2.1538,
+    "rss_before_mb": 35.58,
+    "rss_loaded_mb": 211.38,
+    "peak_rss_mb": 227.21,
+    "rss_increase_mb": 191.64,
+    "median_single_ms": 8.18,
+    "batch_32_ms": 311.06,
+    "similarities": [
+      {
+        "pair": [
+          "The feline rested comfortably on the rug.",
+          "A pet cat was lounging across the carpet."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.8082
+      },
+      {
+        "pair": [
+          "Automobile speed limits enhance roadway safety.",
+          "Restricting how fast motorists travel reduces traffic accidents."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.8641
+      },
+      {
+        "pair": [
+          "The corporate leader resigned after severe fiscal losses.",
+          "Due to catastrophic financial debt, the chief executive stepped down."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.8096
+      },
+      {
+        "pair": [
+          "High temperatures triggered widespread drought conditions across the continent.",
+          "Scorching heat caused acute water shortages in multiple regions."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.7986
+      },
+      {
+        "pair": [
+          "Physicians advise regular exercise to preserve cardiovascular wellness.",
+          "Doctors recommend daily physical activity to keep one's heart healthy."
+        ],
+        "label": "paraphrase",
+        "cosine_sim": 0.8862
+      },
+      {
+        "pair": [
+          "Quantum computing leverages superposition and entanglement.",
+          "The chef prepared a delicate strawberry souffl\u00e9 for dessert."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.3383
+      },
+      {
+        "pair": [
+          "Modern compilers optimize abstract syntax trees for performance.",
+          "The soccer tournament concluded with a sudden penalty shootout."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.422
+      },
+      {
+        "pair": [
+          "PostgreSQL supports robust multi-version concurrency control.",
+          "Tropical cyclones frequently develop over warm ocean currents."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.5137
+      },
+      {
+        "pair": [
+          "Ancient architects erected monolithic limestone pyramids.",
+          "Deep convolutional neural networks process image feature hierarchies."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.4739
+      },
+      {
+        "pair": [
+          "Macroeconomic inflation eroded household consumer purchasing power.",
+          "Cellular mitosis involves precise chromatic separation phases."
+        ],
+        "label": "unrelated",
+        "cosine_sim": 0.4036
+      }
+    ]
+  },
+  "app_idle": {
+    "config": "FastAPI backend app (idle)",
+    "load_time_sec": 43.9197,
+    "rss_before_mb": 35.66,
+    "peak_rss_mb": 589.31,
+    "rss_increase_mb": 553.65
+  },
+  "hosting_estimate_512mb": {
+    "app_idle_rss_mb": 589.31,
+    "st_peak_rss_mb": 434.06,
+    "fe_peak_rss_mb": 227.21,
+    "headroom_mb": 100.0,
+    "st_total_mb": 1123.37,
+    "st_fits_512mb": false,
+    "fe_total_mb": 916.52,
+    "fe_fits_512mb": false
+  }
+}

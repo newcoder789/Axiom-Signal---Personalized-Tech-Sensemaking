@@ -2,8 +2,12 @@
 
 import type { Journal } from '@/lib/schema';
 
+export type JournalListItem = Pick<Journal, 'id' | 'title' | 'description' | 'icon' | 'color'> & {
+    thoughtCount?: number;
+};
+
 interface JournalCardProps {
-    journal: Journal & { thoughtCount?: number };
+    journal: JournalListItem;
     onClick?: () => void;
 }
 

@@ -9,6 +9,7 @@ import { revalidatePath } from 'next/cache';
 import { ThoughtSchema } from './validation';
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { AuthError } from "@/lib/auth-error";
 
 // ============================================================================
 // USER ACTIONS
@@ -18,35 +19,12 @@ export async function getCurrentUserId(): Promise<string> {
     return ensureUser();
 }
 
-export async function ensureUser() {
+export async function ensureUser(): Promise<string> {
     const session = await getServerSession(authOptions);
-
-    // If authenticated, use that user
-    if (session?.user?.id) {
-        return session.user.id;
+    if (!session?.user?.id) {
+        throw new AuthError("unauthenticated");
     }
-
-    // ⚠️ Fallback to Demo User if not logged in
-    // This allows "Guest Mode" for the hackathon
-    // Must be a valid UUID format for PostgreSQL
-    let userId = '00000000-0000-0000-0000-000000000001';
-
-    const existingUser = await db
-        .select()
-        .from(users)
-        .where(eq(users.id, userId))
-        .limit(1);
-
-    if (existingUser.length === 0) {
-        await db.insert(users).values({
-            id: userId,
-            email: `guest@axiom.local`,
-            name: 'Guest User',
-            emailVerified: new Date(),
-        });
-    }
-
-    return userId;
+    return session.user.id;
 }
 
 // ============================================================================
@@ -177,9 +155,18 @@ export async function createThought(data: {
     }
 
     let journalId = data.journalId;
+    const userId = await ensureUser();
 
-    if (!journalId) {
-        const userId = await ensureUser();
+    if (journalId) {
+        const ownedJournal = await db
+            .select({ id: journals.id })
+            .from(journals)
+            .where(and(eq(journals.id, journalId), eq(journals.userId, userId)))
+            .limit(1);
+        if (ownedJournal.length === 0) {
+            throw new Error("Journal not found");
+        }
+    } else {
         // Get a default journal or the first one
         const userJournals = await db.select().from(journals).where(eq(journals.userId, userId)).limit(1);
         journalId = userJournals[0]?.id;
@@ -249,11 +236,12 @@ export async function persistVerdict(verdictData: any) {
 // ... (other functions remain)
 
 export async function getThoughtEvolution(id: string): Promise<Thought[]> {
+    const userId = await ensureUser();
     const currentThought = await getThoughtById(id);
 
     if (!currentThought) return [];
 
-    // Get all versions by following parent chain
+    // Get all versions by following parent chain (owner-scoped via journals)
     const versions: Thought[] = [];
     let current: Thought | null = currentThought;
 
@@ -266,12 +254,13 @@ export async function getThoughtEvolution(id: string): Promise<Thought[]> {
 
         if (!current.parentId) break;
 
-        const [parent] = await db.select()
+        const [parentRow] = await db.select()
             .from(thoughts)
-            .where(eq(thoughts.id, current.parentId))
+            .innerJoin(journals, eq(thoughts.journalId, journals.id))
+            .where(and(eq(thoughts.id, current.parentId), eq(journals.userId, userId)))
             .limit(1);
 
-        current = parent || null;
+        current = parentRow?.thoughts || null;
         depth++;
     }
 
@@ -280,24 +269,30 @@ export async function getThoughtEvolution(id: string): Promise<Thought[]> {
 
 
 export async function getThoughtsByJournal(journalId: string): Promise<Thought[]> {
+    const userId = await ensureUser();
     return await db.select()
         .from(thoughts)
+        .innerJoin(journals, eq(thoughts.journalId, journals.id))
         .where(
             and(
                 eq(thoughts.journalId, journalId),
+                eq(journals.userId, userId),
                 eq(thoughts.isCurrent, true)
             )
         )
-        .orderBy(desc(thoughts.createdAt));
+        .orderBy(desc(thoughts.createdAt))
+        .then(rows => rows.map(r => r.thoughts));
 }
 
 export async function getThoughtById(id: string) {
+    const userId = await ensureUser();
     const result = await db.select()
         .from(thoughts)
-        .where(eq(thoughts.id, id))
+        .innerJoin(journals, eq(thoughts.journalId, journals.id))
+        .where(and(eq(thoughts.id, id), eq(journals.userId, userId)))
         .limit(1);
 
-    return result[0] || null;
+    return result[0]?.thoughts || null;
 }
 
 export async function updateThought(id: string, data: {
@@ -306,6 +301,11 @@ export async function updateThought(id: string, data: {
     verdict?: 'pursue' | 'explore' | 'watchlist' | 'ignore' | 'archive';
     confidence?: number;
 }) {
+    const owned = await getThoughtById(id);
+    if (!owned) {
+        throw new Error('Thought not found');
+    }
+
     const [updated] = await db.update(thoughts)
         .set({
             title: data.title,
@@ -338,7 +338,8 @@ export async function searchThoughts(params: {
     limit?: number;
     offset?: number;
 }): Promise<Thought[]> {
-    const conditions = [eq(thoughts.isCurrent, true)];
+    const userId = await ensureUser();
+    const conditions = [eq(journals.userId, userId), eq(thoughts.isCurrent, true)];
 
     if (params.journalId) {
         conditions.push(eq(thoughts.journalId, params.journalId));
@@ -375,10 +376,12 @@ export async function searchThoughts(params: {
 
     return await db.select()
         .from(thoughts)
+        .innerJoin(journals, eq(thoughts.journalId, journals.id))
         .where(and(...conditions))
         .orderBy(desc(thoughts.createdAt))
         .limit(params.limit || 50)
-        .offset(params.offset || 0);
+        .offset(params.offset || 0)
+        .then(rows => rows.map(r => r.thoughts));
 }
 
 // ============================================================================
@@ -410,15 +413,21 @@ export async function getActiveDecisions(limit: number = 10) {
 }
 
 export async function getThoughtHistory(thoughtId: string) {
+    const userId = await ensureUser();
     return await db.select()
         .from(thoughts)
+        .innerJoin(journals, eq(thoughts.journalId, journals.id))
         .where(
-            or(
-                eq(thoughts.id, thoughtId),
-                eq(thoughts.parentId, thoughtId)
-            )!
+            and(
+                eq(journals.userId, userId),
+                or(
+                    eq(thoughts.id, thoughtId),
+                    eq(thoughts.parentId, thoughtId)
+                )!
+            )
         )
-        .orderBy(desc(thoughts.version));
+        .orderBy(desc(thoughts.version))
+        .then(rows => rows.map(r => r.thoughts));
 }
 
 export async function getFullHistory() {
@@ -553,6 +562,11 @@ export async function updateThoughtFeedback(thoughtId: string, feedback: {
     tags: string[];
     comments?: string;
 }) {
+    const owned = await getThoughtById(thoughtId);
+    if (!owned) {
+        throw new Error('Thought not found');
+    }
+
     await db.update(thoughts)
         .set({
             feedback: {

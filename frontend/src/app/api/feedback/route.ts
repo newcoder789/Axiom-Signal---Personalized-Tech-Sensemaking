@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiUserId, handleApiAuthError } from "@/lib/api-auth";
 
 // In-memory storage for demo
 let feedbackStore: Feedback[] = [];
@@ -17,8 +18,8 @@ type Feedback = {
 // POST - Store feedback
 export async function POST(request: NextRequest) {
     try {
+        const userId = await requireApiUserId();
         const body = await request.json();
-        const userId = request.headers.get("x-user-id") || "demo-user";
 
         const feedback: Feedback = {
             id: Date.now().toString(),
@@ -42,6 +43,8 @@ export async function POST(request: NextRequest) {
             message: "Feedback stored. This will influence future verdicts for similar topics.",
         });
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         return NextResponse.json(
             { error: "Failed to store feedback" },
             { status: 500 }
@@ -51,25 +54,34 @@ export async function POST(request: NextRequest) {
 
 // GET - Get feedback for a user
 export async function GET(request: NextRequest) {
-    const userId = request.headers.get("x-user-id") || "demo-user";
-    const topic = request.nextUrl.searchParams.get("topic");
+    try {
+        const userId = await requireApiUserId();
+        const topic = request.nextUrl.searchParams.get("topic");
 
-    let feedback = feedbackStore.filter((f) => f.userId === userId);
+        let feedback = feedbackStore.filter((f) => f.userId === userId);
 
-    if (topic) {
-        feedback = feedback.filter(
-            (f) => f.topic.toLowerCase().includes(topic.toLowerCase())
+        if (topic) {
+            feedback = feedback.filter(
+                (f) => f.topic.toLowerCase().includes(topic.toLowerCase())
+            );
+        }
+
+        return NextResponse.json({
+            feedback: feedback.sort(
+                (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+            ),
+            count: feedback.length,
+            // Compute adjustment hints based on feedback
+            adjustments: computeAdjustments(feedback),
+        });
+    } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
+        return NextResponse.json(
+            { error: "Failed to fetch feedback" },
+            { status: 500 }
         );
     }
-
-    return NextResponse.json({
-        feedback: feedback.sort(
-            (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
-        ),
-        count: feedback.length,
-        // Compute adjustment hints based on feedback
-        adjustments: computeAdjustments(feedback),
-    });
 }
 
 function computeAdjustments(feedback: Feedback[]) {

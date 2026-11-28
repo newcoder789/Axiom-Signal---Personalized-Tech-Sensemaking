@@ -1,9 +1,17 @@
 export const dynamic = 'force-dynamic';
 
+import { redirect } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import FocusClient, { FocusSession } from "./FocusClient";
 import { getThought, getRecentThoughts } from "@/lib/actions";
 
 export default async function FocusPage({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
+    const sessionAuth = await getServerSession(authOptions);
+    if (!sessionAuth?.user?.id) {
+        redirect('/api/auth/signin');
+    }
+
     let session: FocusSession | undefined;
     const thoughtId = searchParams.thought;
 

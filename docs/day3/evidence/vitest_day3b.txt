@@ -1,0 +1,199 @@
+﻿node.exe : [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned 
+to become the default in a future major version of Vite:
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\aryan\AppData\Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33m(!) Your V...ersion of Vite::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` 
+in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech Sensemaking/frontend[39m
+
+ [32m✓[39m src/__tests__/auth.test.ts[2m > [22mhandleApiAuthError[2m > [22mreturns 401 JSON {error:unauthenticated} for AuthError[32m 7[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth.test.ts[2m > [22mhandleApiAuthError[2m > [22mreturns null for a generic Error (not AuthError)[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth.test.ts[2m > [22mhandleApiAuthError[2m > [22mreturns null for non-Error values[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth.test.ts[2m > [22mrequireApiUserId[2m > [22mthrows AuthError (status 401) when session is null[32m 6[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth.test.ts[2m > [22mrequireApiUserId[2m > [22mreturns user.id when session is valid[32m 4[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth.test.ts[2m > [22mrequireApiUserId[2m > [22mthrows AuthError when session exists but user.id is missing[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth.test.ts[2m > [22mGuest UUID elimination[2m > [22mactions.ts exists and does not contain the guest UUID[32m 4[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth.test.ts[2m > [22mGuest UUID elimination[2m > [22mactions/feedback.ts exists and does not contain the guest UUID[32m 3[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth.test.ts[2m > [22mGuest UUID elimination[2m > [22mapi-auth.ts exists and does not contain the guest UUID[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/middleware.test.ts[2m > [22mNext.js auth middleware[2m > [22mmatcher covers all protected app pages and excludes /[32m 8[2mms[22m[39m
+ [32m✓[39m src/__tests__/middleware.test.ts[2m > [22mNext.js auth middleware[2m > [22mreturns 307 redirect to /api/auth/signin for unauthenticated GET /journal[32m 15[2mms[22m[39m
+ [32m✓[39m src/__tests__/middleware.test.ts[2m > [22mNext.js auth middleware[2m > [22mreturns 307 redirect to /api/auth/signin for unauthenticated GET /focus[32m 2[2mms[22m[39m
+ [32m✓[39m src/__tests__/middleware.test.ts[2m > [22mNext.js auth middleware[2m > [22mreturns 307 redirect to /api/auth/signin for unauthenticated GET /decide[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/middleware.test.ts[2m > [22mNext.js auth middleware[2m > [22mreturns 307 redirect to /api/auth/signin for unauthenticated GET /explore[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/middleware.test.ts[2m > [22mNext.js auth middleware[2m > [22mreturns 307 redirect to /api/auth/signin for unauthenticated GET /history[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/middleware.test.ts[2m > [22mNext.js auth middleware[2m > [22mreturns 307 redirect to /api/auth/signin for unauthenticated GET /journal-new[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/middleware.test.ts[2m > [22mNext.js auth middleware[2m > [22mreturns 307 redirect to /api/auth/signin for unauthenticated GET /settings[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/middleware.test.ts[2m > [22mNext.js auth middleware[2m > [22mallows authenticated requests through (status 200)[32m 2[2mms[22m[39m
+[90mstderr[2m | src/__tests__/auth-routes-and-jwt.test.ts[2m > [22m[2mProtected API routes enforce 401 without 
+session (parametrized)[2m > [22m[2mPOST /api/thoughts returns 401 {error:unauthenticated}
+[22m[39mValidation error: ZodError: [
+  {
+    "code": "too_small",
+    "minimum": 10,
+    "type": "string",
+    "inclusive": true,
+    "exact": false,
+    "message": "Content must be at least 10 characters",
+    "path": [
+      "content"
+    ]
+  }
+]
+    at get error [90m(file:///C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Personalized
+%20Tech%20Sensemaking/frontend/[39mnode_modules/[4mzod[24m/v3/types.js:39:31[90m)[39m
+    at ZodObject.parse [90m(file:///C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Person
+alized%20Tech%20Sensemaking/frontend/[39mnode_modules/[4mzod[24m/v3/types.js:114:22[90m)[39m
+    at createThought (C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/lib/actions.ts:148:23)
+    at POST (C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/app/api/thoughts/route.ts:32:31)
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+    at async C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/__tests__/auth-routes-and-jwt.test.ts:251:21
+    at async [90mfile:///C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Personalized%20Te
+ch%20Sensemaking/frontend/[39mnode_modules/[4mvitest[24m/dist/chunks/run.zBhXlcZQ.js:2864:20 {
+  issues: [
+    {
+      code: [32m'too_small'[39m,
+      minimum: [33m10[39m,
+      type: [32m'string'[39m,
+      inclusive: [33mtrue[39m,
+      exact: [33mfalse[39m,
+      message: [32m'Content must be at least 10 characters'[39m,
+      path: [36m[Array][39m
+    }
+  ],
+  addIssue: [36m[Function (anonymous)][39m,
+  addIssues: [36m[Function (anonymous)][39m,
+  errors: [
+    {
+      code: [32m'too_small'[39m,
+      minimum: [33m10[39m,
+      type: [32m'string'[39m,
+      inclusive: [33mtrue[39m,
+      exact: [33mfalse[39m,
+      message: [32m'Content must be at least 10 characters'[39m,
+      path: [36m[Array][39m
+    }
+  ]
+}
+
+[90mstderr[2m | src/__tests__/auth-routes-and-jwt.test.ts[2m > [22m[2mProtected API routes enforce 401 without 
+session (parametrized)[2m > [22m[2mPOST /api/thoughts/[id]/feedback returns 401 {error:unauthenticated}
+[22m[39mPOST /api/thoughts/[id]/feedback error: AuthError: unauthenticated
+    at requireApiUserId (C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/lib/api-auth.ts:9:15)
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+    at async POST (C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/app/api/thoughts/[id]/feedback/route.ts:30:9)
+    at async C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/__tests__/auth-routes-and-jwt.test.ts:251:21
+    at async [90mfile:///C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Personalized%20Te
+ch%20Sensemaking/frontend/[39mnode_modules/[4mvitest[24m/dist/chunks/run.zBhXlcZQ.js:2864:20 {
+  status: [33m401[39m
+}
+
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mGET /api/journals returns 401 {error:unauthenticated}[32m 155[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mPOST /api/journals returns 401 {error:unauthenticated}[32m 4[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mGET /api/journal returns 401 {error:unauthenticated}[32m 10[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mPOST /api/thoughts returns 401 {error:unauthenticated}[32m 32[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mGET /api/thoughts/recent returns 401 {error:unauthenticated}[32m 10[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mPATCH /api/thoughts/[id] returns 401 {error:unauthenticated}[32m 12[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mPOST /api/thoughts/[id]/feedback returns 401 {error:unauthenticated}[32m 27[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-build-options.test.ts[2m > [22mbuildAuthOptions — Demo Login production guard[2m > [22m(iv) Demo Login is NOT registered when NODE_ENV=production[32m 7[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-build-options.test.ts[2m > [22mbuildAuthOptions — Demo Login production guard[2m > [22m(v) Demo Login IS registered when DEMO_LOGIN_ENABLED=true + non-production[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-build-options.test.ts[2m > [22mbuildAuthOptions — Demo Login production guard[2m > [22m(vi) Demo Login is NOT registered when DEMO_LOGIN_ENABLED unset (non-production)[32m 1[2mms[22m[39m
+[90mstdout[2m | src/__tests__/day3b-bff-and-idor.test.ts[2m > [22m[2mBFF /api/verdict bearer token[2m > [22m[2mattaches valid HS256 bearer token for session user and strips client user_id
+[22m[39m🔗 Calling real backend: http://localhost:8000/api/verdict
+
+[90mstdout[2m | src/__tests__/day3b-bff-and-idor.test.ts[2m > [22m[2mBFF /api/verdict bearer token[2m > [22m[2mattaches valid HS256 bearer token for session user and strips client user_id
+[22m[39m✅ Real backend response received successfully
+
+ [32m✓[39m src/__tests__/day3b-bff-and-idor.test.ts[2m > [22mBFF /api/verdict bearer token[2m > [22mattaches valid HS256 bearer token for session user and strips client user_id[32m 85[2mms[22m[39m
+[90mstderr[2m | src/__tests__/day3b-bff-and-idor.test.ts[2m > [22m[2mIDOR ownership enforcement (User A cannot 
+access User B resources)[2m > [22m[2mUser A cannot submit feedback on User B's thought via POST 
+/api/thoughts/[id]/feedback (returns 404)
+[22m[39mPOST /api/thoughts/[id]/feedback error: Error: Thought not found
+    at C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/lib/actions/feedback.ts:24:19
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+
+[90mstderr[2m | src/__tests__/day3b-bff-and-idor.test.ts[2m > [22m[2mIDOR ownership enforcement (User A cannot 
+access User B resources)[2m > [22m[2mUser A cannot save a decision into User B's journal via POST /api/decide/save 
+(returns 404)
+[22m[39mValidation error: ZodError: [
+  {
+    "code": "too_small",
+    "minimum": 10,
+    "type": "string",
+    "inclusive": true,
+    "exact": false,
+    "message": "Content must be at least 10 characters",
+    "path": [
+      "content"
+    ]
+  }
+]
+    at get error [90m(file:///C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Personalized
+%20Tech%20Sensemaking/frontend/[39mnode_modules/[4mzod[24m/v3/types.js:39:31[90m)[39m
+    at ZodObject.parse [90m(file:///C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Person
+alized%20Tech%20Sensemaking/frontend/[39mnode_modules/[4mzod[24m/v3/types.js:114:22[90m)[39m
+    at createThought (C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/lib/actions.ts:148:23)
+    at POST (C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/app/api/decide/save/route.ts:30:31)
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+    at async C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom Signal — Personalized Tech 
+Sensemaking/frontend/src/__tests__/day3b-bff-and-idor.test.ts:246:21
+    at async [90mfile:///C:/Users/aryan/Desktop/TheFolder/some/ml/genai/Axiom%20Signal%20%E2%80%94%20Personalized%20Te
+ch%20Sensemaking/frontend/[39mnode_modules/[4mvitest[24m/dist/chunks/run.zBhXlcZQ.js:2864:20 {
+  issues: [
+    {
+      code: [32m'too_small'[39m,
+      minimum: [33m10[39m,
+      type: [32m'string'[39m,
+      inclusive: [33mtrue[39m,
+      exact: [33mfalse[39m,
+      message: [32m'Content must be at least 10 characters'[39m,
+      path: [36m[Array][39m
+    }
+  ],
+  addIssue: [36m[Function (anonymous)][39m,
+  addIssues: [36m[Function (anonymous)][39m,
+  errors: [
+    {
+      code: [32m'too_small'[39m,
+      minimum: [33m10[39m,
+      type: [32m'string'[39m,
+      inclusive: [33mtrue[39m,
+      exact: [33mfalse[39m,
+      message: [32m'Content must be at least 10 characters'[39m,
+      path: [36m[Array][39m
+    }
+  ]
+}
+
+ [32m✓[39m src/__tests__/day3b-bff-and-idor.test.ts[2m > [22mIDOR ownership enforcement (User A cannot access User B resources)[2m > [22mUser A cannot read User B's thought via getThoughtById (returns null)[32m 74[2mms[22m[39m
+ [32m✓[39m src/__tests__/day3b-bff-and-idor.test.ts[2m > [22mIDOR ownership enforcement (User A cannot access User B resources)[2m > [22mUser A cannot update User B's thought via PATCH /api/thoughts/[id] (returns 404)[32m 8[2mms[22m[39m
+ [32m✓[39m src/__tests__/day3b-bff-and-idor.test.ts[2m > [22mIDOR ownership enforcement (User A cannot access User B resources)[2m > [22mUser A cannot submit feedback on User B's thought via POST /api/thoughts/[id]/feedback (returns 404)[32m 22[2mms[22m[39m
+ [32m✓[39m src/__tests__/day3b-bff-and-idor.test.ts[2m > [22mIDOR ownership enforcement (User A cannot access User B resources)[2m > [22mUser A cannot save a decision into User B's journal via POST /api/decide/save (returns 404)[32m 20[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mPOST /api/thoughts/analyze returns 401 {error:unauthenticated}[33m 601[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mPOST /api/decide/analyze returns 401 {error:unauthenticated}[32m 11[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mPOST /api/decide/save returns 401 {error:unauthenticated}[32m 7[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mGET /api/feedback returns 401 {error:unauthenticated}[32m 12[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mPOST /api/feedback returns 401 {error:unauthenticated}[32m 2[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mProtected API routes enforce 401 without session (parametrized)[2m > [22mPOST /api/verdict returns 401 {error:unauthenticated}[32m 8[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mGitHub OAuth jwt callback identity isolation[2m > [22m(ii) first sign-in creates 1 user + 1 account; second sign-in returns same UUID with no duplicates[32m 5[2mms[22m[39m
+ [32m✓[39m src/__tests__/auth-routes-and-jwt.test.ts[2m > [22mGitHub OAuth jwt callback identity isolation[2m > [22m(iii) second GitHub account id with the SAME email gets a DIFFERENT user UUID[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m41 passed[39m[22m[90m (41)[39m
+[2m   Start at [22m 06:09:43
+[2m   Duration [22m 2.84s[2m (import 57%, transform 18%, tests 18%, worker 7%)[22m
+

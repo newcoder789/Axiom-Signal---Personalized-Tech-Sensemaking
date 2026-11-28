@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getRecentThoughts } from '@/lib/actions';
+import { handleApiAuthError } from '@/lib/api-auth';
 
 /**
  * GET /api/thoughts/recent
@@ -17,6 +18,8 @@ export async function GET(request: NextRequest) {
             thoughts,
         });
     } catch (error) {
+        const authRes = handleApiAuthError(error);
+        if (authRes) return authRes;
         console.error('GET /api/thoughts/recent error:', error);
         return NextResponse.json(
             {

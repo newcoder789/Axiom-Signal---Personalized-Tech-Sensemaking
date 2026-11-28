@@ -1,10 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiUserId, handleApiAuthError } from "@/lib/api-auth";
+import { mintBackendToken } from "@/lib/backendToken";
+import { reserveQuota, releaseQuota, VERDICT_DAILY_LIMIT } from "@/lib/quota";
 
-// Backend API URL - if not set, use demo mode
-const BACKEND_URL = process.env.BACKEND_URL;
-const DEMO_MODE = !BACKEND_URL || BACKEND_URL === "demo";
+// Backend API URL - prioritize LOCAL_BACKEND_URL for local development, fall back to BACKEND_URL
+const effectiveBackendUrl = process.env.LOCAL_BACKEND_URL || process.env.BACKEND_URL;
+const DEMO_MODE = !effectiveBackendUrl || effectiveBackendUrl === "demo";
 
 export async function POST(request: NextRequest) {
+    const requestedDemo = request.headers.get("x-axiom-demo-mode") === "true";
+    let userId: string | null = null;
+    if (!requestedDemo) {
+        try {
+            userId = await requireApiUserId();
+        } catch (error) {
+            const authRes = handleApiAuthError(error);
+            if (authRes) return authRes;
+            throw error;
+        }
+    }
+
     const body = await request.json();
     const {
         topic,
@@ -22,23 +37,57 @@ export async function POST(request: NextRequest) {
         );
     }
 
-    // If in demo mode or no backend URL, return demo data immediately
-    if (DEMO_MODE) {
-        console.log('🎭 Demo mode - returning mock verdict');
+    // Check for explicit demo mode request via header or configuration
+    if (DEMO_MODE || requestedDemo) {
+        console.log('🎭 Explicit demo mode active - returning labeled mock verdict');
         const verdict = getDemoVerdict(topic, user_profile, risk_tolerance);
         return NextResponse.json({ ...verdict, isDemo: true });
     }
 
+    // --- Quota enforcement (before backend call) ---
+    const quotaResult = await reserveQuota(userId!);
+    if (!quotaResult.ok) {
+        if (quotaResult.reason === 'daily_quota_exceeded') {
+            return NextResponse.json(
+                {
+                    error: 'daily_quota_exceeded',
+                    limit: quotaResult.limit,
+                    resets_at: quotaResult.resets_at,
+                    message: `You've reached your daily limit of ${quotaResult.limit} verdicts. Your quota resets at midnight UTC.`,
+                },
+                {
+                    status: 429,
+                    headers: {
+                        'Retry-After': String(Math.ceil((new Date(quotaResult.resets_at).getTime() - Date.now()) / 1000)),
+                    },
+                }
+            );
+        }
+        // service_budget_exhausted
+        return NextResponse.json(
+            {
+                error: 'service_budget_exhausted',
+                resets_at: quotaResult.resets_at,
+                message: "The service's daily analysis budget has been reached. Please try again after midnight UTC.",
+            },
+            { status: 503 }
+        );
+    }
+
     try {
         // Call Python backend /api/verdict endpoint
-        console.log(`🔗 Calling backend: ${BACKEND_URL}/api/verdict`);
+        console.log(`🔗 Calling real backend: ${effectiveBackendUrl}/api/verdict`);
 
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout for Render wake-up
+        const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout
+        const bearerToken = await mintBackendToken(userId!);
 
-        const response = await fetch(`${BACKEND_URL}/api/verdict`, {
+        const response = await fetch(`${effectiveBackendUrl}/api/verdict`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${bearerToken}`,
+            },
             body: JSON.stringify({
                 topic: topic.trim(),
                 content: additional_notes || "",
@@ -55,35 +104,54 @@ export async function POST(request: NextRequest) {
         clearTimeout(timeoutId);
 
         if (!response.ok) {
-            throw new Error(`Backend returned ${response.status}`);
+            const errBody = await response.text().catch(() => "");
+            let parsedErr: any = null;
+            try {
+                parsedErr = JSON.parse(errBody);
+            } catch (_) {}
+
+            // Release quota if the backend failed (500/503) so the failed run costs no quota.
+            if (response.status >= 500) {
+                await releaseQuota(userId!).catch(() => {});
+            }
+
+            return NextResponse.json(
+                {
+                    error: parsedErr?.error || `Backend returned ${response.status}`,
+                    detail: parsedErr?.detail || errBody.slice(0, 200),
+                    retry_after_seconds: parsedErr?.retry_after_seconds ?? null,
+                    backendUnavailable: response.status >= 500,
+                    isDemo: false
+                },
+                { status: response.status }
+            );
         }
 
         const data = await response.json();
-        console.log('✅ Backend response received');
+        console.log('✅ Real backend response received successfully');
 
-        // HYBRID MODE: If backend is missing visualization data, inject mock data
-        // This ensures the frontend doesn't crash while backend is still being updated
-        if (!data.reasoningGraph) {
-            console.log('⚠️ Injecting mock graph for visualization');
-            const { nodes, edges } = generateDemoGraph(data.verdict || 'explore', topic);
-            data.reasoningGraph = { nodes, edges };
-        }
-
-        if (!data.confidenceHistory) {
-            console.log('⚠️ Injecting mock confidence history');
-            data.confidenceHistory = generateDemoConfidenceHistory(data.confidence || 75);
-        }
-
-        if (!data.memory_matches) {
-            console.log('⚠️ Injecting mock memory matches');
-            data.memory_matches = generateDemoMemoryMatches(topic);
-        }
-
-        return NextResponse.json({ ...data, isDemo: false });
-    } catch (error) {
-        console.error("❌ Backend unavailable, using demo mode:", error);
-        const verdict = getDemoVerdict(topic, user_profile, risk_tolerance);
-        return NextResponse.json({ ...verdict, isDemo: true });
+        // P0.1 REQUIREMENT: Do NOT silently inject mock reasoningGraph, confidenceHistory, or memory_matches
+        // Real-mode responses must contain only authentic backend outputs.
+        return NextResponse.json({
+            ...data,
+            reasoningGraph: data.reasoningGraph ?? null,
+            confidenceHistory: data.confidenceHistory ?? null,
+            memory_matches: data.memory_matches ?? null,
+            isDemo: false
+        });
+    } catch (error: any) {
+        console.error("❌ Real backend call failed:", error);
+        // Release quota on network/timeout errors (failed run costs no quota)
+        await releaseQuota(userId!).catch(() => {});
+        // Explicitly return a failure status rather than silently disguising errors as mock successes
+        return NextResponse.json(
+            {
+                error: `Backend unavailable: ${error?.message || "Connection failed"}`,
+                backendUnavailable: true,
+                isDemo: false
+            },
+            { status: 503 }
+        );
     }
 }
 

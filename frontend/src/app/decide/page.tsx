@@ -30,6 +30,7 @@ export default function DecidePageNew() {
     const [feedbackGiven, setFeedbackGiven] = useState<FeedbackRequest | null>(null);
     const [isDemo, setIsDemo] = useState(false);
     const [isFocusMode, setIsFocusMode] = useState(false);
+    const [quotaError, setQuotaError] = useState<string | null>(null);
 
     const handleFeedback = async (feedback: FeedbackRequest | null) => {
         setFeedbackGiven(feedback);
@@ -74,6 +75,7 @@ export default function DecidePageNew() {
 
         setIsAnalyzing(true);
         setVerdict(null);
+        setQuotaError(null);
         setFeedbackGiven(null); // Reset feedback on new analysis
         try {
             const response = await fetch('/api/verdict', {
@@ -100,7 +102,18 @@ export default function DecidePageNew() {
                     successToast('Analysis complete');
                 }
             } else {
-                errorToast('Analysis failed. Please try again.');
+                const errData = await response.json().catch(() => null);
+                if (response.status === 429 || response.status === 503) {
+                    const msg =
+                        errData?.message ||
+                        (response.status === 429
+                            ? 'Daily verdict limit reached. Your quota resets at midnight UTC.'
+                            : 'Analysis service is temporarily unavailable or daily budget is exhausted. Please try again later.');
+                    setQuotaError(msg);
+                    errorToast(msg);
+                } else {
+                    errorToast(errData?.error || 'Analysis failed. Please try again.');
+                }
             }
         } catch (error) {
             console.error('Analysis failed:', error);
@@ -359,6 +372,24 @@ export default function DecidePageNew() {
                     {/* Loading Skeleton */}
                     {isAnalyzing && (
                         <VerdictSkeleton />
+                    )}
+
+                    {/* Quota / Service Availability Notice (not a verdict) */}
+                    {quotaError && !isAnalyzing && (
+                        <div
+                            role="alert"
+                            style={{
+                                padding: '14px 18px',
+                                background: 'rgba(239, 68, 68, 0.1)',
+                                border: '1px solid rgba(239, 68, 68, 0.35)',
+                                borderRadius: '8px',
+                                marginBottom: '16px',
+                                color: '#fca5a5',
+                                fontSize: '14px',
+                            }}
+                        >
+                            {quotaError}
+                        </div>
                     )}
 
                     {/* Demo Mode Indicator */}
